@@ -1,68 +1,217 @@
+/* The canvas's Sidebar and Staff sidebar boards (BO-785): 248px open with
+   24px by 16px of padding and 24px between its parts, 94px folded with the
+   right 18px left clear for the fold tab, items 44px at 15px with a 12px
+   radius, and the account row at the foot. */
 .anser-sidebar {
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: var(--anser-space-6);
   height: 100%;
   box-sizing: border-box;
-  background: var(--anser-sidebar-bg);
-  border-right: 1px solid var(--anser-sidebar-line);
-  font-family: var(--anser-font-sans);
+  padding: var(--anser-space-6) var(--anser-space-4);
+  background: var(--a-surface);
+  border-right: 1px solid var(--a-border);
+  color: var(--a-text);
+  font-family: var(--anser-font);
+}
+
+/* Folded: the rail paints its first 76px and a hairline at its edge; the
+   18px beyond is where the fold tab sits, over the page. */
+.anser-sidebar--collapsed {
+  padding: var(--anser-space-6) 34px var(--anser-space-6) var(--anser-space-4);
+  background: linear-gradient(to right, var(--a-surface) 76px, transparent 76px);
+  border-right: 0;
+}
+.anser-sidebar--collapsed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 75px;
+  width: 1px;
+  background: var(--a-border);
+  pointer-events: none;
+}
+
+/* The staff rail is dark on its own element (data-theme), and the board
+   draws it with no edge. */
+.anser-sidebar--staff {
+  border-right: 0;
+}
+.anser-sidebar--staff.anser-sidebar--collapsed::after {
+  display: none;
 }
 
 .anser-sidebar__header {
   flex: none;
-  padding: 20px 18px 16px;
-  border-bottom: 1px solid var(--anser-sidebar-line);
+  padding-bottom: var(--anser-space-4);
+  border-bottom: 2px solid var(--a-border);
+}
+.anser-sidebar__brand {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding-left: var(--anser-space-2);
+}
+.anser-sidebar--staff .anser-sidebar__brand {
+  justify-content: space-between;
+  padding: 0 var(--anser-space-2);
+}
+.anser-sidebar--collapsed .anser-sidebar__brand {
+  justify-content: center;
+  padding: 0;
+}
+
+/* The Staff chip beside the wordmark. */
+.anser-sidebar__chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--anser-space-2);
+  border-radius: var(--anser-radius-sm);
+  background: var(--a-accent);
+  color: var(--a-text-on-accent);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+}
+
+/* Folded, the mark is a 44px press that opens the rail. */
+.anser-sidebar__open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -9px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anser-radius-md);
+  background: transparent;
+  cursor: pointer;
+}
+.anser-sidebar__open:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
 }
 
 .anser-sidebar__nav {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 6px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-1);
 }
 
 .anser-sidebar__footer {
   flex: none;
-  padding: 8px 12px 12px;
+}
+
+/* The fold tab: 18 by 44 on the rail's edge, halfway down. */
+.anser-sidebar__fold {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--a-border);
+  border-right: 0;
+  border-radius: var(--anser-radius-md) 0 0 var(--anser-radius-md);
+  background: var(--a-surface-raised);
+  color: var(--a-text-secondary);
+  cursor: pointer;
+}
+.anser-sidebar--collapsed .anser-sidebar__fold {
+  border-right: 1px solid var(--a-border);
+  border-left: 0;
+  border-radius: 0 var(--anser-radius-md) var(--anser-radius-md) 0;
+}
+.anser-sidebar__fold:hover {
+  color: var(--a-text);
+}
+.anser-sidebar__fold:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+
+.anser-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-1);
+  margin-top: 20px;
+}
+.anser-sidebar-section:first-child {
+  margin-top: 0;
 }
 
 .anser-sidebar-section__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 var(--anser-space-3) var(--anser-space-1);
   font-size: var(--anser-size-fine);
   font-weight: var(--anser-weight-semi);
   color: var(--a-text-secondary);
-  margin: 18px 0 6px;
-  padding: 0 10px;
+}
+.anser-sidebar-section__icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+.anser-sidebar-section__icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .anser-sidebar-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--anser-space-3);
   width: 100%;
-  margin: 1px 0;
-  padding: 8px 10px 8px 7px;
+  height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--anser-space-3);
   border: none;
-  border-left: 3px solid transparent;
-  border-radius: var(--anser-radius-sm);
+  border-radius: var(--anser-radius-md);
   background: none;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-medium);
+  line-height: 1.2;
   text-align: left;
   text-decoration: none;
-  color: var(--anser-sidebar-text);
+  color: var(--a-text-secondary);
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition: background var(--anser-duration) var(--anser-ease),
+    color var(--anser-duration) var(--anser-ease);
 }
 .anser-sidebar-item:hover {
-  background: var(--anser-sidebar-hover);
-  color: var(--anser-sidebar-strong);
+  background: var(--a-surface-raised);
+  color: var(--a-text);
 }
 .anser-sidebar-item--active {
-  background: var(--anser-amber-soft);
-  border-left-color: var(--anser-amber);
-  color: var(--anser-sidebar-strong);
+  background: var(--a-surface-raised);
+  color: var(--a-text);
+  font-weight: var(--anser-weight-semi);
+  box-shadow: inset 0 0 0 1px var(--a-border);
+}
+.anser-sidebar-item:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+.anser-sidebar-item--active:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--a-border), var(--a-focus);
 }
 
 .anser-sidebar-item__icon {
@@ -70,17 +219,12 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 16px;
-  height: 16px;
-  opacity: 0.85;
+  width: 20px;
+  height: 20px;
 }
 .anser-sidebar-item__icon svg {
   width: 100%;
   height: 100%;
-}
-.anser-sidebar-item--active .anser-sidebar-item__icon {
-  color: var(--anser-amber);
-  opacity: 1;
 }
 
 .anser-sidebar-item__label {
@@ -94,4 +238,107 @@
 .anser-sidebar-item__badge {
   flex: none;
   margin-left: auto;
+}
+
+/* Folded: each item is its icon in a 44px square. */
+.anser-sidebar--collapsed .anser-sidebar-item {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.anser-sidebar--collapsed .anser-sidebar-item__badge,
+.anser-sidebar--collapsed .anser-sidebar-account__action {
+  display: none;
+}
+/* Hidden from the eye, kept for a screen reader: the item's words, the
+   group's label and the account's name. */
+.anser-sidebar--collapsed .anser-sidebar-item__label,
+.anser-sidebar--collapsed .anser-sidebar-section__label,
+.anser-sidebar--collapsed .anser-sidebar-account__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* — The account row — */
+.anser-sidebar-account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-3);
+}
+.anser-sidebar-account__badge {
+  display: flex;
+  padding: 0 var(--anser-space-2);
+}
+.anser-sidebar-account__row {
+  display: flex;
+  align-items: center;
+  gap: var(--anser-space-3);
+  min-width: 0;
+  padding: 0 var(--anser-space-2);
+}
+.anser-sidebar-account__initials {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-surface-raised);
+  border: 1px solid var(--a-border);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text);
+}
+.anser-sidebar-account__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.anser-sidebar-account__name {
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1.25;
+  color: var(--a-text);
+  overflow-wrap: anywhere;
+}
+.anser-sidebar-account__detail {
+  font-size: var(--anser-size-fine);
+  line-height: 1.35;
+  color: var(--a-text-secondary);
+}
+.anser-sidebar-account__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Folded: the initials alone, and the badge still showing, centred over
+   them and allowed to wrap, so a labelled screen is never unlabelled. */
+.anser-sidebar--collapsed .anser-sidebar-account__row {
+  justify-content: center;
+  padding: 0 var(--anser-space-1);
+}
+.anser-sidebar--collapsed .anser-sidebar-account__badge {
+  justify-content: center;
+  padding: 0;
+}
+.anser-sidebar--collapsed .anser-sidebar-account__badge > * {
+  height: auto;
+  min-height: 28px;
+  padding: var(--anser-space-1) var(--anser-space-2);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
 }

@@ -4,12 +4,12 @@ category: Navigation
 
 # SidebarItem
 
-One navigation entry inside a `Sidebar`. The active item is the screen the user is on — amber-soft fill, strong text, and a 3px amber left rule (amber marks exactly one item at a time). Renders an `<a>` when `href` is set, otherwise a `<button>`.
+One destination inside a `Sidebar`: 44px tall, 15px words, a 12px radius and a 20px icon, as the canvas's Sidebar board draws it. The active item is the screen the user is on — the raised fill, a hairline ring and the strong text colour, on exactly one item at a time. Renders an `<a>` when `href` is set, otherwise a `<button>`.
 
 ```tsx
-<SidebarItem icon={<HomeIcon />} active>Home</SidebarItem>
-<SidebarItem icon={<CallIcon />} badge="14">Call Log</SidebarItem>
-<SidebarItem href="/numbers">Phone Numbers</SidebarItem>
+<SidebarItem icon={<HomeIcon />} href="/app" active>Home</SidebarItem>
+<SidebarItem icon={<CallsIcon />} href="/app/calls" badge={<Badge tone="answered">3</Badge>}>Calls</SidebarItem>
+<SidebarItem href="/app/billing" title="Billing">Billing</SidebarItem>
 ```
 
-`badge` takes a small trailing count or status; `icon` a leading glyph. Always place items inside `Sidebar`, grouped under `SidebarSection` labels.
+`badge` takes a small trailing count; `icon` a leading glyph on `currentColor`. `title` is the tooltip a folded rail needs, where only the icon shows. Folded, the words stay in the markup for a screen reader and the badge is not shown.

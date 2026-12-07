@@ -232,7 +232,10 @@
    and 4.9:1 in dark. The sign-in pages' aside (BO-798) is the boards'
    ink panel in light, ink-raised in dark so it still reads as a panel
    beside the ink page; its words are Cloud (17.9:1 on ink, 16.1:1 on
-   ink-raised) and Slate light (8.7:1 and 7.9:1). */
+   ink-raised) and Slate light (8.7:1 and 7.9:1). The dock (BO-785) is
+   the Dock board's dark bar in both themes: ink lifted by a deeper
+   shadow in light, ink-sunken with a Mist-dark edge in dark, where a
+   shadow would not read. */
 :root,
 [data-theme="light"] {
   --a-control-line:      #868BA3;             /* Steel: anything you type in or press */
@@ -248,6 +251,8 @@
   --a-aside-surface:      var(--anser-ink);    /* the sign-in pages' panel */
   --a-aside-text:         var(--anser-cloud);
   --a-aside-muted:        var(--anser-slate-light);
+  --a-dock-surface:       var(--anser-ink);    /* the dock, dark in both themes */
+  --a-dock-shadow:        0 8px 24px rgba(10, 10, 46, 0.24);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -264,6 +269,8 @@
     --a-aside-surface:      var(--anser-ink-raised);
     --a-aside-text:         var(--anser-cloud);
     --a-aside-muted:        var(--anser-slate-light);
+    --a-dock-surface:       var(--anser-ink-sunken);
+    --a-dock-shadow:        0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
   }
 }
 [data-theme="dark"] {
@@ -280,6 +287,8 @@
   --a-aside-surface:      var(--anser-ink-raised);
   --a-aside-text:         var(--anser-cloud);
   --a-aside-muted:        var(--anser-slate-light);
+  --a-dock-surface:       var(--anser-ink-sunken);
+  --a-dock-shadow:        0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
 }
 
 /* The bar radius: the dock and the save bar (BO-424, BO-456). Part A's

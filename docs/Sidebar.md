@@ -4,34 +4,42 @@ category: Navigation
 
 # Sidebar
 
-The app's left navigation rail — `Sidebar` (the frame), `SidebarSection` (a labelled group) and `SidebarItem` (one destination). Chrome uses the dedicated `--anser-sidebar-*` tokens; the **active item is the only amber in the rail**: a soft amber fill, strong text and a 3px amber left rule. Everything else stays neutral.
+The app's left navigation rail, as the canvas's Sidebar board draws it — `Sidebar` (the frame), `SidebarSection` (a labelled group), `SidebarItem` (one destination) and `SidebarAccount` (the account row at the foot). It is 248px open and folds to 94px: the mark alone at the top, each item its icon alone, the account row its initials. The active item is the raised fill with a hairline ring; everything else is the secondary text colour. Colours come only from the semantic tokens, so both themes hold.
 
 ```tsx
 <Sidebar
-  footer={<CompanySwitcher company="Halloway Plumbing & Heating" />}
+  collapsed={folded}
+  onCollapsedChange={setFolded}
+  footer={
+    <SidebarAccount
+      initials="SD"
+      name="Doyle Plumbing & Heating"
+      detail="Sean Doyle · Owner"
+      action={<form method="post" action="/sign-out"><Button type="submit" variant="ghost" size="sm">Sign out</Button></form>}
+    />
+  }
 >
-  <SidebarSection label="Main">
-    <SidebarItem icon={<HomeIcon />} href="/home">Home</SidebarItem>
-    <SidebarItem icon={<SparkIcon />} active>Demo Room</SidebarItem>
-    <SidebarItem icon={<PhoneIcon />} badge={<Badge tone="answered">3</Badge>}>
-      Call Log
-    </SidebarItem>
-  </SidebarSection>
-  <SidebarSection label="Build">
-    <SidebarItem icon={<PersonIcon />}>Assistant</SidebarItem>
-    <SidebarItem icon={<BookIcon />}>Knowledge Base</SidebarItem>
+  <SidebarItem icon={<HomeIcon />} href="/app" active>Home</SidebarItem>
+  <SidebarItem icon={<CallsIcon />} href="/app/calls" badge={<Badge tone="answered">3</Badge>}>Calls</SidebarItem>
+  <SidebarSection label="Your receptionist">
+    <SidebarItem icon={<RulesIcon />} href="/app/rules">Rules</SidebarItem>
   </SidebarSection>
 </Sidebar>
 ```
 
-`Sidebar` fills the height of its parent (flex column, nav scrolls, `footer` pinned to the bottom) and holds a fixed `width` (default 232). The `header` slot defaults to the Anser wordmark with the "AI RECEPTIONIST" sub-label — pass your own node to replace it, or `null` to remove it.
+`collapsed` is controlled: the screen keeps it (and remembers it). With `onCollapsedChange` the rail draws its fold tab on its edge, an 18 by 44 tab with `aria-expanded` and the words "Fold the menu" or "Open the menu", and the folded mark opens the rail too. Without it there is nothing to press. Folded, an item's words, a group's label and the account's name are hidden from the eye and kept for a screen reader; counts and the account's action are not shown.
 
-`SidebarItem` renders an `<a>` when `href` is set, otherwise a `<button>`; `icon` takes a 16px inline SVG on `currentColor` (it turns amber when active) and `badge` right-aligns a count or status chip:
+`tone="staff"` is the staff rail: always dark, whatever the page's theme (the rail takes the dark theme's tokens on its own element), with a "Staff" chip beside the wordmark.
 
 ```tsx
-<SidebarItem icon={<CalendarIcon />} onClick={() => go('scheduler')}>
-  Scheduler
-</SidebarItem>
+<Sidebar tone="staff" footer={<SidebarAccount initials="AA" name="Ali Abood" detail="Superadmin" />}>
+  <SidebarItem href="/admin/tenants" active>Customers</SidebarItem>
+  <SidebarSection label="Superadmin only" icon={<LockIcon />}>
+    <SidebarItem href="/admin/switches">Switches</SidebarItem>
+  </SidebarSection>
+</Sidebar>
 ```
 
-`SidebarSection`'s `label` renders in sentence case, 13px/600 in the secondary text colour, with 18px of air above — sections, not dividers, are how the rail breathes. Write the label as it should read: the component never changes its case.
+The `header` slot defaults to the wordmark at 26px; pass your own node to replace it, or `null` to remove it. The rail fills the height of its parent; the nav scrolls if it must and the footer stays pinned.
+
+`SidebarAccount`'s `badge` sits above the row and is never hidden, folded or not: it is where a screen of invented numbers says "Fixture data".

@@ -32,8 +32,15 @@ export { Select } from './components/Select/Select';
 export type { SelectProps, SelectOption } from './components/Select/Select';
 export { Slider } from './components/Slider/Slider';
 export type { SliderProps } from './components/Slider/Slider';
-export { Sidebar, SidebarSection, SidebarItem } from './components/Sidebar/Sidebar';
-export type { SidebarProps, SidebarSectionProps, SidebarItemProps } from './components/Sidebar/Sidebar';
+export { Sidebar, SidebarSection, SidebarItem, SidebarAccount } from './components/Sidebar/Sidebar';
+export type {
+  SidebarProps,
+  SidebarSectionProps,
+  SidebarItemProps,
+  SidebarAccountProps,
+} from './components/Sidebar/Sidebar';
+export { StateCard } from './components/StateCard/StateCard';
+export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps } from './components/StatTile/StatTile';
 export { Switch } from './components/Switch/Switch';
