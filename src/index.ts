@@ -6,6 +6,8 @@ export { Badge } from './components/Badge/Badge';
 export type { BadgeProps, BadgeTone, BadgeLegacyTone } from './components/Badge/Badge';
 export { BarChart } from './components/BarChart/BarChart';
 export type { BarChartProps } from './components/BarChart/BarChart';
+export { BottomBar, BottomBarItem, BottomBarMore } from './components/BottomBar/BottomBar';
+export type { BottomBarProps, BottomBarItemProps, BottomBarMoreProps } from './components/BottomBar/BottomBar';
 export { Button } from './components/Button/Button';
 export type { ButtonProps } from './components/Button/Button';
 export { Callout } from './components/Callout/Callout';
@@ -32,12 +34,13 @@ export { Select } from './components/Select/Select';
 export type { SelectProps, SelectOption } from './components/Select/Select';
 export { Slider } from './components/Slider/Slider';
 export type { SliderProps } from './components/Slider/Slider';
-export { Sidebar, SidebarSection, SidebarItem, SidebarAccount } from './components/Sidebar/Sidebar';
+export { Sidebar, SidebarSection, SidebarItem, SidebarAccount, SidebarMeter } from './components/Sidebar/Sidebar';
 export type {
   SidebarProps,
   SidebarSectionProps,
   SidebarItemProps,
   SidebarAccountProps,
+  SidebarMeterProps,
 } from './components/Sidebar/Sidebar';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';

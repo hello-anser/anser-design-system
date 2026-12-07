@@ -108,6 +108,9 @@
 
 .anser-sidebar__footer {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-6);
 }
 
 /* The fold tab: 18 by 44 on the rail's edge, halfway down. */
@@ -356,4 +359,43 @@
   line-height: 1.2;
   text-align: center;
   white-space: normal;
+}
+
+/* — The minutes card (BO-455): above the account row, 16px in, the 20px
+   panel radius on the raised surface with a hairline; the label and figure
+   13px in the secondary colour, a 6px bar filled in Anser Blue, the plan and
+   reset date under it. Folded, the board draws no card. — */
+.anser-sidebar-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-2);
+  padding: var(--anser-space-4);
+  border-radius: var(--anser-radius-lg);
+  background: var(--a-surface-raised);
+  border: 1px solid var(--a-border);
+  font-size: var(--anser-size-fine);
+  line-height: 1.35;
+  color: var(--a-text-secondary);
+}
+.anser-sidebar-meter__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--anser-space-2);
+}
+.anser-sidebar-meter__value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.anser-sidebar-meter__track {
+  height: 6px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-border);
+  overflow: hidden;
+}
+.anser-sidebar-meter__fill {
+  height: 100%;
+  background: var(--a-accent);
+}
+.anser-sidebar--collapsed .anser-sidebar-meter {
+  display: none;
 }
