@@ -20,6 +20,8 @@ export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip'
 export type { FilterChipProps, FilterChipGroupProps } from './components/FilterChip/FilterChip';
 export { Input } from './components/Input/Input';
 export type { InputProps } from './components/Input/Input';
+export { Meter } from './components/Meter/Meter';
+export type { MeterProps } from './components/Meter/Meter';
 export { Modal } from './components/Modal/Modal';
 export type { ModalProps } from './components/Modal/Modal';
 export { OptionCard, OptionCardGroup } from './components/OptionCard/OptionCard';

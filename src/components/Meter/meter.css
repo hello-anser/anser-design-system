@@ -1,0 +1,37 @@
+/* — The Home board's minutes card (BO-786): the figure 34px/700 with its
+   caption beside it in 17px secondary type, baseline to baseline 8px apart,
+   then a 10px bar filled in Anser Blue on the hairline colour, 16px below. — */
+.anser-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-4);
+  font-family: var(--anser-font-sans);
+}
+.anser-meter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--anser-space-2);
+}
+.anser-meter__figure {
+  font-size: var(--anser-size-h2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--a-text);
+}
+.anser-meter__caption {
+  font-size: var(--anser-size-body);
+  color: var(--a-text-secondary);
+}
+.anser-meter__track {
+  height: 10px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-border);
+  overflow: hidden;
+}
+.anser-meter__fill {
+  height: 100%;
+  background: var(--a-accent);
+}
