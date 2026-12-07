@@ -22,6 +22,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * 44px square that must carry an `aria-label`.
    */
   icon?: ReactNode;
+  /** As wide as what holds it: the one action of a narrow form (BO-798). */
+  block?: boolean;
   children?: ReactNode;
 }
 
@@ -42,7 +44,7 @@ const hasWords = (node: ReactNode): boolean => {
  * page would ship silently otherwise.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'neutral', size = 'md', icon, className, children, ...rest },
+  { variant = 'neutral', size = 'md', icon, block = false, className, children, ...rest },
   ref
 ) {
   const iconOnly = icon != null && !hasWords(children);
@@ -64,6 +66,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         `anser-btn--${variant}`,
         `anser-btn--${size}`,
         iconOnly ? 'anser-btn--icon-only' : undefined,
+        block ? 'anser-btn--block' : undefined,
         className,
       ]
         .filter(Boolean)

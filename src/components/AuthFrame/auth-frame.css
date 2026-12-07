@@ -1,0 +1,136 @@
+/* The sign-in boards (BO-798): a 480px ink aside beside a centred panel. */
+.anser-auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  background: var(--a-surface);
+  color: var(--a-text);
+}
+.anser-auth__aside {
+  box-sizing: border-box;
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--anser-space-8);
+  background: var(--a-aside-surface);
+  color: var(--a-aside-text);
+  /* The aside is ink in both themes, so it always takes the reversed logo. */
+  --anser-logo-on-light: none;
+  --anser-logo-on-dark: inline-block;
+}
+.anser-auth__pitch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-4);
+}
+.anser-auth__headline {
+  margin: 0;
+  font-size: var(--anser-size-h1);
+  line-height: 1.1;
+  font-weight: var(--anser-weight-bold);
+  letter-spacing: var(--anser-tracking-heading);
+}
+.anser-auth__sub,
+.anser-auth__foot {
+  margin: 0;
+  color: var(--a-aside-muted);
+  line-height: 1.5;
+}
+.anser-auth__sub {
+  font-size: var(--anser-size-body);
+}
+.anser-auth__foot {
+  font-size: var(--anser-size-fine);
+}
+.anser-auth__main {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.anser-auth__panel {
+  width: 420px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* A form in the panel stacks its fields as the panel does. */
+.anser-auth__panel > form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.anser-auth__panel p {
+  margin: 0;
+}
+.anser-auth__back {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--anser-size-small);
+}
+.anser-auth__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-2);
+}
+.anser-auth__title {
+  margin: 0;
+  font-size: var(--anser-size-h2);
+  line-height: var(--anser-leading-heading);
+  font-weight: var(--anser-weight-bold);
+  letter-spacing: var(--anser-tracking-heading);
+}
+.anser-auth__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--anser-space-2);
+  font-size: var(--anser-size-body);
+  line-height: 1.45;
+  color: var(--a-text-secondary);
+}
+.anser-auth__lead p {
+  margin: 0;
+}
+.anser-auth__rule {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--a-border);
+}
+.anser-auth__footer {
+  font-size: var(--anser-size-small);
+  line-height: 1.5;
+  color: var(--a-text-secondary);
+}
+.anser-auth__footer p {
+  margin: 0;
+}
+.anser-auth a {
+  color: var(--a-text-link);
+}
+@media (max-width: 860px) {
+  .anser-auth {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .anser-auth__aside {
+    padding: 20px 24px;
+  }
+  .anser-auth__pitch,
+  .anser-auth__foot {
+    display: none;
+  }
+  .anser-auth__main {
+    padding: 32px 24px;
+    justify-content: flex-start;
+  }
+}

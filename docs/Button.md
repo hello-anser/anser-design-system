@@ -23,3 +23,9 @@ Push button, 44px tall, as the canvas's Parts board draws it. **One blue button 
 ```
 
 All native `<button>` props pass through (`onClick`, `disabled`, `type`, …).
+
+`block` makes the button as wide as what holds it, for the one action of a narrow form such as sign-in:
+
+```tsx
+<Button type="submit" variant="primary" block>Sign in</Button>
+```

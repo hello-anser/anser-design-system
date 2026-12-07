@@ -1,5 +1,7 @@
 export { AnserProvider } from './components/AnserProvider/AnserProvider';
 export type { AnserProviderProps } from './components/AnserProvider/AnserProvider';
+export { AuthFrame } from './components/AuthFrame/AuthFrame';
+export type { AuthFrameProps } from './components/AuthFrame/AuthFrame';
 export { Badge } from './components/Badge/Badge';
 export type { BadgeProps, BadgeTone, BadgeLegacyTone } from './components/Badge/Badge';
 export { BarChart } from './components/BarChart/BarChart';
@@ -10,6 +12,8 @@ export { Callout } from './components/Callout/Callout';
 export type { CalloutProps } from './components/Callout/Callout';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
+export { CodeInput } from './components/CodeInput/CodeInput';
+export type { CodeInputProps } from './components/CodeInput/CodeInput';
 export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip';
 export type { FilterChipProps, FilterChipGroupProps } from './components/FilterChip/FilterChip';
 export { Input } from './components/Input/Input';
