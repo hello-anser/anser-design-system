@@ -105,6 +105,12 @@
   flex-direction: column;
   gap: var(--anser-space-1);
 }
+/* A rail shorter than its contents scrolls its nav: the items and groups keep
+   the board's 44px rather than squeezing to their words (measured at 1440 by
+   900 with the minutes card above the account row, BO-455). */
+.anser-sidebar__nav > * {
+  flex-shrink: 0;
+}
 
 .anser-sidebar__footer {
   flex: none;
