@@ -21,7 +21,7 @@ The app's navigation on a phone, as the canvas's Phone board draws it: a bar fix
 </BottomBar>
 ```
 
-`notice` sits above the tabs and is never hidden, so a screen of invented numbers says so on a phone too. `BottomBarMore`'s `active` lights it when the screen being shown is one of those inside it.
+`notice` sits above the tabs and is never hidden, so a screen of invented numbers says so on a phone too. `BottomBarMore`'s `active` lights it when the screen being shown is one of those inside it, and marks it `aria-current="true"`, the current tab of the set: the link inside the sheet is the one marked as the page. The sheet's padding sits inside its height cap, so however long it is it stops short of the top of the screen.
 
 ```tsx
 <BottomBar notice={<Badge tone="needs-you">Fixture data</Badge>}>

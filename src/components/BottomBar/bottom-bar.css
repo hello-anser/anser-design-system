@@ -91,6 +91,9 @@
   left: 0;
   right: 0;
   bottom: 100%;
+  /* Border-box, so the padding sits inside the height and a long sheet stops
+     short of the top of the screen rather than 48px past where it should. */
+  box-sizing: border-box;
   max-height: calc(100dvh - 120px);
   overflow-y: auto;
   display: flex;
