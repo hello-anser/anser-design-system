@@ -305,7 +305,9 @@
   color: var(--a-text);
 }
 .anser-sidebar-account__text {
-  flex: 1 1 auto;
+  /* From nothing, so a long name wraps beside the initials rather than
+     taking the line under them (the row wraps, for the action). */
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;

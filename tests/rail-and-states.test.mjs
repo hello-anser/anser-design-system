@@ -228,6 +228,9 @@ test('SidebarAccount: the board\'s row, 36px initials, a 15px name over a 13px l
   // business's name has the row's width rather than what Sign out leaves.
   const light = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-sidebar-account__row', 'flex-wrap', light), 'wrap');
+  // ...and the words grow from nothing, so a long name wraps beside the
+  // initials instead of taking the line under them.
+  assert.equal(ruleValue(sheet, '.anser-sidebar-account__text', 'flex', light), '1 1 0');
   assert.equal(ruleValue(sheet, '.anser-sidebar-account__action', 'flex', light), '1 0 100%');
   assert.match(ruleValue(sheet, '.anser-sidebar-account__action', 'padding-left', light), /^calc\(36px \+ /);
   assert.equal(ruleValue(sheet, '.anser-sidebar-account__action .anser-btn', 'padding-left', light), '0');
