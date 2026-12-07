@@ -1,40 +1,54 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
+/** The tones the canvas's Parts board draws. */
+export type BadgeTone = 'booked' | 'answered' | 'missed' | 'quiet' | 'needs-you';
+
+/**
+ * The tones before BO-784, kept as aliases until no call site uses them.
+ * Each renders as the board tone it maps to.
+ */
+export type BadgeLegacyTone = 'neutral' | 'amber' | 'green' | 'red' | 'steel' | 'navy';
+
+const LEGACY: Record<BadgeLegacyTone, BadgeTone> = {
+  neutral: 'quiet',
+  steel: 'quiet',
+  green: 'booked',
+  red: 'missed',
+  amber: 'answered',
+  navy: 'needs-you',
+};
+
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /**
-   * Signal colour. The call-outcome mapping is fixed: `green` = Booked,
-   * `neutral` = Question, `steel` = Transferred, `red` = Spam,
-   * `amber` = Message. `navy` is for brand/plan labels, not outcomes.
+   * What the label says about the call or the state.
+   * `booked`: green. `answered`: blue wash. `missed`: red. `quiet`: grey,
+   * for handed over, message taken or coming soon. `needs-you`: solid
+   * blue, for the one thing the owner has to do. Defaults to `quiet`.
+   * The old tone names still work and render as the tone they map to.
    */
-  tone?: 'neutral' | 'amber' | 'green' | 'red' | 'steel' | 'navy';
-  /**
-   * Render as an outcome chip: a leading 6px status dot carries the tone
-   * while the chip itself stays neutral (soft panel background, muted text).
-   * This is the default treatment for call outcomes in tables and lists.
-   */
+  tone?: BadgeTone | BadgeLegacyTone;
+  /** A leading 7px dot in the label's own colour, for lists of calls. */
   dot?: boolean;
-  /** Chip label, e.g. "Booked" or "Transferred". */
+  /** The label, e.g. "Booked" or "Handed over". */
   children?: ReactNode;
 }
 
+/** The board tone a tone name renders as. */
+function badgeTone(tone: BadgeTone | BadgeLegacyTone): BadgeTone {
+  return (LEGACY as Record<string, BadgeTone>)[tone] ?? (tone as BadgeTone);
+}
+
 /**
- * Status chip for call outcomes and standing states. Colour is data, not
- * decoration: prefer the dotted form in dense tables (tone lives in the dot,
- * the chip stays quiet), and keep amber for message-taken outcomes only.
+ * A label that only tells you something. It never has an outline, so it
+ * is never mistaken for a button.
  */
-export function Badge({ tone = 'neutral', dot = false, className, children, ...rest }: BadgeProps) {
+export function Badge({ tone = 'quiet', dot = false, className, children, ...rest }: BadgeProps) {
   return (
     <span
-      className={[
-        'anser-badge',
-        dot ? 'anser-badge--dot' : `anser-badge--${tone}`,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={['anser-badge', `anser-badge--${badgeTone(tone)}`, className].filter(Boolean).join(' ')}
       {...rest}
     >
-      {dot && <span className={`anser-badge__dot anser-badge__dot--${tone}`} aria-hidden="true" />}
+      {dot && <span className="anser-badge__dot" aria-hidden="true" />}
       {children}
     </span>
   );

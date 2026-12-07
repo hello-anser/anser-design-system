@@ -11,7 +11,7 @@ export const TitledWithActions = () => (
         </Button>
       }
     >
-      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--anser-muted)' }}>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--a-text-secondary)' }}>
         38 calls answered this week for Halloway Plumbing &amp; Heating. 14 came in
         after hours and would have gone to voicemail — Anser booked 9 of them
         straight into the diary.
@@ -41,7 +41,7 @@ export const UnpaddedList = () => (
         >
           <div>
             <div style={{ fontSize: 13, fontWeight: 600 }}>{row.caller}</div>
-            <div style={{ fontSize: 12, color: 'var(--anser-muted)' }}>{row.summary}</div>
+            <div style={{ fontSize: 12, color: 'var(--a-text-secondary)' }}>{row.summary}</div>
           </div>
           <span
             style={{
@@ -66,5 +66,13 @@ export const Plain = () => (
         receptionist answer as Halloway Plumbing &amp; Heating.
       </p>
     </Card>
+  </div>
+);
+
+export const Tones = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
+    <Card title="White with an outline" note="Something you change, or a list you work in." />
+    <Card tone="grey" title="Grey" note="A summary you only read." />
+    <Card tone="blue" title="Light blue" note="One nudge a page, never more." />
   </div>
 );

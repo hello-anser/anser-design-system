@@ -27,11 +27,9 @@
 }
 
 .anser-sidebar-section__label {
-  font-family: var(--anser-font-mono);
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--anser-sidebar-faint);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text-secondary);
   margin: 18px 0 6px;
   padding: 0 10px;
 }

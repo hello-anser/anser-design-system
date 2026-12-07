@@ -101,8 +101,8 @@ const CompanySwitcher = () => (
       <span style={{ color: 'var(--anser-sidebar-faint)', fontSize: 10 }}>▼</span>
     </div>
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
-      <Badge tone="amber">Demo</Badge>
-      <Badge tone="green" dot>Voice live</Badge>
+      <Badge tone="answered">Demo</Badge>
+      <Badge tone="booked" dot>Voice live</Badge>
     </div>
   </div>
 );
@@ -139,14 +139,14 @@ export const WithBadges = () => (
           icon={<PhoneIcon />}
           href="#call-log"
           active
-          badge={<Badge tone="amber">4 new</Badge>}
+          badge={<Badge tone="answered">4 new</Badge>}
         >
           Call Log
         </SidebarItem>
         <SidebarItem
           icon={<CalendarIcon />}
           href="#scheduler"
-          badge={<Badge tone="green" dot>2</Badge>}
+          badge={<Badge tone="booked" dot>2</Badge>}
         >
           Scheduler
         </SidebarItem>

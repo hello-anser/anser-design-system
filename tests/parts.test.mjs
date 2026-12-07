@@ -1,0 +1,290 @@
+// BO-784: the controls on Ali's canvas Parts board. Each new prop and each
+// new component has a test here, and the stylesheet rules the board makes
+// (44px presses, no outline on a label, no uppercase, no hex) are read
+// from the built sheet rather than trusted.
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { parseCss, ruleValue, themeVars } from './css.mjs';
+import {
+  Badge,
+  Button,
+  Card,
+  FilterChip,
+  FilterChipGroup,
+  OptionCard,
+  OptionCardGroup,
+  Switch,
+} from '../dist/index.js';
+
+const h = createElement;
+const html = (el) => renderToStaticMarkup(el);
+const sheetText = readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8');
+const sheet = parseCss(sheetText);
+const srcDir = fileURLToPath(new URL('../src/', import.meta.url));
+
+const CONTEXTS = {
+  light: { rootTheme: 'light', providerTheme: 'light' },
+  dark: { rootTheme: 'dark', providerTheme: 'dark' },
+  'dark provider under a light root': { rootTheme: 'light', providerTheme: 'dark' },
+  'light provider under an OS-dark root': { osDark: true, providerTheme: 'light' },
+  'OS dark, nothing stamped': { osDark: true },
+  'nothing stamped, OS light': {},
+};
+const DARK = new Set(['dark', 'dark provider under a light root', 'OS dark, nothing stamped']);
+
+function cssFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? cssFiles(join(dir, e.name)) : e.name.endsWith('.css') ? [join(dir, e.name)] : [],
+  );
+}
+const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+// --- colour arithmetic, enough for WCAG contrast on the token values ---
+const rgb = (hex) => {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  assert.ok(m, `not a 6-digit hex: ${hex}`);
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const over = (value, surface) => {
+  const m = /^color-mix\(in srgb, (#[0-9a-f]{6}) (\d+)%, transparent\)$/i.exec(value.trim());
+  if (!m) return rgb(value);
+  const p = Number(m[2]) / 100;
+  const fg = rgb(m[1]);
+  const bg = rgb(surface);
+  return fg.map((c, i) => c * p + bg[i] * (1 - p));
+};
+const lum = (c) =>
+  c
+    .map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    })
+    .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+// ------------------------------------------------------------- Button
+
+test('Button: every variant renders its class, and neutral is the default', () => {
+  for (const v of ['primary', 'neutral', 'ghost', 'danger', 'danger-solid']) {
+    assert.match(html(h(Button, { variant: v }, 'Save changes')), new RegExp(`anser-btn--${v}\\b`));
+  }
+  assert.match(html(h(Button, null, 'Cancel')), /anser-btn--neutral/);
+});
+
+test('Button: danger-solid with no words throws, and with words renders', () => {
+  assert.throws(() => html(h(Button, { variant: 'danger-solid' })), /danger-solid button needs words/);
+  assert.throws(() => html(h(Button, { variant: 'danger-solid' }, '  ')), /needs words/);
+  assert.throws(
+    () => html(h(Button, { variant: 'danger-solid', icon: h('span', null, 'x'), 'aria-label': 'Delete' })),
+    /needs words/,
+  );
+  assert.match(html(h(Button, { variant: 'danger-solid' }, 'Yes, delete it')), /Yes, delete it/);
+});
+
+test('Button: an icon-only button needs an aria-label, and is a 44px square', () => {
+  const icon = h('span', null, '✕');
+  assert.throws(() => html(h(Button, { icon })), /icon-only button needs an aria-label/);
+  assert.throws(() => html(h(Button, { icon, 'aria-label': ' ' })), /aria-label/);
+  const named = html(h(Button, { icon, 'aria-label': 'Close the drawer' }));
+  assert.match(named, /aria-label="Close the drawer"/);
+  assert.match(named, /anser-btn--icon-only/);
+  assert.match(html(h(Button, { icon, 'aria-labelledby': 'drawer-title' })), /anser-btn--icon-only/);
+  assert.doesNotMatch(html(h(Button, { icon }, 'Read the website again')), /icon-only/);
+  assert.equal(ruleValue(sheet, '.anser-btn--icon-only', 'width', new Map()), '44px');
+});
+
+test('Button: both sizes are at least 44px tall, md at 15px and sm at 13px', () => {
+  const vars = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-btn', 'min-height', vars), '44px');
+  assert.equal(ruleValue(sheet, '.anser-btn', 'font-size', vars), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-btn--sm', 'font-size', vars), '0.8125rem');
+  assert.throws(() => ruleValue(sheet, '.anser-btn--sm', 'min-height', vars), /declares no min-height/);
+  assert.throws(() => ruleValue(sheet, '.anser-btn--sm', 'height', vars), /declares no height/);
+});
+
+test('Button: the second action is outlined in Steel, and danger is red in words and line', () => {
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-btn--neutral', 'box-shadow', light), 'inset 0 0 0 1px #868BA3');
+  assert.equal(ruleValue(sheet, '.anser-btn--danger', 'color', light), '#B23A1A');
+  assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'background', light), '#B23A1A');
+  assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'color', light), '#FFFFFF');
+  const dark = themeVars(sheet, CONTEXTS.dark);
+  assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'color', dark), '#0A0A2E');
+});
+
+// --------------------------------------------------------------- Card
+
+test('Card: tone sets the card, outline by default', () => {
+  assert.match(html(h(Card, { title: 'Your hours' })), /anser-card--outline/);
+  for (const tone of ['outline', 'grey', 'blue']) {
+    assert.match(html(h(Card, { tone, title: 'This month' })), new RegExp(`anser-card--${tone}\\b`));
+  }
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-card--outline', 'background', light), '#FFFFFF');
+  assert.equal(ruleValue(sheet, '.anser-card--grey', 'background', light), '#F5F7FB');
+  assert.equal(ruleValue(sheet, '.anser-card--blue', 'background', light), '#E8F5FF');
+});
+
+// -------------------------------------------------------------- Badge
+
+test('Badge: the board tones render, quiet by default, and the old names alias them', () => {
+  for (const tone of ['booked', 'answered', 'missed', 'quiet', 'needs-you']) {
+    assert.match(html(h(Badge, { tone }, 'Booked')), new RegExp(`anser-badge--${tone}\\b`));
+  }
+  assert.match(html(h(Badge, null, 'Handed over')), /anser-badge--quiet/);
+  const aliases = { neutral: 'quiet', steel: 'quiet', green: 'booked', red: 'missed', amber: 'answered', navy: 'needs-you' };
+  for (const [old, now] of Object.entries(aliases)) {
+    assert.match(html(h(Badge, { tone: old }, 'x')), new RegExp(`anser-badge--${now}\\b`));
+  }
+  assert.match(html(h(Badge, { tone: 'booked', dot: true }, 'Booked')), /anser-badge__dot/);
+});
+
+test('Badge: a label is never outlined', () => {
+  const rules = sheet.filter((r) => r.selectors.some((s) => s.startsWith('.anser-badge')));
+  assert.ok(rules.length >= 6);
+  for (const r of rules) {
+    for (const [p] of r.decls) assert.ok(!/^(border(-(top|right|bottom|left))?(-(width|style|color))?|box-shadow|outline(-\w+)?)$/.test(p), `${r.selectors} declares ${p}`);
+  }
+});
+
+test('Badge: every status text holds 4.5:1 on its wash, on every surface, in every theme', () => {
+  const pairs = [
+    ['--a-status-booked-text', '--a-status-booked-wash'],
+    ['--a-status-missed-text', '--a-status-missed-wash'],
+    ['--a-text-link', '--a-accent-wash'],
+    ['--a-text-secondary', '--a-surface-raised'],
+    ['--a-text-on-accent', '--a-accent'],
+  ];
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const vars = themeVars(sheet, ctx);
+    for (const surface of ['--a-surface', '--a-surface-raised', '--a-accent-wash']) {
+      const bg = vars.get(surface);
+      for (const [text, wash] of pairs) {
+        const fill = over(vars.get(wash), bg);
+        const ratio = contrast(rgb(vars.get(text)), fill);
+        assert.ok(ratio >= 4.5, `${text} on ${wash} over ${surface} is ${ratio.toFixed(2)}:1 (${name})`);
+      }
+    }
+  }
+});
+
+// ------------------------------------------------------------- Switch
+
+test('Switch: locked renders the lock and the words, never a switch', () => {
+  const locked = html(h(Switch, { locked: true, label: 'Say it is an AI receptionist when asked' }));
+  assert.doesNotMatch(locked, /role="switch"/);
+  assert.doesNotMatch(locked, /<button/);
+  assert.match(locked, /<svg[^>]*aria-hidden="true"/);
+  assert.match(locked, /Always on/);
+  assert.match(locked, /Say it is an AI receptionist when asked/);
+  assert.match(html(h(Switch, { locked: true, lockedLabel: 'Always off' })), /Always off/);
+  assert.match(html(h(Switch, { locked: true, 'aria-label': 'Record calls' })), /role="group" aria-label="Record calls"/);
+  const open = html(h(Switch, { label: 'Record calls' }));
+  assert.match(open, /<button[^>]*role="switch"[^>]*aria-checked="false"/);
+  assert.doesNotMatch(open, /Always on/);
+});
+
+test('Switch: a 48 by 28 track in a 44px press; on is blue with an ink knob', () => {
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-switch', 'min-height', light), '44px');
+  assert.equal(ruleValue(sheet, '.anser-switch__track', 'width', light), '48px');
+  assert.equal(ruleValue(sheet, '.anser-switch__track', 'height', light), '28px');
+  assert.equal(ruleValue(sheet, '.anser-switch--on .anser-switch__track', 'background', light), '#1AA7FE');
+  assert.equal(ruleValue(sheet, '.anser-switch--on .anser-switch__knob', 'background', light), '#0A0A2E');
+  assert.equal(ruleValue(sheet, '.anser-switch__knob', 'background', light), '#868BA3');
+});
+
+// --------------------------------------------------------- FilterChip
+
+test('FilterChip: aria-pressed, the label and the count, and never a submit', () => {
+  const on = html(h(FilterChip, { label: 'All', count: 38, pressed: true }));
+  assert.match(on, /<button type="button" aria-pressed="true"/);
+  assert.match(on, /anser-filter-chip--on/);
+  assert.match(on, />All<span class="anser-filter-chip__count">38<\/span>/);
+  const off = html(h(FilterChip, { label: 'Booked' }));
+  assert.match(off, /aria-pressed="false"/);
+  assert.doesNotMatch(off, /__count/);
+  const group = html(h(FilterChipGroup, { label: 'Show calls' }, h(FilterChip, { label: 'All' })));
+  assert.match(group, /<div role="group" aria-label="Show calls" class="anser-filter-chips"/);
+  assert.equal(ruleValue(sheet, '.anser-filter-chip', 'min-height', new Map()), '44px');
+});
+
+// --------------------------------------------------------- OptionCard
+
+test('OptionCard: a radio with a ring, the dot only when chosen', () => {
+  const on = html(h(OptionCard, { label: 'After no answer', checked: true }));
+  assert.match(on, /<button type="button" role="radio" aria-checked="true"/);
+  assert.match(on, /anser-option-card__dot/);
+  const off = html(h(OptionCard, { label: 'Every call', note: 'Your phone never rings first.' }));
+  assert.match(off, /aria-checked="false"/);
+  assert.doesNotMatch(off, /__dot/);
+  assert.match(off, /Your phone never rings first\./);
+});
+
+test('OptionCardGroup: one tab stop on the chosen card, a hidden input for the form, columns', () => {
+  const options = [
+    { label: 'After no answer', value: 'no-answer' },
+    { label: 'Every call', value: 'every-call' },
+    { label: 'Out of hours', value: 'out-of-hours' },
+  ];
+  const chosen = html(h(OptionCardGroup, { label: 'When Anser answers', options, defaultValue: 'every-call', name: 'answer_when', columns: 3 }));
+  assert.match(chosen, /role="radiogroup" aria-label="When Anser answers"/);
+  assert.match(chosen, /grid-template-columns:repeat\(3, minmax\(0, 1fr\)\)/);
+  const tabs = [...chosen.matchAll(/aria-checked="(true|false)"[^>]*tabindex="(-?\d)"/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(tabs, [['false', '-1'], ['true', '0'], ['false', '-1']]);
+  assert.match(chosen, /<input type="hidden" name="answer_when" value="every-call"/);
+  // Nothing chosen: the first card is the tab stop, and the form posts nothing.
+  const none = html(h(OptionCardGroup, { label: 'When Anser answers', options, name: 'answer_when' }));
+  const first = [...none.matchAll(/tabindex="(-?\d)"/g)].map((m) => m[1]);
+  assert.deepEqual(first, ['0', '-1', '-1']);
+  assert.match(none, /name="answer_when" value=""/);
+  // A controlled value wins over defaultValue.
+  const controlled = html(h(OptionCardGroup, { label: 'x', options, value: 'out-of-hours', defaultValue: 'no-answer' }));
+  assert.match(controlled, /aria-checked="true"[^>]*>.*Out of hours/);
+});
+
+// ------------------------------------------------------------- Tokens
+
+test('the Parts board tokens resolve in every theme, light and dark values as drawn', () => {
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const v = themeVars(sheet, ctx);
+    const dark = DARK.has(name);
+    assert.equal(v.get('--a-control-line'), dark ? '#6B6F96' : '#868BA3', name);
+    assert.equal(v.get('--a-chosen-line'), dark ? '#1AA7FE' : '#0B6FC4', name);
+    assert.equal(v.get('--a-danger'), dark ? '#F2704A' : '#B23A1A', name);
+    assert.equal(v.get('--a-status-booked-text'), dark ? '#2BC08F' : '#0A6E4F', name);
+    assert.equal(v.get('--a-status-missed-text'), dark ? '#F2704A' : '#B23A1A', name);
+    assert.equal(v.get('--anser-radius-bar'), '16px', name);
+    // A control's edge holds 3:1 against the page.
+    const edge = contrast(rgb(v.get('--a-control-line')), rgb(v.get('--a-surface')));
+    assert.ok(edge >= 3, `control line is ${edge.toFixed(2)}:1 on the surface (${name})`);
+  }
+});
+
+// ------------------------------------------------- Stylesheet rules
+
+test('no stylesheet sets a label in capitals', () => {
+  const files = cssFiles(srcDir);
+  assert.ok(files.length >= 20, `expected every stylesheet, found ${files.length}`);
+  for (const f of files) assert.doesNotMatch(stripComments(readFileSync(f, 'utf8')), /text-transform\s*:\s*uppercase/i, f);
+  assert.doesNotMatch(stripComments(sheetText), /text-transform\s*:\s*uppercase/i, 'dist/anser.css');
+});
+
+test('no component stylesheet carries a hex literal or a palette name', () => {
+  for (const f of cssFiles(join(srcDir, 'components'))) {
+    const css = stripComments(readFileSync(f, 'utf8'));
+    assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b/, f);
+    assert.doesNotMatch(css, /--anser-(ink|blue|paper|cloud|slate|mist|booked|missed)\b/, f);
+  }
+});

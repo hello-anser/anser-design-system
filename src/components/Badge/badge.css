@@ -1,66 +1,46 @@
+/* The canvas's Parts board (BO-784): 28px pills, 13px/600, never an
+   outline. Status text uses the text pairs in tokens.css, which hold
+   4.5:1 on their wash over every surface a label sits on. */
 .anser-badge {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-  font-family: inherit;
-  line-height: 1.4;
-  padding: 3px 9px;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: var(--anser-radius-pill);
+  font-family: inherit;
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1;
   white-space: nowrap;
 }
 
-/* Outcome-chip form: the tone lives in the dot, the chip stays quiet. */
-.anser-badge--dot,
-.anser-badge--neutral {
-  background: var(--anser-panel-3);
-  color: var(--anser-muted);
+.anser-badge--booked {
+  background: var(--a-status-booked-wash);
+  color: var(--a-status-booked-text);
 }
-
-/* Solid tone chips: soft tone wash, tone-strong text. */
-.anser-badge--amber {
-  background: var(--anser-amber-soft);
-  color: var(--anser-amber-strong);
+.anser-badge--answered {
+  background: var(--a-accent-wash);
+  color: var(--a-text-link);
 }
-.anser-badge--green {
-  background: color-mix(in srgb, var(--anser-green) 16%, transparent);
-  color: var(--anser-green);
+.anser-badge--missed {
+  background: var(--a-status-missed-wash);
+  color: var(--a-status-missed-text);
 }
-.anser-badge--red {
-  background: var(--anser-red-soft);
-  color: var(--anser-red);
+.anser-badge--quiet {
+  background: var(--a-surface-raised);
+  color: var(--a-text-secondary);
 }
-.anser-badge--steel {
-  background: color-mix(in srgb, var(--anser-steel) 18%, transparent);
-  color: color-mix(in srgb, var(--anser-steel) 70%, var(--anser-text));
-}
-.anser-badge--navy {
-  background: var(--anser-neutral-btn-bg);
-  color: var(--anser-neutral-btn-text);
+.anser-badge--needs-you {
+  background: var(--a-accent);
+  color: var(--a-text-on-accent);
 }
 
 .anser-badge__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
   flex: none;
-}
-.anser-badge__dot--neutral {
-  background: var(--anser-muted);
-}
-.anser-badge__dot--amber {
-  background: var(--anser-amber);
-}
-.anser-badge__dot--green {
-  background: var(--anser-green);
-}
-.anser-badge__dot--red {
-  background: var(--anser-red);
-}
-.anser-badge__dot--steel {
-  background: var(--anser-steel);
-}
-.anser-badge__dot--navy {
-  background: var(--anser-neutral-btn-bg);
+  width: 7px;
+  height: 7px;
+  border-radius: var(--anser-radius-pill);
+  background: currentColor;
 }

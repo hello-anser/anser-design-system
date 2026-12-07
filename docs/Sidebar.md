@@ -13,7 +13,7 @@ The app's left navigation rail — `Sidebar` (the frame), `SidebarSection` (a la
   <SidebarSection label="Main">
     <SidebarItem icon={<HomeIcon />} href="/home">Home</SidebarItem>
     <SidebarItem icon={<SparkIcon />} active>Demo Room</SidebarItem>
-    <SidebarItem icon={<PhoneIcon />} badge={<Badge tone="amber">3</Badge>}>
+    <SidebarItem icon={<PhoneIcon />} badge={<Badge tone="answered">3</Badge>}>
       Call Log
     </SidebarItem>
   </SidebarSection>
@@ -34,4 +34,4 @@ The app's left navigation rail — `Sidebar` (the frame), `SidebarSection` (a la
 </SidebarItem>
 ```
 
-`SidebarSection`'s `label` renders in the mono micro-label idiom (10px, letter-spaced, uppercase) with 18px of air above — sections, not dividers, are how the rail breathes.
+`SidebarSection`'s `label` renders in sentence case, 13px/600 in the secondary text colour, with 18px of air above — sections, not dividers, are how the rail breathes. Write the label as it should read: the component never changes its case.

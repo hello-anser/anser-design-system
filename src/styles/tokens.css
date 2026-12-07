@@ -215,6 +215,57 @@
   --a-mark: url("logo/anser-mark-navy.svg");
 }
 
+/* The controls on Ali's canvas Parts board (BO-784, 2026-12-07). Part A
+   has no Steel and no danger colour, so they are ours, with a value for
+   every theme. Each block declares concrete values, never an alias of
+   another --a-* name, so a provider stamped with a theme reads its own.
+   Light first: [data-theme="dark"] below has the same specificity as
+   :root and must come after it to win. Contrast measured 2026-12-07:
+   control line 3.4:1 on white, 4.0:1 on ink (3:1 is the floor for a
+   control's edge); every status text at least 4.7:1 on its wash, on
+   white, on cloud and on blue wash, and 4.9:1 on ink-raised. The board's
+   status colours as text on their own wash fall short on a grey card
+   (booked 4.35, missed 4.06), hence the text pairs. */
+:root,
+[data-theme="light"] {
+  --a-control-line:       #868BA3;             /* Steel: anything you type in or press */
+  --a-chosen-line:        var(--anser-blue-deep); /* the one that is chosen */
+  --a-danger:             #B23A1A;             /* delete, in words and outline */
+  --a-text-on-danger:     var(--anser-paper);  /* 6.0:1 */
+  --a-status-booked-text: #0A6E4F;
+  --a-status-booked-wash: color-mix(in srgb, var(--anser-booked) 10%, transparent);
+  --a-status-missed-text: #B23A1A;
+  --a-status-missed-wash: color-mix(in srgb, var(--anser-missed) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --a-control-line:       #6B6F96;
+    --a-chosen-line:        var(--anser-blue);
+    --a-danger:             var(--anser-missed-dark);
+    --a-text-on-danger:     var(--anser-ink);  /* 6.6:1 */
+    --a-status-booked-text: var(--anser-booked-dark);
+    --a-status-booked-wash: color-mix(in srgb, var(--anser-booked-dark) 14%, transparent);
+    --a-status-missed-text: var(--anser-missed-dark);
+    --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
+  }
+}
+[data-theme="dark"] {
+  --a-control-line:       #6B6F96;
+  --a-chosen-line:        var(--anser-blue);
+  --a-danger:             var(--anser-missed-dark);
+  --a-text-on-danger:     var(--anser-ink);
+  --a-status-booked-text: var(--anser-booked-dark);
+  --a-status-booked-wash: color-mix(in srgb, var(--anser-booked-dark) 14%, transparent);
+  --a-status-missed-text: var(--anser-missed-dark);
+  --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
+}
+
+/* The bar radius: the dock and the save bar (BO-424, BO-456). Part A's
+   scale steps from 12px to 20px; the board draws its bars at 16px. */
+:root {
+  --anser-radius-bar: 16px;
+}
+
 /* Which supplied logo file shows. `Wordmark` renders the light-theme
    file and the dark-theme file side by side and lets these pick one,
    so the component never needs a theme selector of its own. */

@@ -19,4 +19,4 @@ The Demo Room readiness pipeline: a horizontal row of step cards joined by hairl
 />
 ```
 
-Each step takes an equal share of the row, so the pipeline suits full-width panels. `detail` is optional — a URL, number, or count set in the mono at 11px. Give it room: six steps want roughly 700px or more.
+Step labels render as written, in sentence case at 13px/600. Each step takes an equal share of the row, so the pipeline suits full-width panels. `detail` is optional — a URL, number, or count set in the mono at 11px. Give it room: six steps want roughly 700px or more.
