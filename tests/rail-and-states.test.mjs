@@ -186,7 +186,7 @@ test('SidebarSection: an icon before the label, hidden from a screen reader', ()
   assert.doesNotMatch(html(h(SidebarSection, { label: 'Business' })), /__icon/);
 });
 
-test('SidebarAccount: the initials, the business, the person and role, a badge above and an action at the end', () => {
+test('SidebarAccount: the initials, the business, the person and role, a badge above and an action under them', () => {
   const markup = html(
     h(SidebarAccount, {
       initials: 'SD',
@@ -224,6 +224,13 @@ test('SidebarAccount: the board\'s row, 36px initials, a 15px name over a 13px l
     if (!r.selectors.some((s) => s.includes('anser-sidebar-account__badge'))) continue;
     for (const [p, val] of r.decls) assert.ok(!(p === 'display' && val === 'none'), `${r.selectors} hides the badge`);
   }
+  // The action takes its own line, starting where the words start, so a
+  // business's name has the row's width rather than what Sign out leaves.
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-sidebar-account__row', 'flex-wrap', light), 'wrap');
+  assert.equal(ruleValue(sheet, '.anser-sidebar-account__action', 'flex', light), '1 0 100%');
+  assert.match(ruleValue(sheet, '.anser-sidebar-account__action', 'padding-left', light), /^calc\(36px \+ /);
+  assert.equal(ruleValue(sheet, '.anser-sidebar-account__action .anser-btn', 'padding-left', light), '0');
 });
 
 // ------------------------------------------------------------- StateCard

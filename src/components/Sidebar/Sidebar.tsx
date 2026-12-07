@@ -265,7 +265,7 @@ export interface SidebarAccountProps extends Omit<HTMLAttributes<HTMLDivElement>
    * "Fixture data" on a screen of invented numbers.
    */
   badge?: ReactNode;
-  /** At the row's end: Sign out. Hidden while the rail is folded, as the board draws it. */
+  /** Under the words, on its own line: Sign out. Hidden while the rail is folded, as the board draws it. */
   action?: ReactNode;
 }
 
