@@ -84,6 +84,10 @@ test('SidebarMeter: 16px in, the 20px radius on the raised surface with a hairli
   // The footer stacks the card over the account row with the rail's own 24px between them.
   assert.equal(ruleValue(sheet, '.anser-sidebar__footer', 'gap', v), '1.5rem');
   assert.equal(ruleValue(sheet, '.anser-sidebar__footer', 'flex-direction', v), 'column');
+  // A rail shorter than its contents scrolls its nav rather than squeezing
+  // the items under the card to their words.
+  assert.equal(ruleValue(sheet, '.anser-sidebar__nav > *', 'flex-shrink', v), '0');
+  assert.equal(ruleValue(sheet, '.anser-sidebar__nav', 'overflow-y', v), 'auto');
 });
 
 test('SidebarMeter: in the rail footer it sits above the account row', () => {
