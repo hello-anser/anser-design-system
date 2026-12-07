@@ -22,6 +22,8 @@ export { Pipeline } from './components/Pipeline/Pipeline';
 export type { PipelineProps, PipelineStep } from './components/Pipeline/Pipeline';
 export { SegmentedControl } from './components/SegmentedControl/SegmentedControl';
 export type { SegmentedControlProps } from './components/SegmentedControl/SegmentedControl';
+export { SaveBar } from './components/SaveBar/SaveBar';
+export type { SaveBarProps } from './components/SaveBar/SaveBar';
 export { Select } from './components/Select/Select';
 export type { SelectProps, SelectOption } from './components/Select/Select';
 export { Slider } from './components/Slider/Slider';

@@ -26,7 +26,7 @@ See `CONTRIBUTING.md` for the component contract. Brand sources live in the pare
 
 ## Tokens, v2 (BO-411, 2026-09-29)
 
-`src/styles/tokens.css` Part A is Samir's `anser-tokens.css` v1.1 verbatim: the palette (`--anser-ink`, `--anser-blue`, ...), the semantic `--a-*` layer that components use, each with a dark partner, and the type, spacing, radius and motion scales. Part B adds an explicit-light partner, the controls' tokens from Ali's canvas Parts board (BO-784: `--a-control-line`, the Steel edge of anything you type in or press; `--a-chosen-line`; `--a-danger` and `--a-text-on-danger`; a text and a wash for the booked and missed labels; and `--anser-radius-bar`, 16px), the two logo display switches Wordmark reads, and the old names below.
+`src/styles/tokens.css` Part A is Samir's `anser-tokens.css` v1.1 verbatim: the palette (`--anser-ink`, `--anser-blue`, ...), the semantic `--a-*` layer that components use, each with a dark partner, and the type, spacing, radius and motion scales. Part B adds an explicit-light partner, the controls' tokens from Ali's canvas Parts board (BO-784: `--a-control-line`, the Steel edge of anything you type in or press; `--a-chosen-line`; `--a-danger` and `--a-text-on-danger`; a text and a wash for the booked and missed labels; and `--anser-radius-bar`, 16px), the save bar's surface and shadow (BO-424: `--a-bar-surface` and `--a-bar-shadow`, the Dock board's card), the two logo display switches Wordmark reads, and the old names below.
 
 ### Old token names (aliases, removed in the release after BO-412 to BO-415)
 

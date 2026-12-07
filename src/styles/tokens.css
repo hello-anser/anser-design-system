@@ -225,10 +225,14 @@
    control's edge); every status text at least 4.7:1 on its wash, on
    white, on cloud and on blue wash, and 4.9:1 on ink-raised. The board's
    status colours as text on their own wash fall short on a grey card
-   (booked 4.35, missed 4.06), hence the text pairs. */
+   (booked 4.35, missed 4.06), hence the text pairs. The save bar's
+   surface and shadow (BO-424) are the Dock board's card: white with a
+   Mist edge in light, ink-raised with a Mist-dark edge in dark, lifted
+   off the page by a soft shadow; the danger text on it is 6.0:1 in light
+   and 4.9:1 in dark. */
 :root,
 [data-theme="light"] {
-  --a-control-line:       #868BA3;             /* Steel: anything you type in or press */
+  --a-control-line:      #868BA3;             /* Steel: anything you type in or press */
   --a-chosen-line:        var(--anser-blue-deep); /* the one that is chosen */
   --a-danger:             #B23A1A;             /* delete, in words and outline */
   --a-text-on-danger:     var(--anser-paper);  /* 6.0:1 */
@@ -236,6 +240,8 @@
   --a-status-booked-wash: color-mix(in srgb, var(--anser-booked) 10%, transparent);
   --a-status-missed-text: #B23A1A;
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed) 10%, transparent);
+  --a-bar-surface:        var(--anser-paper);  /* the save bar, floating over the page */
+  --a-bar-shadow:         0 0 0 1px var(--anser-mist), 0 8px 24px rgba(10, 10, 46, 0.10);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -247,6 +253,8 @@
     --a-status-booked-wash: color-mix(in srgb, var(--anser-booked-dark) 14%, transparent);
     --a-status-missed-text: var(--anser-missed-dark);
     --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
+    --a-bar-surface:        var(--anser-ink-raised);
+    --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
   }
 }
 [data-theme="dark"] {
@@ -258,6 +266,8 @@
   --a-status-booked-wash: color-mix(in srgb, var(--anser-booked-dark) 14%, transparent);
   --a-status-missed-text: var(--anser-missed-dark);
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
+  --a-bar-surface:        var(--anser-ink-raised);
+  --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
 }
 
 /* The bar radius: the dock and the save bar (BO-424, BO-456). Part A's
