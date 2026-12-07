@@ -4,7 +4,7 @@ category: Navigation
 
 # SidebarAccount
 
-The account row at the foot of a `Sidebar`, as the canvas's Sidebar board draws it: the signed-in person's initials in a 36px circle, then the business in 15px/600 over a quieter 13px line (the person and their role), and an action at the end such as Sign out. Folded, the initials alone show; the words stay for a screen reader and the action is not shown.
+The account row at the foot of a `Sidebar`, as the canvas's Sidebar board draws it: the signed-in person's initials in a 36px circle, then the business in 15px/600 over a quieter 13px line (the person and their role), and an action on its own line under them, such as Sign out, its words in line with the name. (The Staff sidebar board draws Sign out at the end of the row; a business's name needs the width, so it goes underneath on both rails.) Folded, the initials alone show; the words stay for a screen reader and the action is not shown.
 
 ```tsx
 <SidebarAccount

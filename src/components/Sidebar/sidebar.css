@@ -277,10 +277,15 @@
   display: flex;
   padding: 0 var(--anser-space-2);
 }
+/* The action (Sign out) takes a line of its own under the words, starting
+   where they start: beside them it left a business's name 86px and broke
+   "Doyle Plumbing & Heating" over three lines. */
 .anser-sidebar-account__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--anser-space-3);
+  column-gap: var(--anser-space-3);
+  row-gap: 0;
   min-width: 0;
   padding: 0 var(--anser-space-2);
 }
@@ -319,9 +324,17 @@
   color: var(--a-text-secondary);
 }
 .anser-sidebar-account__action {
-  flex: none;
-  display: inline-flex;
+  flex: 1 0 100%;
+  display: flex;
   align-items: center;
+  box-sizing: border-box;
+  padding-left: calc(36px + var(--anser-space-3));
+}
+/* A button there reads as the board's link: its words in line with the
+   name above, its 44px height kept. */
+.anser-sidebar-account__action .anser-btn {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Folded: the initials alone, and the badge still showing, centred over
