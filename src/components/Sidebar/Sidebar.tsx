@@ -300,3 +300,52 @@ export function SidebarAccount({
     </div>
   );
 }
+
+export interface SidebarMeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** What is counted, in sentence case: "Minutes". */
+  label: string;
+  /** How much has been used, e.g. 312. */
+  value: number;
+  /** How much is included, e.g. 500. The bar is full at this and stays full past it. */
+  max: number;
+  /**
+   * The figure beside the label, as the screen words it ("312 of 500").
+   * Without it the two numbers are joined with "of", unformatted.
+   */
+  valueText?: string;
+  /** The quieter line under the bar: the plan and when the count starts again. */
+  note?: ReactNode;
+}
+
+/**
+ * The minutes card above the account row, as the canvas's Sidebar board
+ * draws it: the label and "used of included" in 13px, a 6px bar filled in
+ * Anser Blue, and a note under it ("Solo plan · resets 1 Dec"), on the raised
+ * surface with a hairline and the 20px panel radius. It is a `meter` to a
+ * screen reader. Folded, the rail hides it, as the board does.
+ */
+export function SidebarMeter({ label, value, max, valueText, note, className, ...rest }: SidebarMeterProps) {
+  const shown = valueText ?? `${value} of ${max}`;
+  const ratio = max > 0 ? value / max : value > 0 ? 1 : 0;
+  const filled = Math.min(1, Math.max(0, Number.isFinite(ratio) ? ratio : 0));
+  return (
+    <div className={cls('anser-sidebar-meter', className)} {...rest}>
+      <div className="anser-sidebar-meter__head">
+        <span>{label}</span>
+        <span className="anser-sidebar-meter__value">{shown}</span>
+      </div>
+      <div
+        className="anser-sidebar-meter__track"
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={Math.max(0, max)}
+        aria-valuenow={Math.min(Math.max(0, value), Math.max(0, max))}
+        aria-valuetext={shown}
+      >
+        <div className="anser-sidebar-meter__fill" style={{ width: `${Math.round(filled * 1000) / 10}%` }} />
+      </div>
+      {note != null && <div className="anser-sidebar-meter__note">{note}</div>}
+    </div>
+  );
+}

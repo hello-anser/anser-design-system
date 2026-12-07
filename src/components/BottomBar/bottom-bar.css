@@ -1,0 +1,104 @@
+/* The canvas's Phone board (BO-456): the bar fixed to the foot of a 390px
+   screen, its tabs in equal columns, 8px in and 20px under them, a hairline
+   along its top. Each tab is a 22px glyph over a 13px label, at least 52px
+   tall; the current one is the strong text colour at 600. */
+.anser-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: var(--anser-space-2) var(--anser-space-2) calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--a-surface);
+  box-shadow: inset 0 1px 0 var(--a-border);
+  color: var(--a-text-secondary);
+  font-family: var(--anser-font);
+}
+
+.anser-bottom-bar__notice {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--anser-space-2);
+}
+
+.anser-bottom-bar__tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.anser-bottom-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--anser-space-1);
+  min-height: 52px;
+  padding: 0 var(--anser-space-1);
+  border-radius: var(--anser-radius-md);
+  color: var(--a-text-secondary);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-regular);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+.anser-bottom-bar__item::-webkit-details-marker {
+  display: none;
+}
+.anser-bottom-bar__item:hover {
+  color: var(--a-text);
+}
+.anser-bottom-bar__item--active,
+.anser-bottom-bar__more[open] > .anser-bottom-bar__item {
+  color: var(--a-text);
+  font-weight: var(--anser-weight-semi);
+}
+.anser-bottom-bar__item:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+
+.anser-bottom-bar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.anser-bottom-bar__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.anser-bottom-bar__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The More tab is a disclosure; the bar, being fixed, places its sheet. */
+.anser-bottom-bar__more {
+  min-width: 0;
+}
+.anser-bottom-bar__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--anser-space-6);
+  padding: var(--anser-space-6) var(--anser-space-4);
+  background: var(--a-surface);
+  border-radius: var(--anser-radius-lg) var(--anser-radius-lg) 0 0;
+  box-shadow: var(--a-bar-shadow);
+  color: var(--a-text);
+}
