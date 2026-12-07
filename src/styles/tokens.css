@@ -229,7 +229,10 @@
    surface and shadow (BO-424) are the Dock board's card: white with a
    Mist edge in light, ink-raised with a Mist-dark edge in dark, lifted
    off the page by a soft shadow; the danger text on it is 6.0:1 in light
-   and 4.9:1 in dark. */
+   and 4.9:1 in dark. The sign-in pages' aside (BO-798) is the boards'
+   ink panel in light, ink-raised in dark so it still reads as a panel
+   beside the ink page; its words are Cloud (17.9:1 on ink, 16.1:1 on
+   ink-raised) and Slate light (8.7:1 and 7.9:1). */
 :root,
 [data-theme="light"] {
   --a-control-line:      #868BA3;             /* Steel: anything you type in or press */
@@ -242,6 +245,9 @@
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed) 10%, transparent);
   --a-bar-surface:        var(--anser-paper);  /* the save bar, floating over the page */
   --a-bar-shadow:         0 0 0 1px var(--anser-mist), 0 8px 24px rgba(10, 10, 46, 0.10);
+  --a-aside-surface:      var(--anser-ink);    /* the sign-in pages' panel */
+  --a-aside-text:         var(--anser-cloud);
+  --a-aside-muted:        var(--anser-slate-light);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -255,6 +261,9 @@
     --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
     --a-bar-surface:        var(--anser-ink-raised);
     --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
+    --a-aside-surface:      var(--anser-ink-raised);
+    --a-aside-text:         var(--anser-cloud);
+    --a-aside-muted:        var(--anser-slate-light);
   }
 }
 [data-theme="dark"] {
@@ -268,6 +277,9 @@
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
   --a-bar-surface:        var(--anser-ink-raised);
   --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
+  --a-aside-surface:      var(--anser-ink-raised);
+  --a-aside-text:         var(--anser-cloud);
+  --a-aside-muted:        var(--anser-slate-light);
 }
 
 /* The bar radius: the dock and the save bar (BO-424, BO-456). Part A's

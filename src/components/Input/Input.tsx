@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -13,6 +13,16 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   /** JetBrains Mono field text — for URLs, phone numbers, references. */
   mono?: boolean;
+  /**
+   * Something at the right of the label's line, such as a "Forgot your
+   * password?" link (BO-798). The label then needs `label` too.
+   */
+  labelEnd?: ReactNode;
+  /**
+   * Something inside the field at its right end, such as a Show button
+   * (BO-798). The field's text stops short of it.
+   */
+  end?: ReactNode;
 }
 
 /**
@@ -20,7 +30,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * moment — amber border plus a soft ring — so colour lands only where typing happens.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, mono = false, className, ...rest },
+  { label, hint, error, mono = false, labelEnd, end, className, ...rest },
   ref
 ) {
   return (
@@ -29,18 +39,39 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         'anser-input',
         mono && 'anser-input--mono',
         error != null && 'anser-input--error',
+        end != null && 'anser-input--with-end',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      {label != null && <span className="anser-label anser-input__label">{label}</span>}
-      <input
-        ref={ref}
-        className="anser-input__field"
-        aria-invalid={error != null ? true : undefined}
-        {...rest}
-      />
+      {label != null &&
+        (labelEnd != null ? (
+          <span className="anser-input__label-row">
+            <span className="anser-label anser-input__label">{label}</span>
+            {labelEnd}
+          </span>
+        ) : (
+          <span className="anser-label anser-input__label">{label}</span>
+        ))}
+      {end != null ? (
+        <span className="anser-input__control">
+          <input
+            ref={ref}
+            className="anser-input__field"
+            aria-invalid={error != null ? true : undefined}
+            {...rest}
+          />
+          <span className="anser-input__end">{end}</span>
+        </span>
+      ) : (
+        <input
+          ref={ref}
+          className="anser-input__field"
+          aria-invalid={error != null ? true : undefined}
+          {...rest}
+        />
+      )}
       {error != null ? (
         <span className="anser-input__error">{error}</span>
       ) : hint != null ? (

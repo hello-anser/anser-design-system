@@ -23,3 +23,15 @@ Single-line text field. The field rests quietly on the `panel-2` surface; focus 
 ```
 
 `label` renders in the mono instrument idiom above the field; `hint` sits 11px muted below; `error` replaces the hint and turns the field red. All native `<input>` props pass through (`value`, `onChange`, `type`, `disabled`, …).
+
+`labelEnd` puts something at the right of the label's line, and `end` puts something inside the field at its right end; the field's text stops short of it.
+
+```tsx
+<Input
+  label="Password"
+  name="password"
+  type={shown ? 'text' : 'password'}
+  labelEnd={<a href="/forgot-password">Forgot your password?</a>}
+  end={<Button variant="ghost" type="button" aria-label="Show password" onClick={toggle}>Show</Button>}
+/>
+```

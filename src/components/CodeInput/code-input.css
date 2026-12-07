@@ -1,0 +1,38 @@
+/* The two-step code (BO-798): six boxes in one row, 10px apart. */
+.anser-code {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.anser-code__box {
+  height: 64px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anser-radius-md);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-control-line);
+  font-family: inherit;
+  font-size: var(--anser-size-h3);
+  font-weight: var(--anser-weight-semi);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--a-text);
+  transition: box-shadow var(--anser-duration) var(--anser-ease);
+}
+.anser-code__box:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--a-chosen-line), var(--a-focus);
+}
+.anser-code__box:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.anser-code--invalid .anser-code__box {
+  box-shadow: inset 0 0 0 1px var(--a-danger);
+}
+.anser-code--invalid .anser-code__box:focus {
+  box-shadow: inset 0 0 0 2px var(--a-danger), var(--a-focus);
+}

@@ -1,0 +1,35 @@
+import { AuthFrame, Button, Input } from '@anser/ui';
+
+export const SignIn = () => (
+  <AuthFrame
+    headline="Welcome back."
+    sub="Your calls, your bookings and your receptionist are waiting inside."
+    foot="Anser is a trading name of TheABOOD Ltd, London."
+    title="Sign in"
+    lead="Use the email and password for your Anser account."
+    footer={<p>New to Anser? <a href="#">Create an account</a>. It takes a few minutes.</p>}
+  >
+    <Input label="Email" type="email" defaultValue="sean@doyleplumbing.co.uk" />
+    <Input
+      label="Password"
+      type="password"
+      defaultValue="correct-horse"
+      labelEnd={<a href="#">Forgot your password?</a>}
+      end={<Button variant="ghost" type="button" aria-label="Show password">Show</Button>}
+    />
+    <Button variant="primary" block>Sign in</Button>
+  </AuthFrame>
+);
+
+export const WithBack = () => (
+  <AuthFrame
+    headline="Back in within a minute."
+    sub="We email you a link. Open it, choose a new password, and you are signed in."
+    back={<a href="#">Back to sign in</a>}
+    title="Forgot your password?"
+    lead="Type the email for your Anser account and we will send you a link to choose a new one."
+  >
+    <Input label="Email" type="email" />
+    <Button variant="primary" block>Send the link</Button>
+  </AuthFrame>
+);

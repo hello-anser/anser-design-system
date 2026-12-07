@@ -90,3 +90,8 @@
   display: inline-flex;
   align-items: center;
 }
+
+/* As wide as what holds it (BO-798). */
+.anser-btn--block {
+  width: 100%;
+}
