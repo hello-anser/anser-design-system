@@ -1,0 +1,29 @@
+/* — The Getting live board's wait (BO-787): a hairline ring with a Blue Deep
+   arc, 20px with a 3px stroke, or 16px with 2px beside words; one turn a
+   second, and still under reduced motion. — */
+.anser-spinner {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--a-border);
+  border-top-color: var(--a-text-link);
+  border-radius: var(--anser-radius-pill);
+  animation: anser-spinner-turn 1s linear infinite;
+}
+.anser-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+@keyframes anser-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anser-spinner {
+    animation: none;
+  }
+}

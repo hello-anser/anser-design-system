@@ -1,0 +1,96 @@
+/* — The Getting live board's steps (BO-787): a framed list, 20px radius and
+   a hairline, rows of at least 84px with 24px sides split by hairlines; a
+   32px mark, the title 17px/600 over a 15px secondary note, the action at
+   the end; the next row washed blue, a done mark and its words in the
+   booked green. On a phone the action drops under the words. — */
+.anser-step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--anser-radius-lg);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-border);
+  overflow: hidden;
+  font-family: var(--anser-font-sans);
+  color: var(--a-text);
+}
+.anser-step-list__step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--anser-space-4);
+  min-height: 84px;
+  box-sizing: border-box;
+  padding: var(--anser-space-3) var(--anser-space-6);
+}
+.anser-step-list__step + .anser-step-list__step {
+  box-shadow: inset 0 1px 0 var(--a-border);
+}
+.anser-step-list__step--next {
+  background: var(--a-accent-wash);
+}
+.anser-step-list__mark {
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--anser-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--anser-size-small);
+  font-weight: 700;
+  color: var(--a-text);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1.5px var(--a-text-secondary);
+}
+.anser-step-list__step--done .anser-step-list__mark {
+  color: var(--a-surface);
+  background: var(--a-status-booked-text);
+  box-shadow: none;
+}
+.anser-step-list__words {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.anser-step-list__title {
+  font-size: var(--anser-size-body);
+  font-weight: 600;
+}
+.anser-step-list__note {
+  font-size: var(--anser-size-small);
+  line-height: 1.4;
+  color: var(--a-text-secondary);
+}
+.anser-step-list__done,
+.anser-step-list__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--anser-space-2);
+  font-size: var(--anser-size-small);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--a-text-secondary);
+}
+.anser-step-list__done {
+  color: var(--a-status-booked-text);
+}
+.anser-step-list__action a:not(.anser-btn) {
+  color: var(--a-text-secondary);
+}
+@media (max-width: 600px) {
+  .anser-step-list__step {
+    padding: var(--anser-space-3) var(--anser-space-4);
+  }
+  .anser-step-list__words {
+    flex-basis: calc(100% - 48px);
+  }
+  .anser-step-list__done,
+  .anser-step-list__action {
+    margin-left: 48px;
+  }
+}
