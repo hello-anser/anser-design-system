@@ -134,7 +134,9 @@ test('BottomBar: a labelled nav of links, the current one marked, More last as a
 
 test('BottomBar: More lit when the screen is one it lists, with its own label and glyph; a notice above the tabs', () => {
   const more = html(h(BottomBarMore, { active: true, label: 'Everything else', icon: h('svg', { 'data-glyph': 'more' }) }, 'Sheet'));
-  assert.match(more, /<summary class="anser-bottom-bar__item anser-bottom-bar__item--active" aria-current="page">/);
+  // Current in the set of tabs; the page itself is the link inside the sheet.
+  assert.match(more, /<summary class="anser-bottom-bar__item anser-bottom-bar__item--active" aria-current="true">/);
+  assert.doesNotMatch(more, /aria-current="page"/);
   assert.match(more, /data-glyph="more"/);
   assert.doesNotMatch(more, /M5 12h\.01/);
   assert.match(more, />Everything else</);
@@ -167,4 +169,8 @@ test('BottomBar: fixed to the foot, equal columns, tabs 52px with 22px glyphs at
   assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'position', v), 'absolute');
   assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'bottom', v), '100%');
   assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'overflow-y', v), 'auto');
+  // The padding sits inside the height cap, so a long sheet stops short of
+  // the top of the screen rather than running 48px past it.
+  assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'box-sizing', v), 'border-box');
+  assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'max-height', v), 'calc(100dvh - 120px)');
 });

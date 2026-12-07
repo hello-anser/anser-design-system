@@ -72,7 +72,11 @@ export interface BottomBarMoreProps {
   label?: ReactNode;
   /** The glyph. The board's three dots unless one is given. */
   icon?: ReactNode;
-  /** Lit as the current tab: the screen being shown is one of those listed inside. */
+  /**
+   * Lit as the current tab: the screen being shown is one of those listed
+   * inside. It is marked `aria-current="true"`, the current tab of the set;
+   * the link inside the sheet is the one marked as the page.
+   */
   active?: boolean;
   /** Extra classes on the tab. */
   className?: string;
@@ -98,7 +102,10 @@ export const BottomBarMore = forwardRef<HTMLDetailsElement, BottomBarMoreProps>(
     <details ref={ref} className={cls('anser-bottom-bar__more', className)}>
       <summary
         className={cls('anser-bottom-bar__item', active && 'anser-bottom-bar__item--active')}
-        aria-current={active ? 'page' : undefined}
+        // The current page is a link inside the sheet, which carries "page";
+        // More itself is the tab that holds it, so it is current in the set
+        // of tabs, not the page.
+        aria-current={active ? 'true' : undefined}
       >
         <span className="anser-bottom-bar__icon" aria-hidden="true">
           {icon ?? (
