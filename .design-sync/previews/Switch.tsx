@@ -21,3 +21,10 @@ export const NoLabel = () => (
     <Switch defaultChecked aria-label="Answer weekday calls" />
   </div>
 );
+
+export const Locked = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <Switch locked label="Say it is an AI receptionist when asked" />
+    <Switch locked lockedLabel="Always off" label="Read card numbers back" />
+  </div>
+);

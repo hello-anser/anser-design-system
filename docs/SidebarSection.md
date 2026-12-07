@@ -4,7 +4,7 @@ category: Navigation
 
 # SidebarSection
 
-A labelled group of `SidebarItem`s inside a `Sidebar`. The label renders in the instrument-marking idiom (mono, 10px, letter-spaced uppercase) — quiet structure, not decoration.
+A labelled group of `SidebarItem`s inside a `Sidebar`. The label renders as written, in sentence case, 13px/600 in the secondary text colour — quiet structure, not decoration.
 
 ```tsx
 <SidebarSection label="Main">

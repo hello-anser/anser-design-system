@@ -4,30 +4,23 @@ category: Data display
 
 # Badge
 
-Status chip for call outcomes and standing states. Colour is data, not decoration — every tone means one thing, and the call-outcome mapping is fixed:
+A label that only tells you something. It never has an outline, so it is never mistaken for a button. Each tone means one thing:
 
-| Outcome     | Tone      |
-| ----------- | --------- |
-| Booked      | `green`   |
-| Question    | `neutral` |
-| Transferred | `steel`   |
-| Spam        | `red`     |
-| Message     | `amber`   |
+| Tone        | For                                                   |
+| ----------- | ----------------------------------------------------- |
+| `booked`    | A booking made                                        |
+| `answered`  | A question answered                                   |
+| `missed`    | A call missed                                         |
+| `quiet`     | Handed over, message taken, coming soon (the default) |
+| `needs-you` | The one thing the owner has to do                     |
 
-In dense tables and call lists use the dotted form: `dot` puts the tone in a leading 6px dot while the chip itself stays quiet (soft panel background, muted text).
-
-```tsx
-<Badge tone="green" dot>Booked</Badge>
-<Badge tone="steel" dot>Transferred</Badge>
-<Badge tone="red" dot>Spam</Badge>
-```
-
-Without `dot`, the chip goes solid — a soft tone wash with tone-strong text — for standalone states where the colour should carry at a glance:
+`dot` adds a leading 7px dot in the label's own colour, for lists of calls.
 
 ```tsx
-<Badge tone="green">LIVE</Badge>
-<Badge tone="amber">Message taken</Badge>
-<Badge tone="navy">Pro plan</Badge>
+<Badge tone="booked" dot>Booked, Wed 8:30am</Badge>
+<Badge tone="answered" dot>Question answered</Badge>
+<Badge tone="quiet" dot>Handed over</Badge>
+<Badge tone="needs-you">Needs you</Badge>
 ```
 
-`neutral` is the default tone. `navy` is for brand and plan labels, never for outcomes. All native `<span>` props pass through (`title`, `className`, …).
+The tones before BO-784 (`neutral`, `steel`, `green`, `red`, `amber`, `navy`) still work, and render as `quiet`, `quiet`, `booked`, `missed`, `answered` and `needs-you`. Write new code with the new names. All native `<span>` props pass through.

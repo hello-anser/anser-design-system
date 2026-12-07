@@ -4,13 +4,22 @@ category: Actions
 
 # Button
 
-Push button in four weights. The brand law: **amber is a scalpel** — one `primary` button per screen, on the single action that matters most. Everything else is `neutral` (navy), `ghost`, or `danger`.
+Push button, 44px tall, as the canvas's Parts board draws it. **One blue button a section**, on the action that matters most. Red with an outline opens a confirm; solid red is the last press inside it.
 
 ```tsx
-<Button variant="primary">Start demo</Button>
-<Button variant="neutral">Save changes</Button>
-<Button variant="ghost">Cancel</Button>
-<Button variant="danger">Delete number</Button>
+<Button variant="primary">Save changes</Button>
+<Button>Cancel</Button>
+<Button variant="ghost">See every call</Button>
+<Button variant="danger">Delete this caller</Button>
+<Button variant="danger-solid">Yes, delete it</Button>
 ```
 
-Sizes: `md` (default) and `sm` for toolbars and table rows. `icon` takes a leading glyph. All native `<button>` props pass through (`onClick`, `disabled`, `type`, …).
+`neutral` (the default) is the second action: the page colour with a Steel outline. `ghost` is a link in Blue Deep. Sizes: `md` (default) and `sm` for table rows; both are at least 44px tall, `sm` only tightens the type and padding.
+
+`icon` takes a leading glyph. Given with no children, the button is icon-only, a 44px square, and **must** carry an `aria-label`; it throws without one, as does a `danger-solid` button with no words:
+
+```tsx
+<Button variant="ghost" icon={<CloseIcon />} aria-label="Close the drawer" />
+```
+
+All native `<button>` props pass through (`onClick`, `disabled`, `type`, …).

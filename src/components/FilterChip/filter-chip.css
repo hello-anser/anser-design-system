@@ -1,0 +1,53 @@
+/* The canvas's Parts board (BO-784): a 44px pill, 15px/600. */
+.anser-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anser-filter-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-control-line);
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--anser-duration) var(--anser-ease),
+    color var(--anser-duration) var(--anser-ease);
+}
+
+.anser-filter-chip:not(.anser-filter-chip--on):hover {
+  background: var(--a-surface-raised);
+}
+
+/* Pressed: the text colour as the fill, the page colour as the words,
+   so it inverts the same way in both themes. */
+.anser-filter-chip--on {
+  background: var(--a-text);
+  color: var(--a-surface);
+  box-shadow: none;
+}
+
+.anser-filter-chip:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--a-control-line), var(--a-focus);
+}
+.anser-filter-chip--on:focus-visible {
+  box-shadow: var(--a-focus);
+}
+
+.anser-filter-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

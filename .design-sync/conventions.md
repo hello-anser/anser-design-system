@@ -50,7 +50,7 @@ Read `styles.css` (tokens + every component's CSS) before styling anything custo
     <Card title="Recent calls" note="Live from your Anser line" actions={<Button variant="ghost" size="sm">View all</Button>}>
       <Table
         columns={['Time', 'Caller', 'Outcome']}
-        rows={[[<span className="anser-mono">14:22</span>, <span className="anser-mono">07911 123456</span>, <Badge dot tone="green">Booked</Badge>]]}
+        rows={[[<span className="anser-mono">14:22</span>, <span className="anser-mono">07911 123456</span>, <Badge dot tone="booked">Booked</Badge>]]}
       />
     </Card>
     <Button variant="primary">Start demo</Button>
