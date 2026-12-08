@@ -26,6 +26,8 @@ export { Spinner } from './components/Spinner/Spinner';
 export type { SpinnerProps } from './components/Spinner/Spinner';
 export { StepList } from './components/StepList/StepList';
 export type { StepListProps, StepListStep } from './components/StepList/StepList';
+export { Menu, MenuItem } from './components/Menu/Menu';
+export type { MenuProps, MenuItemProps } from './components/Menu/Menu';
 export { Modal } from './components/Modal/Modal';
 export type { ModalProps } from './components/Modal/Modal';
 export { Drawer } from './components/Drawer/Drawer';
