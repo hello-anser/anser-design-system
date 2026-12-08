@@ -1,0 +1,115 @@
+/* The canvas's RulesDrawers board (BO-791): a 520px sheet at the right
+   edge, 32px in, 24px between its parts, the heading 27px/600, the close
+   button a 44px square, Cancel and Save at the foot on the right. */
+.anser-drawer {
+  position: fixed;
+  inset: 0;
+  /* A transformed ancestor turns fixed positioning container-relative; the
+     explicit viewport height keeps the sheet full height there too. */
+  height: 100vh;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: var(--anser-font-sans);
+}
+
+.anser-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  /* Dark canvas at 55%: the Modal's scrim, identical in both themes. */
+  background: rgba(11, 19, 32, 0.55);
+}
+
+.anser-drawer__panel {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: var(--anser-radius-lg);
+  background: var(--a-bar-surface);
+  box-shadow: var(--a-bar-shadow);
+  color: var(--a-text);
+}
+
+.anser-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.anser-drawer__words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.anser-drawer__title {
+  margin: 0;
+  font-size: var(--anser-size-h3);
+  line-height: 1.2;
+  font-weight: var(--anser-weight-semi);
+  letter-spacing: -0.02em;
+  color: var(--a-text);
+}
+
+.anser-drawer__description {
+  margin: 0;
+  font-size: var(--anser-size-small);
+  line-height: 1.5;
+  color: var(--a-text-secondary);
+}
+
+.anser-drawer__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--anser-radius-md);
+  background: transparent;
+  color: var(--a-text);
+  cursor: pointer;
+}
+.anser-drawer__close:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+
+.anser-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: var(--anser-size-small);
+}
+
+.anser-drawer__footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* On a phone the sheet is the whole screen. */
+@media (max-width: 719.98px) {
+  .anser-drawer {
+    padding: 0;
+  }
+  .anser-drawer__panel {
+    width: 100% !important;
+    border-radius: 0;
+    padding: 24px 20px;
+  }
+}
