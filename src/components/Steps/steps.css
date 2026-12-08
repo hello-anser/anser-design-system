@@ -1,0 +1,71 @@
+/* — The Sign-up steps board (BO-806): 28px marks, 13px/600 numbers; done
+   is the booked green with a tick, the step being taken is ink, a step to
+   come is a quiet outline; a 2px line joins each mark to the one before it,
+   green up to the step being taken. Each name sits under its mark, 13px,
+   600 on the step being taken, so four steps fit a 340px panel. — */
+.anser-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--anser-font);
+  color: var(--a-text);
+}
+.anser-steps__step {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--anser-space-2);
+}
+.anser-steps__step + .anser-steps__step::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: calc(50% + 20px);
+  left: calc(-50% + 20px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--a-border);
+}
+.anser-steps__step--done::before,
+.anser-steps__step--current::before {
+  background: var(--a-status-booked-text);
+}
+.anser-steps__mark {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--anser-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text-secondary);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1.5px var(--a-text-secondary);
+}
+.anser-steps__step--done .anser-steps__mark {
+  color: var(--a-surface);
+  background: var(--a-status-booked-text);
+  box-shadow: none;
+}
+.anser-steps__step--current .anser-steps__mark {
+  color: var(--a-surface);
+  background: var(--a-text);
+  box-shadow: none;
+}
+.anser-steps__name {
+  max-width: 100%;
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-medium);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--a-text-secondary);
+}
+.anser-steps__step--current .anser-steps__name {
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text);
+}
