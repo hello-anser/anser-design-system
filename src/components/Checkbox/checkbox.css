@@ -1,0 +1,29 @@
+/* — The Sign up board's terms line (BO-806): a 20px box with a Blue Deep
+   tick beside 15px words, the row at least 44px tall so the whole of it is
+   a target; the words may hold links, which keep the link colour. — */
+.anser-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--anser-space-3);
+  min-height: 44px;
+  font-family: var(--anser-font);
+  font-size: var(--anser-size-small);
+  line-height: 1.45;
+  color: var(--a-text);
+  cursor: pointer;
+}
+.anser-checkbox__box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--a-text-link);
+  cursor: pointer;
+}
+.anser-checkbox__box:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+.anser-checkbox__words a {
+  color: var(--a-text-link);
+}
