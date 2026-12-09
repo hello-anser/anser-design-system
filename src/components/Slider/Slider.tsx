@@ -10,6 +10,13 @@ export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   lo?: ReactNode;
   /** The owner's word for the high end, under the track's right edge, e.g. "Faster". */
   hi?: ReactNode;
+  /**
+   * A word under the track at one value between the ends, e.g. the recommended
+   * setting: `{ at: 3, label: 'Recommended' }`. Drawn at `(at − min) / (max − min)`
+   * of the track's width in the ends' style, and hidden from a screen reader,
+   * because the value words already say it.
+   */
+  mark?: { at: number; label: ReactNode };
   /** Extra class on the root. */
   className?: string;
 }
@@ -21,7 +28,7 @@ export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
  * is shown, because an owner reads "a little slower", not 0.9.
  */
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
-  { label, valueText, lo, hi, className, id, disabled, ...rest },
+  { label, valueText, lo, hi, mark, className, id, disabled, ...rest },
   ref
 ) {
   const generated = useId();
@@ -47,12 +54,35 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
         </div>
       )}
       <input ref={ref} id={inputId} type="range" disabled={disabled} className="anser-slider__input" {...rest} />
-      {(lo != null || hi != null) && (
+      {(lo != null || hi != null || mark != null) && (
         <div className="anser-slider__ends" aria-hidden="true">
           <span>{lo}</span>
+          {mark != null && (
+            <span className="anser-slider__mark" style={markPlace(mark.at, rest.min, rest.max)}>
+              {mark.label}
+            </span>
+          )}
           <span>{hi}</span>
         </div>
       )}
     </div>
   );
 });
+
+/**
+ * Where a mark sits under the track, as a share of its width: `at` between the
+ * input's `min` and `max` (a range input's own defaults, 0 and 100, when
+ * unset). The word is shifted left by the same share, so it is centred under
+ * the middle and never runs past either end.
+ */
+function markPlace(
+  at: number,
+  min: number | string | undefined,
+  max: number | string | undefined,
+): { left: string; transform: string } {
+  const lo = min === undefined || min === '' ? 0 : Number(min);
+  const hi = max === undefined || max === '' ? 100 : Number(max);
+  const share = hi > lo ? Math.min(1, Math.max(0, (at - lo) / (hi - lo))) : 0;
+  const percent = `${Math.round(share * 10000) / 100}%`;
+  return { left: percent, transform: `translateX(-${percent})` };
+}
