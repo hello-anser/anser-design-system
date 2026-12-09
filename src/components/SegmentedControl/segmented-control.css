@@ -42,3 +42,62 @@
   padding: 5px 10px;
   font-size: 11.5px;
 }
+
+/* With a `name`: a radio group a plain form posts. The pill is the radio's
+   label; the radio is visually hidden and the chosen pill is drawn from
+   `:checked`, so whatever sets the radios moves the pill. */
+
+.anser-segmented-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--anser-font-sans);
+}
+
+.anser-segmented-field__label {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a-text);
+}
+
+.anser-segmented-field__hint {
+  font-size: 11.5px;
+  color: var(--a-text-secondary);
+}
+
+.anser-segmented__pill--radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.anser-segmented__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.anser-segmented__pill--radio:has(> .anser-segmented__input:checked),
+.anser-segmented__pill--radio:has(> .anser-segmented__input:checked):hover {
+  background: var(--anser-neutral-btn-bg);
+  color: var(--anser-neutral-btn-text);
+  border-color: var(--anser-neutral-btn-bg);
+}
+
+.anser-segmented__pill--radio:has(> .anser-segmented__input:focus-visible) {
+  outline: 2px solid var(--anser-amber);
+  outline-offset: 1px;
+}

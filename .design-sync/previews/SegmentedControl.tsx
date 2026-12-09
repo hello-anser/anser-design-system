@@ -23,3 +23,19 @@ export const DateRangeSmall = () => (
     defaultValue="7d"
   />
 );
+
+export const NamedInAForm = () => (
+  <form>
+    <SegmentedControl
+      name="window"
+      label="Hand over"
+      hint="Read against your opening hours. Outside it, the receptionist takes a message."
+      options={[
+        { label: 'Any time', value: 'any' },
+        { label: 'In your hours', value: 'in_hours' },
+        { label: 'Out of hours', value: 'out_of_hours' },
+      ]}
+      defaultValue="in_hours"
+    />
+  </form>
+);
