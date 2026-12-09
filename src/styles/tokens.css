@@ -215,6 +215,25 @@
   --a-mark: url("logo/anser-mark-navy.svg");
 }
 
+/* The browser's own controls (BO-868, 2026-12-09): a checkbox, a
+   select and its list, a date or time box and a scrollbar are drawn by
+   the browser for the colour scheme the page declares, not from these
+   tokens, so each theme declares its scheme beside its colours. With no
+   theme stamped the operating system's preference decides, as it does
+   for the tokens above. A provider stamped with a theme carries its own,
+   so a dark dock under a light page draws dark controls. */
+:root:not([data-theme]) {
+  color-scheme: light dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 /* The controls on Ali's canvas Parts board (BO-784, 2026-12-07). Part A
    has no Steel and no danger colour, so they are ours, with a value for
    every theme. Each block declares concrete values, never an alias of
