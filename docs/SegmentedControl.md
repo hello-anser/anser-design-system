@@ -32,3 +32,19 @@ Use `value` for controlled selection, `defaultValue` for uncontrolled. `size="sm
   value="7d"
 />
 ```
+
+Give it a `name` and it is a radio group a plain form posts with no script: each pill holds a visually hidden radio, the arrow keys move between pills, and the pills sit in a `fieldset` with `label` as its legend and `hint` under them. The chosen pill is drawn from the checked radio, so a form that resets its fields moves the pill too. Without a `name`, `label` and `hint` are not drawn and the pills are buttons that post nothing.
+
+```tsx
+<SegmentedControl
+  name="window"
+  label="Hand over"
+  hint="Read against your opening hours."
+  options={[
+    { label: 'Any time', value: 'any' },
+    { label: 'In your hours', value: 'in_hours' },
+    { label: 'Out of hours', value: 'out_of_hours' },
+  ]}
+  defaultValue="in_hours"
+/>
+```
