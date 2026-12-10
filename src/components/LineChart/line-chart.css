@@ -1,0 +1,155 @@
+/* — The Home board's "Calls, last 14 days" (BO-875): tick numbers in a narrow
+   column left of the plot, a hairline rule per tick, a smoothed line in Anser
+   Blue over a light fill, a dot per point, a one-letter label under each.
+   Every dot shows its tip on hover and on keyboard focus. — */
+.anser-line-chart {
+  display: grid;
+  column-gap: 10px;
+  row-gap: var(--anser-space-4);
+  width: 100%;
+  font-family: var(--anser-font-sans);
+}
+
+.anser-line-chart__y {
+  position: relative;
+}
+
+.anser-line-chart__tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: var(--anser-size-fine);
+  line-height: 16px;
+  color: var(--a-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.anser-line-chart__plot {
+  position: relative;
+  min-width: 0;
+}
+
+.anser-line-chart__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--a-border);
+}
+
+.anser-line-chart__drawing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.anser-line-chart__area {
+  fill: var(--a-accent);
+  fill-opacity: 0.1;
+}
+
+.anser-line-chart__line {
+  fill: none;
+  stroke: var(--a-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The point is a 24px target centred on its dot. */
+.anser-line-chart__point {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: var(--anser-radius-pill);
+  outline: none;
+  cursor: default;
+}
+
+.anser-line-chart__point:focus-visible {
+  box-shadow: var(--a-focus);
+}
+
+.anser-line-chart__dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+  overflow: visible;
+}
+
+/* The rest are hollow: the card's colour inside a blue ring. */
+.anser-line-chart__dot circle {
+  fill: var(--a-surface-raised);
+  stroke: var(--a-accent);
+  stroke-width: 2;
+}
+
+/* The one that matters is solid blue, ringed in the card's colour. */
+.anser-line-chart__point--highlight .anser-line-chart__dot circle {
+  fill: var(--a-accent);
+  stroke: var(--a-surface-raised);
+}
+
+.anser-line-chart__point:hover .anser-line-chart__dot circle,
+.anser-line-chart__point:focus-visible .anser-line-chart__dot circle {
+  fill: var(--a-text);
+  stroke: var(--a-surface-raised);
+}
+
+.anser-line-chart__tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--a-text);
+  color: var(--a-surface);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Near the ends the tip leans inwards, so it stays inside the card. */
+.anser-line-chart__point--start .anser-line-chart__tip {
+  left: 0;
+  transform: none;
+}
+
+.anser-line-chart__point--end .anser-line-chart__tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.anser-line-chart__point:hover .anser-line-chart__tip,
+.anser-line-chart__point:focus-visible .anser-line-chart__tip {
+  display: inline-flex;
+}
+
+.anser-line-chart__x {
+  display: grid;
+}
+
+.anser-line-chart__label {
+  min-width: 0;
+  text-align: center;
+  font-size: var(--anser-size-fine);
+  line-height: 16px;
+  color: var(--a-text-secondary);
+}
+
+.anser-line-chart__label--highlight {
+  font-weight: var(--anser-weight-bold);
+  color: var(--a-text);
+}
