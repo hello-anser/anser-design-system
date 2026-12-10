@@ -20,6 +20,8 @@ export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip'
 export type { FilterChipProps, FilterChipGroupProps } from './components/FilterChip/FilterChip';
 export { Input } from './components/Input/Input';
 export type { InputProps } from './components/Input/Input';
+export { LineChart } from './components/LineChart/LineChart';
+export type { LineChartProps, LineChartPoint } from './components/LineChart/LineChart';
 export { Meter } from './components/Meter/Meter';
 export type { MeterProps } from './components/Meter/Meter';
 export { Spinner } from './components/Spinner/Spinner';
