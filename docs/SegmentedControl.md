@@ -33,6 +33,19 @@ Use `value` for controlled selection, `defaultValue` for uncontrolled. `size="sm
 />
 ```
 
+`size="lg"` is the one choice at the head of a page, as the plan page's monthly or yearly switch: 44px pills at 15px in one outlined track.
+
+```tsx
+<SegmentedControl
+  size="lg"
+  options={[
+    { label: 'Pay monthly', value: 'month' },
+    { label: 'Pay yearly, and pay less', value: 'year' },
+  ]}
+  value="month"
+/>
+```
+
 Give it a `name` and it is a radio group a plain form posts with no script: each pill holds a visually hidden radio, the arrow keys move between pills, and the pills sit in a `fieldset` with `label` as its legend and `hint` under them. The chosen pill is drawn from the checked radio, so a form that resets its fields moves the pill too. Without a `name`, `label` and `hint` are not drawn and the pills are buttons that post nothing.
 
 ```tsx

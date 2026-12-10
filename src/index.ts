@@ -26,6 +26,8 @@ export { Meter } from './components/Meter/Meter';
 export type { MeterProps } from './components/Meter/Meter';
 export { Spinner } from './components/Spinner/Spinner';
 export type { SpinnerProps } from './components/Spinner/Spinner';
+export { Icon, ICONS, ICON_NAMES } from './components/Icon/Icon';
+export type { IconProps, IconName } from './components/Icon/Icon';
 export { StepList } from './components/StepList/StepList';
 export type { StepListProps, StepListStep } from './components/StepList/StepList';
 export { Menu, MenuItem } from './components/Menu/Menu';
