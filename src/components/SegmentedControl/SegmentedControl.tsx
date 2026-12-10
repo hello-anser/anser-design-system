@@ -9,8 +9,13 @@ export interface SegmentedControlProps {
   defaultValue?: string;
   /** Called with the picked option's `value`. Optional — the control renders fine without it. */
   onChange?: (value: string) => void;
-  /** Pill height. `md` is the default; `sm` for toolbars and inline range pickers. */
-  size?: 'sm' | 'md';
+  /**
+   * Pill height. `md` is the default; `sm` for toolbars and inline range
+   * pickers; `lg` is the SignUpPlan board's monthly or yearly switch, 44px
+   * pills at 15px in one outlined track, for the one choice at the head of a
+   * page.
+   */
+  size?: 'sm' | 'md' | 'lg';
   /**
    * The form field's name. With it, the pills are a radio group a plain form
    * posts with no script: each pill holds a visually hidden

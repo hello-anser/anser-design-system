@@ -24,6 +24,17 @@ export const DateRangeSmall = () => (
   />
 );
 
+export const PlanSwitchLarge = () => (
+  <SegmentedControl
+    size="lg"
+    options={[
+      { label: 'Pay monthly', value: 'month' },
+      { label: 'Pay yearly, and pay less', value: 'year' },
+    ]}
+    defaultValue="month"
+  />
+);
+
 export const NamedInAForm = () => (
   <form>
     <SegmentedControl

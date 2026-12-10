@@ -43,6 +43,41 @@
   font-size: 11.5px;
 }
 
+/* `lg`: the SignUpPlan board's switch. The pills sit in one outlined track,
+   borderless, 44px high with 22px either side at 15px; the chosen one is
+   filled as `md` fills it, and the others are bare text on the track. */
+
+.anser-segmented--lg {
+  gap: 0;
+  flex-wrap: nowrap;
+  padding: var(--anser-space-1);
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-control-line);
+}
+
+.anser-segmented--lg .anser-segmented__pill {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-medium);
+  color: var(--a-text);
+  background: transparent;
+}
+
+.anser-segmented--lg .anser-segmented__pill:hover {
+  background: var(--a-surface-sunken);
+}
+
+.anser-segmented--lg .anser-segmented__pill--on,
+.anser-segmented--lg .anser-segmented__pill--on:hover,
+.anser-segmented--lg .anser-segmented__pill--radio:has(> .anser-segmented__input:checked) {
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-surface);
+  background: var(--a-text);
+}
+
 /* With a `name`: a radio group a plain form posts. The pill is the radio's
    label; the radio is visually hidden and the chosen pill is drawn from
    `:checked`, so whatever sets the radios moves the pill. */

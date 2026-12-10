@@ -1,0 +1,17 @@
+.anser-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.anser-icon--muted {
+  color: var(--a-text-secondary);
+}
+
+.anser-icon--positive {
+  color: var(--a-status-booked-text);
+}
+
+.anser-icon--info {
+  color: var(--a-text-link);
+}
