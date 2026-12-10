@@ -54,7 +54,7 @@ test('a label makes it an image a screen reader names; size, tone and weight are
 test('each tone is a semantic token, never a hex', () => {
   assert.equal(decl('.anser-icon--muted', 'color'), 'var(--a-text-secondary)');
   assert.equal(decl('.anser-icon--positive', 'color'), 'var(--a-status-booked-text)');
-  assert.equal(decl('.anser-icon--link', 'color'), 'var(--a-text-link)');
+  assert.equal(decl('.anser-icon--info', 'color'), 'var(--a-text-link)');
 });
 
 const INTERVALS = [

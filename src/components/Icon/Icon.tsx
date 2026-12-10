@@ -34,9 +34,10 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'
   /**
    * The glyph's colour, from the semantic tokens. `current` (the default)
    * takes the text colour around it; `muted` is secondary text; `positive`
-   * is the booked green the boards tick a line with; `link` is Blue Deep.
+   * is the booked green the boards tick a line with; `info` is Blue Deep,
+   * the link colour, as SignUpPay ticks Stripe's points.
    */
-  tone?: 'current' | 'muted' | 'positive' | 'link';
+  tone?: 'current' | 'muted' | 'positive' | 'info';
   /** Overrides the glyph's own stroke weight. */
   strokeWidth?: number;
   /**

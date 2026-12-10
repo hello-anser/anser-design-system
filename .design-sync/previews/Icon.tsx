@@ -18,7 +18,7 @@ export const BesideALine = () => (
 export const Tones = () => (
   <div style={{ display: 'flex', gap: 16 }}>
     <Icon name="check" tone="positive" />
-    <Icon name="check" tone="link" />
+    <Icon name="check" tone="info" />
     <Icon name="shield-check" tone="positive" size={22} />
     <Icon name="lock" tone="muted" size={24} />
   </div>
