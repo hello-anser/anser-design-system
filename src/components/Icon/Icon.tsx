@@ -7,7 +7,7 @@ import type { SVGAttributes } from 'react';
  * size; `strokeWidth` overrides it where a board draws one heavier (the
  * 14px tick in a filled circle is 3).
  */
-export const ICONS = {
+const ICONS = {
   /** VerifyEmail's "Check your email" tile; ConfirmEmail's address tile. */
   mail: { d: 'M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 6l9 7 9-7', stroke: 1.75 },
   /** VerifyEmail: "The link works once, for 24 hours." */
@@ -25,9 +25,6 @@ export const ICONS = {
 } as const;
 
 export type IconName = keyof typeof ICONS;
-
-/** Every name, in the set's order. */
-export const ICON_NAMES = Object.keys(ICONS) as IconName[];
 
 export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'children' | 'fill' | 'stroke'> {
   /** Which glyph. */

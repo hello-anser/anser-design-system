@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Icon, ICONS, ICON_NAMES, SegmentedControl } from '../dist/index.js';
+import { Icon, SegmentedControl } from '../dist/index.js';
 import { parseCss } from './css.mjs';
 
 const h = createElement;
@@ -15,16 +15,26 @@ const sheet = parseCss(readFileSync(new URL('../dist/anser.css', import.meta.url
 const rule = (selector) => sheet.filter((r) => !r.media && r.selectors.includes(selector));
 const decl = (selector, prop) => rule(selector).flatMap((r) => r.decls).find(([p]) => p === prop)?.[1];
 
-test('the set holds the seven glyphs the sign-up boards draw', () => {
-  assert.deepEqual(ICON_NAMES, ['mail', 'clock', 'message', 'check', 'shield-check', 'lock', 'arrow-right']);
-});
+// Each name's path and stroke, as the board that draws it has them. The
+// app's own test reads each path out of its board again, so a glyph that
+// drifts from its board fails there too.
+const GLYPHS = {
+  mail: ['M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 6l9 7 9-7', 1.75],
+  clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 1.9],
+  message: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 10h10M7 14h6', 1.9],
+  check: ['M5 12.5l4.5 4.5L19 7.5', 2.4],
+  'shield-check': ['M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.500-7-5.500-7-10V6zM9 12l2 2 4-4', 1.9],
+  lock: ['M7 11V8a5 5 0 0 1 10 0v3M6 11h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z', 1.75],
+  'arrow-right': ['M5 12h14M13 6l6 6-6 6', 2.2],
+};
+const ICON_NAMES = Object.keys(GLYPHS);
 
 test('every name renders one stroked path in currentColor, hidden from a screen reader', () => {
   for (const name of ICON_NAMES) {
     const markup = renderToStaticMarkup(h(Icon, { name }));
     assert.equal(
       markup,
-      `<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ICONS[name].stroke}" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="${name}" aria-hidden="true"><path d="${ICONS[name].d}"></path></svg>`,
+      `<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${GLYPHS[name][1]}" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="${name}" aria-hidden="true"><path d="${GLYPHS[name][0]}"></path></svg>`,
       name,
     );
     assert.doesNotMatch(markup, /#[0-9a-f]{3,8}\b/i, `${name} carries a hex colour`);

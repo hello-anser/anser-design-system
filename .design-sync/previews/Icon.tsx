@@ -1,8 +1,10 @@
-import { Icon, ICON_NAMES } from '@anser/ui';
+import { Icon } from '@anser/ui';
+
+const NAMES = ['mail', 'clock', 'message', 'check', 'shield-check', 'lock', 'arrow-right'] as const;
 
 export const Set = () => (
   <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-    {ICON_NAMES.map((name) => (
+    {NAMES.map((name) => (
       <Icon key={name} name={name} size={24} label={name} />
     ))}
   </div>
