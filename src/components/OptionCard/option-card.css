@@ -96,3 +96,26 @@
   line-height: 1.5;
   color: var(--a-text-secondary);
 }
+
+/* The AdminCustomerNew board's plan tile (BO-922): a card with a price is a
+   column, 8px between its parts and 16px padding; its first row the label at
+   17px with the 20px ring at that row's far end, both from the row's top;
+   and a group of priced cards sets them 12px apart. */
+.anser-option-cards--priced {
+  gap: 12px;
+}
+
+.anser-option-card--priced {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 16px;
+}
+
+.anser-option-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--anser-size-body);
+}

@@ -18,16 +18,17 @@ One choice of a few, as a card with a radio ring. The chosen one is washed blue 
 />
 ```
 
-A card can carry a `price` (15px, 600) under its label and `lines` under that, each its own 13px line, as the AdminCustomerNew board draws a plan:
+A card given a `price` is the AdminCustomerNew board's plan tile: a column, 8px between its parts and 16px padding, its first row the label at 17px with the ring at that row's far end, then the price (15px, 600), then `lines`, each its own 13px line. A group whose options carry a price sets its cards 12px apart. A card with no price draws as above. The figures here are an example, a heating firm's own cover plans:
 
 ```tsx
 <OptionCardGroup
-  label="Plan they bought"
-  name="plan"
+  label="Cover they chose"
+  name="cover"
   columns={3}
   options={[
-    { label: 'Solo', value: 'solo', price: '£119 a month', lines: ['500 minutes', '1 call at a time', '1 phone number'] },
-    { label: 'Team', value: 'team', price: '£359 a month', lines: ['1,800 minutes', '3 calls at a time', '3 phone numbers'] },
+    { label: 'Basic', value: 'basic', price: '£8 a month', lines: ['One boiler service a year', 'Phone help'] },
+    { label: 'Boiler', value: 'boiler', price: '£14 a month', lines: ['One boiler service a year', 'Breakdown visits', 'Parts and labour'] },
+    { label: 'Home', value: 'home', price: 'From £22 a month', lines: ['Boiler, plumbing and drains', 'Breakdown visits', 'Parts and labour'] },
   ]}
 />
 ```

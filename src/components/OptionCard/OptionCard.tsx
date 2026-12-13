@@ -8,8 +8,10 @@ export interface OptionCardProps
   /** An optional 13px line under the label. */
   note?: string;
   /**
-   * An optional price under the label, 15px and 600, as the AdminCustomerNew
-   * board draws a plan's ("£99 a month").
+   * An optional price, 15px and 600, as the AdminCustomerNew board draws a
+   * plan's. A card with a price is that board's tile: a column, 8px between
+   * its parts and 16px padding, its first row the label at 17px with the ring
+   * at that row's far end, then the price, then the lines.
    */
   price?: string;
   /** Optional lines under the price, each its own 13px line, as the board lists what a plan includes. */
@@ -27,34 +29,60 @@ export const OptionCard = forwardRef<HTMLButtonElement, OptionCardProps>(functio
   { label, note, price, lines, checked = false, className, type = 'button', ...rest },
   ref
 ) {
+  const priced = price != null;
+  const ring = (
+    <span className="anser-option-card__ring" aria-hidden="true">
+      {checked && <span className="anser-option-card__dot" />}
+    </span>
+  );
+  const noteLine = note != null && <span className="anser-option-card__note">{note}</span>;
+  const lineList = lines != null && lines.length > 0 && (
+    <span className="anser-option-card__lines">
+      {lines.map((line, i) => (
+        <span key={i} className="anser-option-card__line">
+          {line}
+        </span>
+      ))}
+    </span>
+  );
   return (
     <button
       ref={ref}
       type={type}
       role="radio"
       aria-checked={checked}
-      className={['anser-option-card', checked ? 'anser-option-card--on' : undefined, className]
+      className={[
+        'anser-option-card',
+        priced ? 'anser-option-card--priced' : undefined,
+        checked ? 'anser-option-card--on' : undefined,
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       {...rest}
     >
-      <span className="anser-option-card__ring" aria-hidden="true">
-        {checked && <span className="anser-option-card__dot" />}
-      </span>
-      <span className="anser-option-card__text">
-        <span className="anser-option-card__label">{label}</span>
-        {note != null && <span className="anser-option-card__note">{note}</span>}
-        {price != null && <span className="anser-option-card__price">{price}</span>}
-        {lines != null && lines.length > 0 && (
-          <span className="anser-option-card__lines">
-            {lines.map((line, i) => (
-              <span key={i} className="anser-option-card__line">
-                {line}
-              </span>
-            ))}
+      {priced ? (
+        // The AdminCustomerNew board's plan tile: the label and the ring in
+        // one row, the ring at its far end, then the price and the lines.
+        <>
+          <span className="anser-option-card__head">
+            <span className="anser-option-card__label">{label}</span>
+            {ring}
           </span>
-        )}
-      </span>
+          {noteLine}
+          <span className="anser-option-card__price">{price}</span>
+          {lineList}
+        </>
+      ) : (
+        <>
+          {ring}
+          <span className="anser-option-card__text">
+            <span className="anser-option-card__label">{label}</span>
+            {noteLine}
+            {lineList}
+          </span>
+        </>
+      )}
     </button>
   );
 });
@@ -106,6 +134,8 @@ export function OptionCardGroup({
   const chosen = value !== undefined ? value : internal;
   const enabled = options.filter((o) => !o.disabled);
   const tabStop = enabled.some((o) => o.value === chosen) ? chosen : enabled[0]?.value;
+  // Priced cards are the AdminCustomerNew board's plan tiles, 12px apart.
+  const priced = options.some((o) => o.price != null);
 
   const choose = (next: string) => {
     if (value === undefined) setInternal(next);
@@ -130,7 +160,9 @@ export function OptionCardGroup({
     <div
       role="radiogroup"
       aria-label={label}
-      className={['anser-option-cards', className].filter(Boolean).join(' ')}
+      className={['anser-option-cards', priced ? 'anser-option-cards--priced' : undefined, className]
+        .filter(Boolean)
+        .join(' ')}
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       onKeyDown={onKeyDown}
     >

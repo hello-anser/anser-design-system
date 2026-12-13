@@ -254,40 +254,72 @@ test('OptionCardGroup: one tab stop on the chosen card, a hidden input for the f
   assert.match(controlled, /aria-checked="true"[^>]*>.*Out of hours/);
 });
 
-// BO-918: the AdminCustomerNew board's plan card, the price over its lines.
-test('OptionCard: a price under the label, then each line its own line, in order', () => {
+// BO-918, BO-922: the AdminCustomerNew board's plan tile. The figures are an
+// example, a heating firm's own cover plans, never Anser's.
+test('OptionCard: a priced card draws the label and the ring in one row, then the price, then each line its own line', () => {
   const card = html(
-    h(OptionCard, { label: 'Team', price: '£359 a month', lines: ['1,800 minutes', '3 calls at a time', '3 phone numbers'] }),
+    h(OptionCard, { label: 'Boiler', price: '£14 a month', lines: ['One boiler service a year', 'Breakdown visits', 'Parts and labour'] }),
   );
-  assert.ok(
-    card.includes(
-      '<span class="anser-option-card__text"><span class="anser-option-card__label">Team</span><span class="anser-option-card__price">£359 a month</span><span class="anser-option-card__lines"><span class="anser-option-card__line">1,800 minutes</span><span class="anser-option-card__line">3 calls at a time</span><span class="anser-option-card__line">3 phone numbers</span></span></span>',
-    ),
+  assert.equal(
     card,
+    '<button type="button" role="radio" aria-checked="false" class="anser-option-card anser-option-card--priced">' +
+      '<span class="anser-option-card__head"><span class="anser-option-card__label">Boiler</span><span class="anser-option-card__ring" aria-hidden="true"></span></span>' +
+      '<span class="anser-option-card__price">£14 a month</span>' +
+      '<span class="anser-option-card__lines"><span class="anser-option-card__line">One boiler service a year</span><span class="anser-option-card__line">Breakdown visits</span><span class="anser-option-card__line">Parts and labour</span></span>' +
+      '</button>',
   );
-  assert.doesNotMatch(card, /__note/);
+  assert.doesNotMatch(card, /__note|__text/);
+  // Chosen, the dot sits in the ring at the row's far end.
+  const on = html(h(OptionCard, { label: 'Boiler', price: '£14 a month', checked: true }));
+  assert.match(on, /class="anser-option-card anser-option-card--priced anser-option-card--on"/);
+  assert.match(on, /<span class="anser-option-card__head"><span class="anser-option-card__label">Boiler<\/span><span class="anser-option-card__ring" aria-hidden="true"><span class="anser-option-card__dot"><\/span><\/span><\/span><span class="anser-option-card__price">/);
 });
 
-test('OptionCard: neither price nor lines draws the card exactly as before, note included', () => {
+test('OptionCard: with no price the card draws byte for byte as before, the ring first, note and lines included', () => {
+  // The markup ea3da1e (BO-919's head) rendered for these props.
+  assert.equal(
+    html(h(OptionCard, { label: 'Every call', note: 'Your phone never rings first.' })),
+    '<button type="button" role="radio" aria-checked="false" class="anser-option-card"><span class="anser-option-card__ring" aria-hidden="true"></span><span class="anser-option-card__text"><span class="anser-option-card__label">Every call</span><span class="anser-option-card__note">Your phone never rings first.</span></span></button>',
+  );
+  assert.equal(
+    html(h(OptionCard, { label: 'After no answer', checked: true, lines: ['First', 'Second'] })),
+    '<button type="button" role="radio" aria-checked="true" class="anser-option-card anser-option-card--on"><span class="anser-option-card__ring" aria-hidden="true"><span class="anser-option-card__dot"></span></span><span class="anser-option-card__text"><span class="anser-option-card__label">After no answer</span><span class="anser-option-card__lines"><span class="anser-option-card__line">First</span><span class="anser-option-card__line">Second</span></span></span></button>',
+  );
   const props = { label: 'Every call', note: 'Your phone never rings first.' };
-  const card = html(h(OptionCard, props));
-  assert.doesNotMatch(card, /__price|__lines/);
-  assert.equal(html(h(OptionCard, { ...props, lines: [] })), card);
-  assert.match(card, /<span class="anser-option-card__label">Every call<\/span><span class="anser-option-card__note">Your phone never rings first\.<\/span><\/span><\/button>$/);
+  assert.equal(html(h(OptionCard, { ...props, lines: [] })), html(h(OptionCard, props)));
 });
 
-test('OptionCardGroup: passes each option\'s price and lines to its card', () => {
+test('OptionCardGroup: passes each option\'s price and lines to its card, and a priced group is marked for its 12px gap', () => {
   const group = html(
     h(OptionCardGroup, {
-      label: 'Plan they bought',
+      label: 'Cover they chose',
       options: [
-        { label: 'Solo', value: 'solo', price: '£119 a month', lines: ['500 minutes'] },
-        { label: 'Team', value: 'team' },
+        { label: 'Basic', value: 'basic', price: '£8 a month', lines: ['Phone help'] },
+        { label: 'Callout', value: 'callout' },
       ],
     }),
   );
-  assert.match(group, /Solo<\/span><span class="anser-option-card__price">£119 a month<\/span><span class="anser-option-card__lines"><span class="anser-option-card__line">500 minutes<\/span><\/span>/);
+  assert.match(group, /class="anser-option-cards anser-option-cards--priced"/);
+  assert.match(group, /Basic<\/span><span class="anser-option-card__ring" aria-hidden="true"><\/span><\/span><span class="anser-option-card__price">£8 a month<\/span><span class="anser-option-card__lines"><span class="anser-option-card__line">Phone help<\/span><\/span>/);
   assert.equal(group.match(/__price/g).length, 1);
+  const plain = html(h(OptionCardGroup, { label: 'When', options: [{ label: 'A', value: 'a' }] }));
+  assert.match(plain, /class="anser-option-cards"/);
+  assert.doesNotMatch(plain, /--priced/);
+});
+
+test('OptionCard: a priced card is a column 8px apart in 16px padding, the label row 17px with the ring at its far end from the top, and priced cards 12px apart', () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-option-card--priced', 'flex-direction', v), 'column');
+  assert.equal(ruleValue(sheet, '.anser-option-card--priced', 'gap', v), '8px');
+  assert.equal(ruleValue(sheet, '.anser-option-card--priced', 'padding', v), '16px');
+  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'display', v), 'flex');
+  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'justify-content', v), 'space-between');
+  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'align-items', v), 'flex-start');
+  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-option-cards--priced', 'gap', v), '12px');
+  // The unpriced card keeps its row.
+  assert.equal(ruleValue(sheet, '.anser-option-card', 'align-items', v), 'center');
+  assert.equal(ruleValue(sheet, '.anser-option-cards', 'gap', v), '8px');
 });
 
 test('OptionCard: the price is 15px/600, the lines 13px at line height 1.5 in the secondary words colour, in every theme', () => {
