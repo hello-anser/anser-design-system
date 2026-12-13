@@ -9,7 +9,7 @@ import { createElement, isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { parseCss, ruleValue, themeVars } from './css.mjs';
-import { AuthFrame, Button, CodeInput, Icon, Input } from '../dist/index.js';
+import { AuthFrame, Button, CodeInput, Icon, Input, Steps } from '../dist/index.js';
 
 const h = createElement;
 const sheet = parseCss(readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8'));
@@ -260,4 +260,41 @@ test('AuthFrame: the frame colours its links but not a link worn as a button, so
   assert.throws(() => ruleValue(sheet, '.anser-auth a', 'color', v), /declares no color/);
   const css = readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /\.anser-auth a\s*\{/);
+});
+
+// BO-917: SignUp.dc.html draws SignUpSteps across the panel, above the form.
+test('AuthFrame: steps are drawn first in the panel, before the back link, the glyph and the title', () => {
+  const steps = h(Steps, { label: 'Sign-up steps', steps: ['Your details', 'Your plan', 'Payment', 'Ready'], current: 1 });
+  const page = renderToStaticMarkup(
+    h(AuthFrame, {
+      headline: 'One quick check.',
+      steps,
+      back: h('a', { href: '/register' }, 'Back'),
+      glyph: h(Icon, { name: 'mail', size: 30 }),
+      title: 'Check your email',
+    }),
+  );
+  assert.ok(
+    page.includes(`<div class="anser-auth__panel"><div class="anser-auth__steps">${renderToStaticMarkup(steps)}</div><div class="anser-auth__back">`),
+    page,
+  );
+  assert.ok(page.indexOf('anser-auth__steps') < page.indexOf('anser-auth__glyph'));
+  assert.ok(page.indexOf('anser-auth__glyph') < page.indexOf('anser-auth__title'));
+  assert.equal(page.match(/anser-auth__steps/g).length, 1);
+});
+
+test('AuthFrame: no steps draws the frame exactly as before', () => {
+  const props = { headline: 'Welcome back.', back: h('a', { href: '/' }, 'Back'), title: 'Sign in' };
+  const page = renderToStaticMarkup(h(AuthFrame, props));
+  assert.doesNotMatch(page, /anser-auth__steps/);
+  assert.equal(renderToStaticMarkup(h(AuthFrame, { ...props, steps: null })), page);
+  assert.match(page, /<div class="anser-auth__panel"><div class="anser-auth__back">/);
+});
+
+test('AuthFrame: the steps slot spans the panel and lets what it holds shrink with it', () => {
+  const v = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-auth__steps', 'align-self', v), 'stretch');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps', 'min-width', v), '0');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps > *', 'width', v), '100%');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps > *', 'min-width', v), '0');
 });

@@ -1,4 +1,4 @@
-import { AuthFrame, Button, Icon, Input } from '@anser/ui';
+import { AuthFrame, Button, Icon, Input, Steps } from '@anser/ui';
 
 export const SignIn = () => (
   <AuthFrame
@@ -56,6 +56,7 @@ export const WithPoints = () => (
       { title: 'No contract', line: 'Pay monthly or yearly, with a 30-day money-back guarantee.' },
     ]}
     foot="Anser is a trading name of TheABOOD Ltd, London."
+    steps={<Steps label="Sign-up steps" steps={['Your details', 'Your plan', 'Payment', 'Ready']} current={1} />}
     title="Create your account"
     lead="A few details first. You choose a plan and pay on the next steps."
   >

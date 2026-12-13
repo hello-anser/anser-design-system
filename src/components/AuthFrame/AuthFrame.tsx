@@ -24,6 +24,12 @@ export interface AuthFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   points?: AuthFramePoint[];
   /** The aside's foot: who trades as Anser. */
   foot?: ReactNode;
+  /**
+   * Where the person is in a run of pages, as the SignUp board draws
+   * `SignUpSteps`: drawn first in the panel, above the back link, the glyph
+   * and the title, across the panel's whole width. Pass a `Steps`.
+   */
+  steps?: ReactNode;
   /** A link back, above the title ("Back", "Back to sign in"). */
   back?: ReactNode;
   /**
@@ -46,7 +52,8 @@ export interface AuthFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
 /**
  * The signed-out pages' frame: an ink aside with the logo, a headline and a
  * line or a list of points under it, and the page's own panel beside it,
- * 420px wide and centred, with an optional glyph in a tile above the title.
+ * 420px wide and centred, with optional steps across its top and an optional
+ * glyph in a tile above the title.
  * The aside always places the reversed logo, because it is ink in both
  * themes. Below 860px the aside is a band with the logo alone.
  */
@@ -55,6 +62,7 @@ export function AuthFrame({
   sub,
   points,
   foot,
+  steps,
   back,
   glyph,
   title,
@@ -91,6 +99,7 @@ export function AuthFrame({
       </aside>
       <main className="anser-auth__main">
         <div className="anser-auth__panel">
+          {steps != null && <div className="anser-auth__steps">{steps}</div>}
           {back != null && <div className="anser-auth__back">{back}</div>}
           {glyph != null && (
             <span className="anser-auth__glyph" aria-hidden="true">

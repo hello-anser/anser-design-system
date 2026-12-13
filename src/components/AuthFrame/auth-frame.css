@@ -109,6 +109,16 @@
 .anser-auth__panel p {
   margin: 0;
 }
+/* SignUp's steps (BO-917): first in the panel and across its whole width,
+   so on a 390px phone they shrink with the panel rather than run past it. */
+.anser-auth__steps {
+  align-self: stretch;
+  min-width: 0;
+}
+.anser-auth__steps > * {
+  width: 100%;
+  min-width: 0;
+}
 .anser-auth__back {
   align-self: flex-start;
   display: flex;
