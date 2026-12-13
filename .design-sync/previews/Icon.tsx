@@ -13,6 +13,17 @@ const NAMES = [
   'phone-forward',
   'chat',
   'person',
+  'home',
+  'phone',
+  'people',
+  'bubble',
+  'checklist',
+  'sliders',
+  'card',
+  'gear',
+  'chevron-right',
+  'alert',
+  'copy',
 ] as const;
 
 export const Set = () => (
@@ -54,5 +65,14 @@ export const InATile = () => (
         <Icon name={name} size={22} />
       </span>
     ))}
+  </div>
+);
+export const InTheRail = () => (
+  <div style={{ display: 'flex', gap: 12 }}>
+    {(['home', 'phone', 'calendar', 'people', 'bubble', 'book', 'checklist', 'sliders', 'clock', 'card', 'gear'] as const).map(
+      (name) => (
+        <Icon key={name} name={name} size={20} strokeWidth={1.75} />
+      ),
+    )}
   </div>
 );

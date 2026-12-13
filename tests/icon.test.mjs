@@ -35,6 +35,29 @@ const GLYPHS = {
   ],
   chat: ['M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 10h8M8 13h5', 1.75],
   person: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1', 1.75],
+  // BO-910: the Sidebar board's nav glyphs (its bookings, knowledge and phone
+  // and hours glyphs are `calendar`, `book` and `clock`), the Rules board's
+  // row chevron, and the DivertHelpers board's alert and copy glyphs.
+  home: ['M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', 1.75],
+  phone: ['M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z', 1.75],
+  people: [
+    'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M19 14a5 5 0 0 1 3 5v2',
+    1.75,
+  ],
+  bubble: ['M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 1.75],
+  checklist: ['M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', 1.75],
+  sliders: ['M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4', 1.75],
+  card: ['M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4', 1.75],
+  gear: [
+    'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
+    1.75,
+  ],
+  'chevron-right': ['M9 6l6 6-6 6', 1.75],
+  alert: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v5M12 16v.5', 1.9],
+  copy: [
+    'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+    1.9,
+  ],
 };
 const ICON_NAMES = Object.keys(GLYPHS);
 
@@ -55,6 +78,21 @@ test("the Receptionist tiles draw at 22px, as the board's 40px tile holds them",
     const markup = renderToStaticMarkup(h(Icon, { name, size: 22 }));
     assert.match(markup, /^<svg class="anser-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /, name);
     assert.ok(markup.includes(`<path d="${GLYPHS[name][0]}"></path>`), name);
+  }
+});
+
+test("the Sidebar's glyphs draw at 20px in the rail and 22px in the bar, every one at the rail's 1.75", () => {
+  const NAV = ['home', 'phone', 'calendar', 'people', 'bubble', 'book', 'checklist', 'sliders', 'clock', 'card', 'gear'];
+  for (const size of [20, 22]) {
+    for (const name of NAV) {
+      // `clock` is 1.9 beside a line of words; the rail draws it at 1.75.
+      const markup = renderToStaticMarkup(h(Icon, { name, size, strokeWidth: 1.75 }));
+      assert.equal(
+        markup,
+        `<svg class="anser-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="${name}" aria-hidden="true"><path d="${GLYPHS[name][0]}"></path></svg>`,
+        `${name} at ${size}`,
+      );
+    }
   }
 });
 
