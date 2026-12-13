@@ -9,7 +9,7 @@ import { createElement, isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { parseCss, ruleValue, themeVars } from './css.mjs';
-import { AuthFrame, Button, CodeInput, Input } from '../dist/index.js';
+import { AuthFrame, Button, CodeInput, Icon, Input } from '../dist/index.js';
 
 const h = createElement;
 const sheet = parseCss(readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8'));
@@ -66,6 +66,44 @@ test('AuthFrame: the aside carries the logo, the headline, the line under it and
 test('AuthFrame: no back, lead or footer when none is given, and no rule', () => {
   const page = renderToStaticMarkup(h(AuthFrame, { headline: 'Nearly back in.', title: 'Set a new password' }));
   assert.doesNotMatch(page, /anser-auth__back|anser-auth__lead|anser-auth__rule|anser-auth__footer|anser-auth__sub/);
+});
+
+test('AuthFrame: a glyph is drawn above the title in its tile, after the back link, hidden from a screen reader', () => {
+  const page = renderToStaticMarkup(
+    h(AuthFrame, {
+      headline: 'One quick check.',
+      back: h('a', { href: '/register' }, 'Back'),
+      glyph: h(Icon, { name: 'mail', size: 30 }),
+      title: 'Check your email',
+    }),
+  );
+  assert.match(
+    page,
+    /<div class="anser-auth__back"><a href="\/register">Back<\/a><\/div><span class="anser-auth__glyph" aria-hidden="true"><svg class="anser-icon" width="30" height="30" [^>]*data-icon="mail"[^>]*>.*?<\/svg><\/span><div class="anser-auth__heading"><h1 class="anser-auth__title">Check your email<\/h1>/,
+  );
+  assert.equal(page.match(/anser-auth__glyph/g).length, 1);
+});
+
+test('AuthFrame: no glyph draws no tile, the frame exactly as before', () => {
+  const props = { headline: 'Welcome back.', back: h('a', { href: '/' }, 'Back'), title: 'Sign in', lead: 'Use your email.' };
+  const page = renderToStaticMarkup(h(AuthFrame, props));
+  assert.doesNotMatch(page, /anser-auth__glyph/);
+  assert.equal(renderToStaticMarkup(h(AuthFrame, { ...props, glyph: null })), page);
+  assert.match(page, /<div class="anser-auth__back"><a href="\/">Back<\/a><\/div><div class="anser-auth__heading">/);
+});
+
+test('AuthFrame: the glyph tile is 64px on the cards\' radius, the Blue wash with the link colour in light and its dark partners in dark', () => {
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const v = themeVars(sheet, ctx);
+    const dark = DARK.has(name);
+    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'background', v), dark ? '#10203F' : '#E8F5FF', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'color', v), dark ? '#4FBDFF' : '#0B6FC4', name);
+  }
+  const v = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'width', v), '64px');
+  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'height', v), '64px');
+  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'border-radius', v), '20px');
+  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'align-self', v), 'flex-start');
 });
 
 test('AuthFrame: an ink aside in every theme, ink-raised in dark, Cloud words and Slate-light lines, and always the reversed logo', () => {

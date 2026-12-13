@@ -4,7 +4,7 @@ category: Layout
 
 # AuthFrame
 
-The frame of every signed-out page: an ink aside with the logo, a headline and a line under it, and the page's own panel beside it, 420px wide and centred. The aside is ink in both themes, so it always places the reversed logo. A rule separates the form from its way out (`footer`). Below 860px the aside is a band with the logo alone.
+The frame of every signed-out page: an ink aside with the logo, a headline and a line under it, and the page's own panel beside it, 420px wide and centred. The aside is ink in both themes, so it always places the reversed logo. A rule separates the form from its way out (`footer`). A `glyph` above the title is drawn in a 64px tile on the Blue wash, in the link colour, and hidden from a screen reader; pass an `Icon` at the board's size. Below 860px the aside is a band with the logo alone.
 
 ```tsx
 <AuthFrame
@@ -25,6 +25,18 @@ The frame of every signed-out page: an ink aside with the logo, a headline and a
   back={<a href="/sign-in">Back</a>}
   title="Enter your code"
   lead="The six digits showing in your authenticator app for Anser."
+>
+  …
+</AuthFrame>
+```
+
+```tsx
+<AuthFrame
+  headline="One quick check."
+  sub="We confirm your email so only you can open your account and hear your calls."
+  glyph={<Icon name="mail" size={30} />}
+  title="Check your email"
+  lead="Open the link we sent to confirm the address is yours, then you choose your plan."
 >
   …
 </AuthFrame>

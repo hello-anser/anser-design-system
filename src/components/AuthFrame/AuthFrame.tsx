@@ -11,6 +11,13 @@ export interface AuthFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   foot?: ReactNode;
   /** A link back, above the title ("Back", "Back to sign in"). */
   back?: ReactNode;
+  /**
+   * A glyph above the title, drawn in the boards' 64px tile on the Blue wash
+   * in the link colour, as VerifyEmail's "Check your email" draws `mail`:
+   * pass an `Icon` at the board's size (`<Icon name="mail" size={30} />`).
+   * Decorative, so hidden from a screen reader; the title speaks.
+   */
+  glyph?: ReactNode;
   /** The page's own heading, the form's title. */
   title: string;
   /** The line under the title. */
@@ -23,7 +30,8 @@ export interface AuthFrameProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
 
 /**
  * The signed-out pages' frame: an ink aside with the logo, a headline and a
- * line under it, and the page's own panel beside it, 420px wide and centred.
+ * line under it, and the page's own panel beside it, 420px wide and centred,
+ * with an optional glyph in a tile above the title.
  * The aside always places the reversed logo, because it is ink in both
  * themes. Below 860px the aside is a band with the logo alone.
  */
@@ -32,6 +40,7 @@ export function AuthFrame({
   sub,
   foot,
   back,
+  glyph,
   title,
   lead,
   footer,
@@ -52,6 +61,11 @@ export function AuthFrame({
       <main className="anser-auth__main">
         <div className="anser-auth__panel">
           {back != null && <div className="anser-auth__back">{back}</div>}
+          {glyph != null && (
+            <span className="anser-auth__glyph" aria-hidden="true">
+              {glyph}
+            </span>
+          )}
           <div className="anser-auth__heading">
             <h1 className="anser-auth__title">{title}</h1>
             {lead != null && <div className="anser-auth__lead">{lead}</div>}
