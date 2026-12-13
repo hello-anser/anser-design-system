@@ -74,6 +74,22 @@ const ICONS = {
     d: 'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
     stroke: 1.9,
   },
+  // The AdminSidebar board's staff rail glyphs, at 20px, stroked at 1.75.
+  // Its Team glyph is `people` and the lock beside "Superadmin only" is
+  // `lock` (drawn there at 14px and 1.9).
+  /** AdminSidebar: Customers, a building. */
+  building: { d: 'M4 20V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v14M14 10h5a1 1 0 0 1 1 1v9M3 20h18M8 9h2M8 13h2M8 17h2', stroke: 1.75 },
+  /** AdminSidebar: Demos, a screen on a stand with a play mark. */
+  screen: {
+    d: 'M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 20h8M12 16v4M10.5 8v4l3.5-2z',
+    stroke: 1.75,
+  },
+  /** AdminSidebar: Our lines, a pulse. */
+  pulse: { d: 'M3 12h4l2-6 4 12 2-6h6', stroke: 1.75 },
+  /** AdminSidebar: Switches, a toggle. */
+  toggle: { d: 'M8 7h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8zM16 11h.01M5 19h14', stroke: 1.75 },
+  /** AdminCustomerNew, AdminCustomer, AdminDemo: the back arrow before "Customers" or "Demos", at 18px. */
+  'chevron-left': { d: 'M15 6l-6 6 6 6', stroke: 2 },
 } as const;
 
 export type IconName = keyof typeof ICONS;

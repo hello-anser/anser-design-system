@@ -58,6 +58,13 @@ const GLYPHS = {
     'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
     1.9,
   ],
+  // BO-915: the AdminSidebar board's staff rail glyphs (its Team glyph is
+  // `people`, its lock `lock`) and the staff boards' back arrow.
+  building: ['M4 20V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v14M14 10h5a1 1 0 0 1 1 1v9M3 20h18M8 9h2M8 13h2M8 17h2', 1.75],
+  screen: ['M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 20h8M12 16v4M10.5 8v4l3.5-2z', 1.75],
+  pulse: ['M3 12h4l2-6 4 12 2-6h6', 1.75],
+  toggle: ['M8 7h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8zM16 11h.01M5 19h14', 1.75],
+  'chevron-left': ['M15 6l-6 6 6 6', 2],
 };
 const ICON_NAMES = Object.keys(GLYPHS);
 
@@ -94,6 +101,21 @@ test("the Sidebar's glyphs draw at 20px in the rail and 22px in the bar, every o
       );
     }
   }
+});
+
+test("the staff rail's glyphs draw at 20px at 1.75, and the back arrow at 18px at 2", () => {
+  for (const name of ['building', 'screen', 'pulse', 'toggle', 'people']) {
+    const markup = renderToStaticMarkup(h(Icon, { name, size: 20, strokeWidth: 1.75 }));
+    assert.equal(
+      markup,
+      `<svg class="anser-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="${name}" aria-hidden="true"><path d="${GLYPHS[name][0]}"></path></svg>`,
+      name,
+    );
+  }
+  assert.equal(
+    renderToStaticMarkup(h(Icon, { name: 'chevron-left', size: 18 })),
+    '<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="chevron-left" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>',
+  );
 });
 
 test('a label makes it an image a screen reader names; size, tone and weight are props', () => {

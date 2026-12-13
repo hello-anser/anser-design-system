@@ -24,6 +24,11 @@ const NAMES = [
   'chevron-right',
   'alert',
   'copy',
+  'building',
+  'screen',
+  'pulse',
+  'toggle',
+  'chevron-left',
 ] as const;
 
 export const Set = () => (
@@ -74,5 +79,12 @@ export const InTheRail = () => (
         <Icon key={name} name={name} size={20} strokeWidth={1.75} />
       ),
     )}
+  </div>
+);
+export const InTheStaffRail = () => (
+  <div style={{ display: 'flex', gap: 12 }}>
+    {(['building', 'screen', 'pulse', 'toggle', 'people'] as const).map((name) => (
+      <Icon key={name} name={name} size={20} strokeWidth={1.75} />
+    ))}
   </div>
 );
