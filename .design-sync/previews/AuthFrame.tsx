@@ -46,3 +46,20 @@ export const WithGlyph = () => (
     <Button variant="neutral">Send it again</Button>
   </AuthFrame>
 );
+
+export const WithPoints = () => (
+  <AuthFrame
+    headline="Every call answered, even when you can’t."
+    points={[
+      { title: 'Knows your business from day one', line: 'It reads your website, so it can answer your callers’ questions straight away.' },
+      { title: 'Keep your own number', line: 'Your phone passes calls to Anser when you choose: always, when you are busy, or out of hours.' },
+      { title: 'No contract', line: 'Pay monthly or yearly, with a 30-day money-back guarantee.' },
+    ]}
+    foot="Anser is a trading name of TheABOOD Ltd, London."
+    title="Create your account"
+    lead="A few details first. You choose a plan and pay on the next steps."
+  >
+    <Input label="Business name" defaultValue="Doyle Plumbing & Heating" />
+    <Button variant="primary" block>Create account</Button>
+  </AuthFrame>
+);
