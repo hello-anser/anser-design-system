@@ -1,6 +1,19 @@
 import { Icon } from '@anser/ui';
 
-const NAMES = ['mail', 'clock', 'message', 'check', 'shield-check', 'lock', 'arrow-right'] as const;
+const NAMES = [
+  'mail',
+  'clock',
+  'message',
+  'check',
+  'shield-check',
+  'lock',
+  'arrow-right',
+  'book',
+  'calendar',
+  'phone-forward',
+  'chat',
+  'person',
+] as const;
 
 export const Set = () => (
   <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
@@ -21,5 +34,25 @@ export const Tones = () => (
     <Icon name="check" tone="info" />
     <Icon name="shield-check" tone="positive" size={22} />
     <Icon name="lock" tone="muted" size={24} />
+  </div>
+);
+export const InATile = () => (
+  <div style={{ display: 'flex', gap: 12 }}>
+    {(['book', 'calendar', 'phone-forward', 'chat', 'mail', 'person'] as const).map((name) => (
+      <span
+        key={name}
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 12,
+          background: 'var(--a-surface-sunken)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon name={name} size={22} />
+      </span>
+    ))}
   </div>
 );
