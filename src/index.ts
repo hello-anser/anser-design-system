@@ -2,6 +2,8 @@ export { AnserProvider } from './components/AnserProvider/AnserProvider';
 export type { AnserProviderProps } from './components/AnserProvider/AnserProvider';
 export { AuthFrame } from './components/AuthFrame/AuthFrame';
 export type { AuthFrameProps, AuthFramePoint } from './components/AuthFrame/AuthFrame';
+export { Avatar } from './components/Avatar/Avatar';
+export type { AvatarProps } from './components/Avatar/Avatar';
 export { Badge } from './components/Badge/Badge';
 export type { BadgeProps, BadgeTone, BadgeLegacyTone } from './components/Badge/Badge';
 export { BarChart } from './components/BarChart/BarChart';

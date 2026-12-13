@@ -1,0 +1,18 @@
+/* The AdminTeam board's initials (BO-919): a 36px circle on the sunken
+   surface, the letters at 13px and 600 in the words colour. */
+.anser-avatar {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-surface-sunken);
+  color: var(--a-text);
+  font-family: var(--anser-font);
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1;
+}
