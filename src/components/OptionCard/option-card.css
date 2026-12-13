@@ -80,3 +80,19 @@
   line-height: 1.45;
   color: var(--a-text-secondary);
 }
+
+/* The AdminCustomerNew board's plan card (BO-918): the price at 15px/600
+   under the name, then what the plan includes, one 13px line each. */
+.anser-option-card__price {
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+}
+
+.anser-option-card__lines {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-regular);
+  line-height: 1.5;
+  color: var(--a-text-secondary);
+}

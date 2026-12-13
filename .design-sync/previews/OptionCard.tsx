@@ -33,3 +33,17 @@ export const OnItsOwn = () => (
     <OptionCard label="Not chosen" />
   </div>
 );
+
+export const WithPriceAndLines = () => (
+  <div style={{ maxWidth: 720 }}>
+    <OptionCardGroup
+      label="Plan they bought"
+      columns={3}
+      options={[
+        { label: 'Solo', value: 'solo', price: '£119 a month', lines: ['500 minutes', '1 call at a time', '1 phone number'] },
+        { label: 'Team', value: 'team', price: '£359 a month', lines: ['1,800 minutes', '3 calls at a time', '3 phone numbers'] },
+        { label: 'Scale', value: 'scale', price: 'From £599 a month', lines: ['from 3,000 minutes', 'calls at once: custom', 'phone numbers: custom'] },
+      ]}
+    />
+  </div>
+);

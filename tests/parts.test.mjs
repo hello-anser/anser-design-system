@@ -254,6 +254,59 @@ test('OptionCardGroup: one tab stop on the chosen card, a hidden input for the f
   assert.match(controlled, /aria-checked="true"[^>]*>.*Out of hours/);
 });
 
+// BO-918: the AdminCustomerNew board's plan card, the price over its lines.
+test('OptionCard: a price under the label, then each line its own line, in order', () => {
+  const card = html(
+    h(OptionCard, { label: 'Team', price: '£359 a month', lines: ['1,800 minutes', '3 calls at a time', '3 phone numbers'] }),
+  );
+  assert.ok(
+    card.includes(
+      '<span class="anser-option-card__text"><span class="anser-option-card__label">Team</span><span class="anser-option-card__price">£359 a month</span><span class="anser-option-card__lines"><span class="anser-option-card__line">1,800 minutes</span><span class="anser-option-card__line">3 calls at a time</span><span class="anser-option-card__line">3 phone numbers</span></span></span>',
+    ),
+    card,
+  );
+  assert.doesNotMatch(card, /__note/);
+});
+
+test('OptionCard: neither price nor lines draws the card exactly as before, note included', () => {
+  const props = { label: 'Every call', note: 'Your phone never rings first.' };
+  const card = html(h(OptionCard, props));
+  assert.doesNotMatch(card, /__price|__lines/);
+  assert.equal(html(h(OptionCard, { ...props, lines: [] })), card);
+  assert.match(card, /<span class="anser-option-card__label">Every call<\/span><span class="anser-option-card__note">Your phone never rings first\.<\/span><\/span><\/button>$/);
+});
+
+test('OptionCardGroup: passes each option\'s price and lines to its card', () => {
+  const group = html(
+    h(OptionCardGroup, {
+      label: 'Plan they bought',
+      options: [
+        { label: 'Solo', value: 'solo', price: '£119 a month', lines: ['500 minutes'] },
+        { label: 'Team', value: 'team' },
+      ],
+    }),
+  );
+  assert.match(group, /Solo<\/span><span class="anser-option-card__price">£119 a month<\/span><span class="anser-option-card__lines"><span class="anser-option-card__line">500 minutes<\/span><\/span>/);
+  assert.equal(group.match(/__price/g).length, 1);
+});
+
+test('OptionCard: the price is 15px/600, the lines 13px at line height 1.5 in the secondary words colour, in every theme', () => {
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const v = themeVars(sheet, ctx);
+    assert.equal(
+      ruleValue(sheet, '.anser-option-card__lines', 'color', v),
+      ruleValue(sheet, '.anser-option-card__note', 'color', v),
+      name,
+    );
+  }
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-option-card__price', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-option-card__price', 'font-weight', v), '600');
+  assert.equal(ruleValue(sheet, '.anser-option-card__lines', 'font-size', v), '0.8125rem');
+  assert.equal(ruleValue(sheet, '.anser-option-card__lines', 'line-height', v), '1.5');
+  assert.equal(ruleValue(sheet, '.anser-option-card__lines', 'flex-direction', v), 'column');
+});
+
 // ------------------------------------------------------------- Tokens
 
 test('the Parts board tokens resolve in every theme, light and dark values as drawn', () => {

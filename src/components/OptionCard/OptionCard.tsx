@@ -7,6 +7,13 @@ export interface OptionCardProps
   label: string;
   /** An optional 13px line under the label. */
   note?: string;
+  /**
+   * An optional price under the label, 15px and 600, as the AdminCustomerNew
+   * board draws a plan's ("£99 a month").
+   */
+  price?: string;
+  /** Optional lines under the price, each its own 13px line, as the board lists what a plan includes. */
+  lines?: readonly string[];
   /** Whether this is the chosen one. Sets `aria-checked`. */
   checked?: boolean;
 }
@@ -17,7 +24,7 @@ export interface OptionCardProps
  * which owns the choosing and the arrow keys.
  */
 export const OptionCard = forwardRef<HTMLButtonElement, OptionCardProps>(function OptionCard(
-  { label, note, checked = false, className, type = 'button', ...rest },
+  { label, note, price, lines, checked = false, className, type = 'button', ...rest },
   ref
 ) {
   return (
@@ -37,6 +44,16 @@ export const OptionCard = forwardRef<HTMLButtonElement, OptionCardProps>(functio
       <span className="anser-option-card__text">
         <span className="anser-option-card__label">{label}</span>
         {note != null && <span className="anser-option-card__note">{note}</span>}
+        {price != null && <span className="anser-option-card__price">{price}</span>}
+        {lines != null && lines.length > 0 && (
+          <span className="anser-option-card__lines">
+            {lines.map((line, i) => (
+              <span key={i} className="anser-option-card__line">
+                {line}
+              </span>
+            ))}
+          </span>
+        )}
       </span>
     </button>
   );
@@ -46,7 +63,14 @@ export interface OptionCardGroupProps {
   /** What is being chosen, read to a screen reader, e.g. "When Anser answers". */
   label: string;
   /** The choices, in display order. `value` is the identity, `label` what the owner reads. */
-  options: Array<{ label: string; value: string; note?: string; disabled?: boolean }>;
+  options: Array<{
+    label: string;
+    value: string;
+    note?: string;
+    price?: string;
+    lines?: readonly string[];
+    disabled?: boolean;
+  }>;
   /** Controlled chosen value. When set, the group follows this prop and `defaultValue` is ignored. */
   value?: string;
   /** Initial chosen value for uncontrolled use. */
@@ -115,6 +139,8 @@ export function OptionCardGroup({
           key={option.value}
           label={option.label}
           note={option.note}
+          price={option.price}
+          lines={option.lines}
           checked={option.value === chosen}
           disabled={option.disabled}
           tabIndex={option.value === tabStop ? 0 : -1}
