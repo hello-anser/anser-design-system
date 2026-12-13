@@ -75,6 +75,20 @@
   min-height: 44px;
   font-size: var(--anser-size-small);
 }
+/* VerifyEmail's tile above "Check your email": 64px, the cards' radius, the
+   Blue wash with the glyph in the link colour, so both follow the theme. */
+.anser-auth__glyph {
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--anser-radius-lg);
+  background: var(--a-accent-wash);
+  color: var(--a-text-link);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .anser-auth__heading {
   display: flex;
   flex-direction: column;

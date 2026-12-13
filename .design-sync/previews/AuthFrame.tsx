@@ -1,4 +1,4 @@
-import { AuthFrame, Button, Input } from '@anser/ui';
+import { AuthFrame, Button, Icon, Input } from '@anser/ui';
 
 export const SignIn = () => (
   <AuthFrame
@@ -31,5 +31,18 @@ export const WithBack = () => (
   >
     <Input label="Email" type="email" />
     <Button variant="primary" block>Send the link</Button>
+  </AuthFrame>
+);
+
+export const WithGlyph = () => (
+  <AuthFrame
+    headline="One quick check."
+    sub="We confirm your email so only you can open your account and hear your calls."
+    foot="Anser is a trading name of TheABOOD Ltd, London."
+    glyph={<Icon name="mail" size={30} />}
+    title="Check your email"
+    lead="Open the link we sent to confirm the address is yours, then you choose your plan."
+  >
+    <Button variant="neutral">Send it again</Button>
   </AuthFrame>
 );
