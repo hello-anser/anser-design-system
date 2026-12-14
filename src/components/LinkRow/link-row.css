@@ -1,0 +1,102 @@
+/* A row that is one link (BO-937), the Main board's Latest calls row: the
+   title (15px, 600) over a note (13px, secondary, one line cut with an
+   ellipsis), then an end part and a meta (13px, secondary, tabular figures,
+   64px wide and right-aligned, so a longer one wraps there), 16px apart, at
+   least 56px tall, padding 8px 12px, a 12px radius. `raised` is the board's
+   Needs you row: the surface colour with a 1px inset line, padding 12px
+   16px, 12px apart, and an action word in the link colour, underlined, at
+   its end. Every colour is a token. */
+.anser-link-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--anser-radius-md);
+  color: var(--a-text);
+  text-decoration: none;
+}
+
+.anser-link-row:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+
+.anser-link-row--raised {
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-border);
+}
+
+.anser-link-row--raised:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--a-border), var(--a-focus);
+}
+
+.anser-link-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.anser-link-row__title {
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+}
+
+.anser-link-row__note {
+  font-size: var(--anser-size-fine);
+  color: var(--a-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The board's Needs you note wraps: it is the one line that says what to do. */
+.anser-link-row--raised .anser-link-row__note {
+  white-space: normal;
+}
+
+.anser-link-row__end {
+  display: inline-flex;
+  align-items: center;
+}
+
+.anser-link-row__meta {
+  box-sizing: border-box;
+  width: 64px;
+  font-size: var(--anser-size-fine);
+  color: var(--a-text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.anser-link-row__action {
+  font-size: var(--anser-size-small);
+  color: var(--a-text-link);
+  text-decoration: underline;
+}
+
+/* The list: one row an item, 4px apart, 12px for raised rows. */
+.anser-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anser-link-list--raised {
+  gap: 12px;
+}
+
+.anser-link-list__item {
+  display: block;
+  min-width: 0;
+}
