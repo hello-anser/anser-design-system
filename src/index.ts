@@ -66,6 +66,8 @@ export type {
 } from './components/Sidebar/Sidebar';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
+export { StatusDot } from './components/StatusDot/StatusDot';
+export type { StatusDotProps } from './components/StatusDot/StatusDot';
 export { StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps } from './components/StatTile/StatTile';
 export { Switch } from './components/Switch/Switch';

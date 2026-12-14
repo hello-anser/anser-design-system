@@ -74,6 +74,15 @@ const ICONS = {
     d: 'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
     stroke: 1.9,
   },
+  // The GettingLive board's divert code and Hear it first actions, at 18px
+  // beside the button's words, stroked at 1.9. Its Copy glyph is `copy`.
+  /** GettingLive: "Scan it", a square code a phone's camera reads. */
+  qr: { d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2', stroke: 1.9 },
+  /** GettingLive: Hear it first's "Test call", a headset. */
+  headset: {
+    d: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM17 18a4 4 0 0 1-4 3h-1',
+    stroke: 1.9,
+  },
   // The AdminSidebar board's staff rail glyphs, at 20px, stroked at 1.75.
   // Its Team glyph is `people` and the lock beside "Superadmin only" is
   // `lock` (drawn there at 14px and 1.9).
