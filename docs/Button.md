@@ -29,3 +29,5 @@ All native `<button>` props pass through (`onClick`, `disabled`, `type`, …).
 ```tsx
 <Button type="submit" variant="primary" block>Sign in</Button>
 ```
+
+A press that goes to another page or place is a link, not a button: draw it with [`ButtonLink`](ButtonLink.md), which takes the same `variant`, `size`, `icon` and `block` and draws the same classes on an `<a href>`. Never write the `anser-btn` classes by hand on an anchor.

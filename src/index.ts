@@ -12,6 +12,8 @@ export { BottomBar, BottomBarItem, BottomBarMore } from './components/BottomBar/
 export type { BottomBarProps, BottomBarItemProps, BottomBarMoreProps } from './components/BottomBar/BottomBar';
 export { Button } from './components/Button/Button';
 export type { ButtonProps } from './components/Button/Button';
+export { ButtonLink } from './components/ButtonLink/ButtonLink';
+export type { ButtonLinkProps } from './components/ButtonLink/ButtonLink';
 export { Callout } from './components/Callout/Callout';
 export type { CalloutProps } from './components/Callout/Callout';
 export { Card } from './components/Card/Card';
