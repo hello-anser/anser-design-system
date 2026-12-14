@@ -1,0 +1,15 @@
+/* The Main board's live chip dot (BO-934): an 8px circle in the booked text
+   colour, or the missed text colour while calls go to the owner's phone. */
+.anser-status-dot {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-status-booked-text);
+}
+
+.anser-status-dot--missed {
+  background: var(--a-status-missed-text);
+}
