@@ -16,6 +16,8 @@ export { Callout } from './components/Callout/Callout';
 export type { CalloutProps } from './components/Callout/Callout';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
+export { CheckPanel } from './components/CheckPanel/CheckPanel';
+export type { CheckPanelProps } from './components/CheckPanel/CheckPanel';
 export { CodeInput } from './components/CodeInput/CodeInput';
 export type { CodeInputProps } from './components/CodeInput/CodeInput';
 export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip';

@@ -1,0 +1,66 @@
+/* The divert check (BO-923), as Getting live draws it: a 40px mark column
+   beside the words on the sunken surface, 14px by 16px, a 12px radius. The
+   marks are the DivertHelpers board's: answered in the booked green with the
+   surface colour's tick, no call yet on the missed wash. A list of things to
+   try is indented 18px, 4px between items; the one action sits under the
+   words. Every colour is a token. */
+.anser-check-panel {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: var(--anser-radius-md);
+  background: var(--a-surface-sunken);
+}
+
+.anser-check-panel > .anser-spinner {
+  justify-self: center;
+  margin-top: 2px;
+}
+
+.anser-check-panel__mark {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--anser-radius-pill);
+}
+
+.anser-check-panel__mark--done {
+  color: var(--a-surface);
+  background: var(--a-status-booked-text);
+}
+
+.anser-check-panel__mark--late {
+  color: var(--a-status-missed-text);
+  background: var(--a-status-missed-wash);
+}
+
+.anser-check-panel__words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.anser-check-panel__title {
+  font-weight: var(--anser-weight-bold);
+}
+
+.anser-check-panel__words > ul,
+.anser-check-panel__words > ol {
+  margin: 4px 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
+}
+
+.anser-check-panel__action {
+  display: flex;
+  align-self: flex-start;
+  margin-top: 8px;
+}
