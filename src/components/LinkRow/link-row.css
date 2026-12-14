@@ -100,3 +100,55 @@
   display: block;
   min-width: 0;
 }
+
+/* The stacked row (BO-938), the Calls board's list row: the title with the
+   meta at that line's far end, the note under them, then the end part, 6px
+   apart, padding 12px 14px, at least 64px tall, a 1px line under it; chosen
+   (`aria-current="true"`), the blue wash with a 2px inset line in the
+   chosen-line token. On a phone it is the Phone board's row: 10px 4px, no
+   radius. Every colour is a token. */
+.anser-link-row--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 64px;
+  padding: 12px 14px;
+  box-shadow: inset 0 -1px 0 var(--a-border);
+}
+
+.anser-link-row--stacked[aria-current='true'] {
+  background: var(--a-accent-wash);
+  box-shadow: inset 0 0 0 2px var(--a-chosen-line);
+}
+
+.anser-link-row--stacked:focus-visible {
+  box-shadow: inset 0 -1px 0 var(--a-border), var(--a-focus);
+}
+
+.anser-link-row--stacked[aria-current='true']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--a-chosen-line), var(--a-focus);
+}
+
+.anser-link-row__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.anser-link-row--stacked .anser-link-row__meta {
+  flex: none;
+  width: auto;
+}
+
+.anser-link-row--stacked .anser-link-row__end {
+  display: block;
+}
+
+@media (max-width: 719.98px) {
+  .anser-link-row--stacked {
+    padding: 10px 4px;
+    border-radius: 0;
+  }
+}

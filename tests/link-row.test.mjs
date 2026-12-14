@@ -136,3 +136,58 @@ test('LinkRow: its stylesheet carries no hex colour', () => {
   const own = readFileSync(new URL('../src/components/LinkRow/link-row.css', import.meta.url), 'utf8');
   assert.doesNotMatch(own, /#[0-9a-fA-F]{3,8}\b/);
 });
+
+// BO-938: the stacked row, as the Calls board draws its list.
+
+test("LinkRow stacked: the title with the meta at that line's end, the note under them, the end part under the note", () => {
+  const row = html(
+    h(LinkRow, {
+      layout: 'stacked',
+      href: '/app/calls?call=c1',
+      'aria-current': 'true',
+      'data-call-row': 'c1',
+      title: 'Rachel Doyle',
+      meta: '29 Aug, 09:15',
+      note: 'No hot water, F1 on the boiler',
+      end: [h(Badge, { key: 'b', tone: 'booked', dot: true }, 'Booked'), h('span', { key: 'd', className: 'note' }, ' 2:05')],
+    }),
+  );
+  assert.match(
+    row,
+    /^<a class="anser-link-row anser-link-row--stacked" href="\/app\/calls\?call=c1" aria-current="true" data-call-row="c1"><span class="anser-link-row__top"><span class="anser-link-row__title">Rachel Doyle<\/span><span class="anser-link-row__meta">29 Aug, 09:15<\/span><\/span><span class="anser-link-row__note">No hot water, F1 on the boiler<\/span><span class="anser-link-row__end"><span class="anser-badge[^"]*">.*?Booked<\/span><span class="note"> 2:05<\/span><\/span><\/a>$/,
+  );
+  assert.equal(anchors(row), 1);
+  const plain = html(h(LinkRow, { layout: 'stacked', href: '/x', title: 'Withheld' }));
+  assert.equal(
+    plain,
+    '<a class="anser-link-row anser-link-row--stacked" href="/x"><span class="anser-link-row__top"><span class="anser-link-row__title">Withheld</span></span></a>',
+  );
+});
+
+test("LinkRow: BO-937's inline row is drawn exactly as before, the default and when asked for", () => {
+  const props = { href: '/app/calls/c1', title: 'Sarah Mitchell', note: 'Boiler not firing', end: 'Booked', meta: '09:12' };
+  const before =
+    '<a class="anser-link-row" href="/app/calls/c1"><span class="anser-link-row__body"><span class="anser-link-row__title">Sarah Mitchell</span><span class="anser-link-row__note">Boiler not firing</span></span><span class="anser-link-row__end">Booked</span><span class="anser-link-row__meta">09:12</span></a>';
+  assert.equal(html(h(LinkRow, props)), before);
+  assert.equal(html(h(LinkRow, { ...props, layout: 'inline' })), before);
+});
+
+test("LinkRow stacked: the Calls board's measures, its line under the row, and the chosen wash and line, in every theme", () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'display', v), 'flex');
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'flex-direction', v), 'column');
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'gap', v), '6px');
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'padding', v), '12px 14px');
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'min-height', v), '64px');
+  assert.equal(ruleValue(sheet, '.anser-link-row__top', 'justify-content', v), 'space-between');
+  assert.equal(ruleValue(sheet, '.anser-link-row__top', 'gap', v), '8px');
+  assert.equal(ruleValue(sheet, '.anser-link-row--stacked .anser-link-row__meta', 'width', v), 'auto');
+  const phone = sheet.find((r) => r.media === '@media (max-width: 719.98px)' && r.selectors.includes('.anser-link-row--stacked'));
+  assert.deepEqual(new Map(phone?.decls ?? []), new Map([['padding', '10px 4px'], ['border-radius', '0']]));
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-link-row--stacked', 'box-shadow', t), `inset 0 -1px 0 ${t.get('--a-border')}`, name);
+    assert.equal(ruleValue(sheet, '.anser-link-row--stacked[aria-current="true"]', 'background', t), t.get('--a-accent-wash'), name);
+    assert.equal(ruleValue(sheet, '.anser-link-row--stacked[aria-current="true"]', 'box-shadow', t), `inset 0 0 0 2px ${t.get('--a-chosen-line')}`, name);
+  }
+});

@@ -35,4 +35,21 @@ export const NeedsYou = () => (
     </LinkList>
   </Card>
 );
+export const Stacked = () => (
+  <div style={{ width: 320 }}>
+    <LinkList aria-label="Call list">
+      <LinkRow
+        layout="stacked"
+        href="#"
+        aria-current="true"
+        title="Rachel Doyle"
+        meta="29 Aug, 09:15"
+        note="No hot water, F1 on the boiler, would like someone today"
+        end={<Badge tone="booked" dot>Booked</Badge>}
+      />
+      <LinkRow layout="stacked" href="#" title="Priya Shah" meta="29 Aug, 08:40" note="Water through the ceiling" end={<Badge tone="needs-you" dot>Handed over</Badge>} />
+      <LinkRow layout="stacked" href="#" title="Withheld" meta="28 Aug, 19:02" note="No summary yet" end={<Badge tone="missed" dot>Missed</Badge>} />
+    </LinkList>
+  </div>
+);
 export const TitleOnly = () => <LinkRow href="#" title="Priya Shah" />;

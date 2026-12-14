@@ -32,3 +32,20 @@ Hold rows in a `LinkList`: a list, one row an item, 4px apart, or 12px with `ton
   />
 </LinkList>
 ```
+
+`layout="stacked"` is the Calls board's list row: the `title` with the `meta` at that line's far end, the `note` under them (one line, cut with an ellipsis), then the `end` part (any nodes: a `Badge` with notes beside it), 6px apart, padding 12px 14px, a 1px line under the row. Give the chosen row `aria-current="true"` and it is drawn on the blue wash with a 2px inset line in the chosen-line colour. On a phone it is the Phone board's row, 10px 4px with no radius.
+
+```tsx
+<LinkList aria-label="Call list">
+  <LinkRow
+    layout="stacked"
+    href="/app/calls?call=c1"
+    aria-current="true"
+    title="Rachel Doyle"
+    meta="29 Aug, 09:15"
+    note="No hot water, F1 on the boiler"
+    end={<><Badge tone="booked" dot>Booked</Badge><span className="app-note"> 2:05</span></>}
+  />
+  <LinkRow layout="stacked" href="/app/calls?call=c2" title="Withheld" meta="29 Aug, 08:02" note="No summary yet" />
+</LinkList>
+```

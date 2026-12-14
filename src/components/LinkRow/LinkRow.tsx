@@ -24,27 +24,51 @@ export interface LinkRowProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElemen
    * 12px 16px, for a row that asks something of the reader.
    */
   tone?: 'plain' | 'raised';
+  /**
+   * `inline` (the default) is the Main board's row: the title and note, then
+   * the end, the meta and the action across it. `stacked` is the Calls
+   * board's list row (BO-938): the title with the meta at that line's far
+   * end, the note under them, the end part under the note, a 1px line under
+   * the row, and the chosen state when `aria-current="true"`.
+   */
+  layout?: 'inline' | 'stacked';
 }
 
 /**
  * A row that is one link (BO-937), as the Main board draws Home's lists: a
  * title over an optional note, then an optional end part, meta and action
  * word, the whole row pressing through. `raised` is the board's Needs you
- * row. Every colour is a token; every other anchor attribute passes through.
+ * row; `layout="stacked"` the Calls board's list row, chosen when
+ * `aria-current="true"` (BO-938). Every colour is a token; every other
+ * anchor attribute passes through.
  */
 export const LinkRow = forwardRef<HTMLAnchorElement, LinkRowProps>(function LinkRow(
-  { href, title, note, end, meta, action, tone = 'plain', className, ...rest },
+  { href, title, note, end, meta, action, tone = 'plain', layout = 'inline', className, ...rest },
   ref
 ) {
+  const classes = [
+    'anser-link-row',
+    tone === 'raised' ? 'anser-link-row--raised' : undefined,
+    layout === 'stacked' ? 'anser-link-row--stacked' : undefined,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  if (layout === 'stacked') {
+    return (
+      <a ref={ref} className={classes} href={href} {...rest}>
+        <span className="anser-link-row__top">
+          <span className="anser-link-row__title">{title}</span>
+          {meta != null && <span className="anser-link-row__meta">{meta}</span>}
+        </span>
+        {note != null && <span className="anser-link-row__note">{note}</span>}
+        {end != null && <span className="anser-link-row__end">{end}</span>}
+        {action != null && <span className="anser-link-row__action">{action}</span>}
+      </a>
+    );
+  }
   return (
-    <a
-      ref={ref}
-      className={['anser-link-row', tone === 'raised' ? 'anser-link-row--raised' : undefined, className]
-        .filter(Boolean)
-        .join(' ')}
-      href={href}
-      {...rest}
-    >
+    <a ref={ref} className={classes} href={href} {...rest}>
       <span className="anser-link-row__body">
         <span className="anser-link-row__title">{title}</span>
         {note != null && <span className="anser-link-row__note">{note}</span>}
