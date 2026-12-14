@@ -9,7 +9,7 @@ import { createElement, isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { parseCss, ruleValue, themeVars } from './css.mjs';
-import { AuthFrame, Button, CodeInput, Icon, Input } from '../dist/index.js';
+import { AuthFrame, Button, CodeInput, Icon, Input, Steps } from '../dist/index.js';
 
 const h = createElement;
 const sheet = parseCss(readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8'));
@@ -200,4 +200,101 @@ test('Button: block is as wide as what holds it', () => {
   assert.match(renderToStaticMarkup(h(Button, { variant: 'primary', block: true }, 'Sign in')), /class="anser-btn anser-btn--primary anser-btn--md anser-btn--block"/);
   assert.doesNotMatch(renderToStaticMarkup(h(Button, { variant: 'primary' }, 'Sign in')), /anser-btn--block/);
   assert.equal(ruleValue(sheet, '.anser-btn--block', 'width', themeVars(sheet, CONTEXTS.light)), '100%');
+});
+
+// BO-916: SignUp.dc.html's aside lists three points under its headline.
+const POINTS = [
+  { title: 'Knows your business from day one', line: 'It reads your website, so it can answer your callers’ questions straight away.' },
+  { title: 'Keep your own number', line: 'Your phone passes calls to Anser when you choose: always, when you are busy, or out of hours.' },
+  { title: 'No contract', line: 'Pay monthly or yearly, with a 30-day money-back guarantee.' },
+];
+
+test('AuthFrame: points are drawn under the headline in order, each a hidden tick beside its title over its line', () => {
+  const page = renderToStaticMarkup(
+    h(AuthFrame, { headline: 'Every call answered, even when you can’t.', points: POINTS, title: 'Create your account' }),
+  );
+  const tick =
+    '<span class="anser-auth__tick" aria-hidden="true"><svg class="anser-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="check" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>';
+  const items = POINTS.map(
+    (p) =>
+      `<li class="anser-auth__point">${tick}<span class="anser-auth__point-text"><span class="anser-auth__point-title">${p.title}</span><span class="anser-auth__point-line">${p.line}</span></span></li>`,
+  ).join('');
+  assert.ok(
+    page.includes(`<p class="anser-auth__headline">Every call answered, even when you can’t.</p><ul class="anser-auth__points">${items}</ul></div>`),
+    page,
+  );
+  assert.equal(page.match(/anser-auth__point"/g).length, 3);
+  assert.doesNotMatch(page, /anser-auth__sub/);
+});
+
+test('AuthFrame: no points, or an empty list, draws the frame exactly as before', () => {
+  const props = { headline: 'Welcome back.', sub: 'Your calls are waiting inside.', title: 'Sign in' };
+  const page = renderToStaticMarkup(h(AuthFrame, props));
+  assert.doesNotMatch(page, /anser-auth__points|anser-auth__tick/);
+  assert.equal(renderToStaticMarkup(h(AuthFrame, { ...props, points: [] })), page);
+  assert.match(page, /<p class="anser-auth__sub">Your calls are waiting inside\.<\/p><\/div>/);
+});
+
+test('AuthFrame: each point\'s tick is a 28px Anser Blue circle with an ink tick in every theme, its title 17px/600 and its line 15px in the aside\'s quiet colour', () => {
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const v = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-auth__tick', 'background', v), '#1AA7FE', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__tick', 'color', v), '#0A0A2E', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__point-line', 'color', v), '#A7AEC9', name);
+  }
+  const v = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-auth__tick', 'width', v), '28px');
+  assert.equal(ruleValue(sheet, '.anser-auth__tick', 'height', v), '28px');
+  assert.equal(ruleValue(sheet, '.anser-auth__tick', 'border-radius', v), '999px');
+  assert.equal(ruleValue(sheet, '.anser-auth__point-title', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__point-title', 'font-weight', v), '600');
+  assert.equal(ruleValue(sheet, '.anser-auth__point-line', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__points', 'gap', v), '18px');
+  assert.equal(ruleValue(sheet, '.anser-auth__points', 'margin', v), '12px 0 0');
+  assert.equal(ruleValue(sheet, '.anser-auth__pitch', 'gap', v), '1rem');
+});
+
+test('AuthFrame: the frame colours its links but not a link worn as a button, so a button keeps its own words colour', () => {
+  const v = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-auth a:not(.anser-btn)', 'color', v), '#0B6FC4');
+  assert.throws(() => ruleValue(sheet, '.anser-auth a', 'color', v), /declares no color/);
+  const css = readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.anser-auth a\s*\{/);
+});
+
+// BO-917: SignUp.dc.html draws SignUpSteps across the panel, above the form.
+test('AuthFrame: steps are drawn first in the panel, before the back link, the glyph and the title', () => {
+  const steps = h(Steps, { label: 'Sign-up steps', steps: ['Your details', 'Your plan', 'Payment', 'Ready'], current: 1 });
+  const page = renderToStaticMarkup(
+    h(AuthFrame, {
+      headline: 'One quick check.',
+      steps,
+      back: h('a', { href: '/register' }, 'Back'),
+      glyph: h(Icon, { name: 'mail', size: 30 }),
+      title: 'Check your email',
+    }),
+  );
+  assert.ok(
+    page.includes(`<div class="anser-auth__panel"><div class="anser-auth__steps">${renderToStaticMarkup(steps)}</div><div class="anser-auth__back">`),
+    page,
+  );
+  assert.ok(page.indexOf('anser-auth__steps') < page.indexOf('anser-auth__glyph'));
+  assert.ok(page.indexOf('anser-auth__glyph') < page.indexOf('anser-auth__title'));
+  assert.equal(page.match(/anser-auth__steps/g).length, 1);
+});
+
+test('AuthFrame: no steps draws the frame exactly as before', () => {
+  const props = { headline: 'Welcome back.', back: h('a', { href: '/' }, 'Back'), title: 'Sign in' };
+  const page = renderToStaticMarkup(h(AuthFrame, props));
+  assert.doesNotMatch(page, /anser-auth__steps/);
+  assert.equal(renderToStaticMarkup(h(AuthFrame, { ...props, steps: null })), page);
+  assert.match(page, /<div class="anser-auth__panel"><div class="anser-auth__back">/);
+});
+
+test('AuthFrame: the steps slot spans the panel and lets what it holds shrink with it', () => {
+  const v = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-auth__steps', 'align-self', v), 'stretch');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps', 'min-width', v), '0');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps > *', 'width', v), '100%');
+  assert.equal(ruleValue(sheet, '.anser-auth__steps > *', 'min-width', v), '0');
 });

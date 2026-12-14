@@ -1,4 +1,4 @@
-import { AuthFrame, Button, Icon, Input } from '@anser/ui';
+import { AuthFrame, Button, Icon, Input, Steps } from '@anser/ui';
 
 export const SignIn = () => (
   <AuthFrame
@@ -44,5 +44,23 @@ export const WithGlyph = () => (
     lead="Open the link we sent to confirm the address is yours, then you choose your plan."
   >
     <Button variant="neutral">Send it again</Button>
+  </AuthFrame>
+);
+
+export const WithPoints = () => (
+  <AuthFrame
+    headline="Every call answered, even when you can’t."
+    points={[
+      { title: 'Knows your business from day one', line: 'It reads your website, so it can answer your callers’ questions straight away.' },
+      { title: 'Keep your own number', line: 'Your phone passes calls to Anser when you choose: always, when you are busy, or out of hours.' },
+      { title: 'No contract', line: 'Pay monthly or yearly, with a 30-day money-back guarantee.' },
+    ]}
+    foot="Anser is a trading name of TheABOOD Ltd, London."
+    steps={<Steps label="Sign-up steps" steps={['Your details', 'Your plan', 'Payment', 'Ready']} current={1} />}
+    title="Create your account"
+    lead="A few details first. You choose a plan and pay on the next steps."
+  >
+    <Input label="Business name" defaultValue="Doyle Plumbing & Heating" />
+    <Button variant="primary" block>Create account</Button>
   </AuthFrame>
 );

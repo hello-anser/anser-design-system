@@ -43,6 +43,47 @@
 .anser-auth__foot {
   font-size: var(--anser-size-fine);
 }
+/* SignUp's points (BO-916): 28px under the headline (the pitch's 16px gap
+   and 12px more), 18px between them, each a tick in a 28px Anser Blue circle
+   beside a 17px/600 title over a 15px line in the aside's quiet colour. */
+.anser-auth__points {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.anser-auth__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.anser-auth__tick {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-accent);
+  color: var(--a-text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.anser-auth__point-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.anser-auth__point-title {
+  font-size: var(--anser-size-body);
+  font-weight: var(--anser-weight-semi);
+}
+.anser-auth__point-line {
+  font-size: var(--anser-size-small);
+  line-height: 1.45;
+  color: var(--a-aside-muted);
+}
 .anser-auth__main {
   min-width: 0;
   box-sizing: border-box;
@@ -67,6 +108,16 @@
 }
 .anser-auth__panel p {
   margin: 0;
+}
+/* SignUp's steps (BO-917): first in the panel and across its whole width,
+   so on a 390px phone they shrink with the panel rather than run past it. */
+.anser-auth__steps {
+  align-self: stretch;
+  min-width: 0;
+}
+.anser-auth__steps > * {
+  width: 100%;
+  min-width: 0;
 }
 .anser-auth__back {
   align-self: flex-start;
@@ -128,7 +179,9 @@
 .anser-auth__footer p {
   margin: 0;
 }
-.anser-auth a {
+/* A link worn as a button keeps the button's words colour (BO-916), as the
+   step list's links do. */
+.anser-auth a:not(.anser-btn) {
   color: var(--a-text-link);
 }
 @media (max-width: 860px) {
