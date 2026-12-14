@@ -64,6 +64,8 @@ export type {
   SidebarAccountProps,
   SidebarMeterProps,
 } from './components/Sidebar/Sidebar';
+export { LinkRow, LinkList } from './components/LinkRow/LinkRow';
+export type { LinkRowProps, LinkListProps } from './components/LinkRow/LinkRow';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatusDot } from './components/StatusDot/StatusDot';
