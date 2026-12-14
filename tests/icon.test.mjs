@@ -58,6 +58,12 @@ const GLYPHS = {
     'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
     1.9,
   ],
+  // BO-933: the GettingLive board's Scan it and Test call glyphs (its Copy is `copy`).
+  qr: ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2', 1.9],
+  headset: [
+    'M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM17 18a4 4 0 0 1-4 3h-1',
+    1.9,
+  ],
   // BO-915: the AdminSidebar board's staff rail glyphs (its Team glyph is
   // `people`, its lock `lock`) and the staff boards' back arrow.
   building: ['M4 20V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v14M14 10h5a1 1 0 0 1 1 1v9M3 20h18M8 9h2M8 13h2M8 17h2', 1.75],
@@ -116,6 +122,16 @@ test("the staff rail's glyphs draw at 20px at 1.75, and the back arrow at 18px a
     renderToStaticMarkup(h(Icon, { name: 'chevron-left', size: 18 })),
     '<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="chevron-left" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>',
   );
+});
+
+test("the GettingLive board's divert and Hear it first actions draw at 18px at 1.9: copy, qr and headset", () => {
+  for (const name of ['copy', 'qr', 'headset']) {
+    assert.equal(
+      renderToStaticMarkup(h(Icon, { name, size: 18 })),
+      `<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="${name}" aria-hidden="true"><path d="${GLYPHS[name][0]}"></path></svg>`,
+      name,
+    );
+  }
 });
 
 test('a label makes it an image a screen reader names; size, tone and weight are props', () => {

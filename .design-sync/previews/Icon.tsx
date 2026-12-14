@@ -24,6 +24,8 @@ const NAMES = [
   'chevron-right',
   'alert',
   'copy',
+  'qr',
+  'headset',
   'building',
   'screen',
   'pulse',
@@ -79,6 +81,13 @@ export const InTheRail = () => (
         <Icon key={name} name={name} size={20} strokeWidth={1.75} />
       ),
     )}
+  </div>
+);
+export const OnGettingLive = () => (
+  <div style={{ display: 'flex', gap: 12 }}>
+    {(['copy', 'qr', 'headset'] as const).map((name) => (
+      <Icon key={name} name={name} size={18} />
+    ))}
   </div>
 );
 export const InTheStaffRail = () => (
