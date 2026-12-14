@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { parseCss, ruleValue, themeVars } from './css.mjs';
@@ -73,6 +73,28 @@ test('CheckPanel: given a second action, only the first is drawn, as its docs sa
   assert.doesNotMatch(panel, /Second/);
   // Nothing to act on draws no action at all.
   assert.doesNotMatch(html(h(CheckPanel, { mark: 'done', title: 'Answered', action: null })), /__action/);
+});
+
+test('CheckPanel: two actions in one fragment still draw one, the first, as an array does (BO-932)', () => {
+  const panel = html(h(CheckPanel, { mark: 'done', title: 'Answered', action: h(Fragment, null, link('/one', 'First'), link('/two', 'Second')) }));
+  assert.equal(panel.match(/__action/g).length, 1);
+  assert.equal(panel.match(/<a /g).length, 1);
+  assert.match(panel, /<span class="anser-check-panel__action"><a class="anser-btn anser-btn--neutral anser-btn--sm" href="\/one">First<\/a><\/span><\/span><\/div>$/);
+  assert.doesNotMatch(panel, /Second/);
+  // A fragment inside a fragment, or inside an array, is looked into the same way.
+  const nested = html(h(CheckPanel, { mark: 'done', title: 'Answered', action: [h(Fragment, { key: 'f' }, h(Fragment, null, link('/one', 'First'), link('/two', 'Second')))] }));
+  assert.equal(nested.match(/<a /g).length, 1);
+  assert.doesNotMatch(nested, /Second/);
+  // An empty fragment is nothing to act on.
+  assert.doesNotMatch(html(h(CheckPanel, { mark: 'done', title: 'Answered', action: h(Fragment, null) })), /__action/);
+});
+
+test('CheckPanel: a role handed in through an untyped spread is dropped, so it stays a status region (BO-932)', () => {
+  const untyped = { role: 'alert', 'data-check': 'done' };
+  const panel = html(h(CheckPanel, { mark: 'done', title: 'Answered', ...untyped }));
+  assert.match(panel, /^<div role="status" class="anser-check-panel" data-check="done">/);
+  assert.equal(panel.match(/role=/g).length, 1);
+  assert.doesNotMatch(panel, /alert"/);
 });
 
 test('CheckPanel: the Getting live measures, the marks in their tokens in every theme', () => {

@@ -304,23 +304,23 @@ export function SidebarAccount({
 export interface SidebarMeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** What is counted, in sentence case: "Minutes". */
   label: string;
-  /** How much has been used, e.g. 312. */
+  /** How much has been used, e.g. 250. */
   value: number;
-  /** How much is included, e.g. 500. The bar is full at this and stays full past it. */
+  /** How much is included, e.g. 400. The bar is full at this and stays full past it. */
   max: number;
   /**
-   * The figure beside the label, as the screen words it ("312 of 500").
+   * The figure beside the label, as the screen words it ("250 of 400").
    * Without it the two numbers are joined with "of", unformatted.
    */
   valueText?: string;
-  /** The quieter line under the bar: the plan and when the count starts again. */
+  /** The quieter line under the bar: when the count starts again, e.g. "Resets 1 Dec". */
   note?: ReactNode;
 }
 
 /**
  * The minutes card above the account row, as the canvas's Sidebar board
  * draws it: the label and "used of included" in 13px, a 6px bar filled in
- * Anser Blue, and a note under it ("Solo plan · resets 1 Dec"), on the raised
+ * Anser Blue, and a note under it ("Resets 1 Dec"), on the raised
  * surface with a hairline and the 20px panel radius. It is a `meter` to a
  * screen reader. Folded, the rail hides it, as the board does.
  */

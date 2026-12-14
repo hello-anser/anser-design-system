@@ -38,8 +38,8 @@ test("ButtonLink: in every variant and size, block or not, an <a href> with exac
 
 test('ButtonLink: the defaults are neutral and md, as Button\'s, and the class comes before the href', () => {
   assert.equal(
-    html(h(ButtonLink, { href: '/app/billing' }, 'Team plan')),
-    '<a class="anser-btn anser-btn--neutral anser-btn--md" href="/app/billing">Team plan</a>',
+    html(h(ButtonLink, { href: '/app/billing' }, 'See billing')),
+    '<a class="anser-btn anser-btn--neutral anser-btn--md" href="/app/billing">See billing</a>',
   );
   assert.equal(classOf(html(h(ButtonLink, { href: '/app/billing' }, 'x'))), classOf(html(h(Button, null, 'x'))));
 });

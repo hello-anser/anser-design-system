@@ -35,31 +35,31 @@ const DARK = new Set(['dark', 'dark provider under a light root', 'OS dark, noth
 // ------------------------------------------------------------- SidebarMeter
 
 test('SidebarMeter: the label, "used of included", the note, and a meter a screen reader can read', () => {
-  const markup = html(h(SidebarMeter, { label: 'Minutes', value: 312, max: 500, valueText: '312 of 500', note: 'Solo plan · resets 1 Dec' }));
+  const markup = html(h(SidebarMeter, { label: 'Minutes', value: 250, max: 400, valueText: '250 of 400', note: 'Resets 1 Dec' }));
   assert.match(markup, /class="anser-sidebar-meter"/);
-  assert.match(markup, /<span>Minutes<\/span><span class="anser-sidebar-meter__value">312 of 500<\/span>/);
-  assert.match(markup, /class="anser-sidebar-meter__note">Solo plan · resets 1 Dec</);
+  assert.match(markup, /<span>Minutes<\/span><span class="anser-sidebar-meter__value">250 of 400<\/span>/);
+  assert.match(markup, /class="anser-sidebar-meter__note">Resets 1 Dec</);
   assert.match(markup, /role="meter"/);
   assert.match(markup, /aria-label="Minutes"/);
   assert.match(markup, /aria-valuemin="0"/);
-  assert.match(markup, /aria-valuemax="500"/);
-  assert.match(markup, /aria-valuenow="312"/);
-  assert.match(markup, /aria-valuetext="312 of 500"/);
-  assert.match(markup, /class="anser-sidebar-meter__fill" style="width:62.4%"/);
+  assert.match(markup, /aria-valuemax="400"/);
+  assert.match(markup, /aria-valuenow="250"/);
+  assert.match(markup, /aria-valuetext="250 of 400"/);
+  assert.match(markup, /class="anser-sidebar-meter__fill" style="width:62.5%"/);
 });
 
 test('SidebarMeter: the bar is full at the allowance and stays full past it; empty with nothing used', () => {
   const fill = (props) => /anser-sidebar-meter__fill" style="width:([^"]*)"/.exec(html(h(SidebarMeter, { label: 'Minutes', ...props })))?.[1];
-  assert.equal(fill({ value: 500, max: 500 }), '100%');
-  assert.equal(fill({ value: 640, max: 500 }), '100%');
-  assert.equal(fill({ value: 0, max: 500 }), '0%');
-  assert.equal(fill({ value: -3, max: 500 }), '0%');
+  assert.equal(fill({ value: 400, max: 400 }), '100%');
+  assert.equal(fill({ value: 520, max: 400 }), '100%');
+  assert.equal(fill({ value: 0, max: 400 }), '0%');
+  assert.equal(fill({ value: -3, max: 400 }), '0%');
   assert.equal(fill({ value: 0, max: 0 }), '0%');
   assert.equal(fill({ value: 5, max: 0 }), '100%');
   // Past the allowance the meter's value stays inside its range; the words say the rest.
-  const over = html(h(SidebarMeter, { label: 'Minutes', value: 640, max: 500 }));
-  assert.match(over, /aria-valuenow="500"/);
-  assert.match(over, /aria-valuetext="640 of 500"/);
+  const over = html(h(SidebarMeter, { label: 'Minutes', value: 520, max: 400 }));
+  assert.match(over, /aria-valuenow="400"/);
+  assert.match(over, /aria-valuetext="520 of 400"/);
   // No note given, no note drawn.
   assert.doesNotMatch(html(h(SidebarMeter, { label: 'Minutes', value: 1, max: 2 })), /anser-sidebar-meter__note/);
 });
@@ -96,7 +96,7 @@ test('SidebarMeter: in the rail footer it sits above the account row', () => {
       footer: h(
         'div',
         null,
-        h(SidebarMeter, { label: 'Minutes', value: 312, max: 500 }),
+        h(SidebarMeter, { label: 'Minutes', value: 250, max: 400 }),
         h(SidebarAccount, { initials: 'SD', name: 'Doyle Plumbing & Heating' }),
       ),
     }),

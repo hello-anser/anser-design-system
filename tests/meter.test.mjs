@@ -26,47 +26,47 @@ test('Meter: the figure, its caption beside it, and a meter a screen reader can 
   const markup = html(
     h(Meter, {
       label: 'Minutes used',
-      value: 312,
-      max: 500,
-      figure: '312',
-      caption: 'of 500 used · resets 1 December',
-      valueText: '312 of 500',
+      value: 250,
+      max: 400,
+      figure: '250',
+      caption: 'of 400 used · resets 1 December',
+      valueText: '250 of 400',
     }),
   );
   assert.match(markup, /class="anser-meter"/);
   assert.match(
     markup,
-    /<span class="anser-meter__figure">312<\/span><span class="anser-meter__caption">of 500 used · resets 1 December<\/span>/,
+    /<span class="anser-meter__figure">250<\/span><span class="anser-meter__caption">of 400 used · resets 1 December<\/span>/,
   );
   assert.match(markup, /role="meter"/);
   assert.match(markup, /aria-label="Minutes used"/);
   assert.match(markup, /aria-valuemin="0"/);
-  assert.match(markup, /aria-valuemax="500"/);
-  assert.match(markup, /aria-valuenow="312"/);
-  assert.match(markup, /aria-valuetext="312 of 500"/);
-  assert.match(markup, /class="anser-meter__fill" style="width:62.4%"/);
+  assert.match(markup, /aria-valuemax="400"/);
+  assert.match(markup, /aria-valuenow="250"/);
+  assert.match(markup, /aria-valuetext="250 of 400"/);
+  assert.match(markup, /class="anser-meter__fill" style="width:62.5%"/);
 });
 
 test('Meter: with no figure or caption it shows the value alone and speaks "value of max"', () => {
-  const markup = html(h(Meter, { label: 'Minutes used', value: 40, max: 500 }));
+  const markup = html(h(Meter, { label: 'Minutes used', value: 40, max: 400 }));
   assert.match(markup, /<span class="anser-meter__figure">40<\/span><\/div>/);
   assert.doesNotMatch(markup, /anser-meter__caption/);
-  assert.match(markup, /aria-valuetext="40 of 500"/);
+  assert.match(markup, /aria-valuetext="40 of 400"/);
 });
 
 test('Meter: the bar is full at the allowance and stays full past it; empty with nothing used', () => {
   const fill = (props) =>
     /anser-meter__fill" style="width:([^"]*)"/.exec(html(h(Meter, { label: 'Minutes used', ...props })))?.[1];
-  assert.equal(fill({ value: 500, max: 500 }), '100%');
-  assert.equal(fill({ value: 640, max: 500 }), '100%');
-  assert.equal(fill({ value: 0, max: 500 }), '0%');
-  assert.equal(fill({ value: -3, max: 500 }), '0%');
+  assert.equal(fill({ value: 400, max: 400 }), '100%');
+  assert.equal(fill({ value: 520, max: 400 }), '100%');
+  assert.equal(fill({ value: 0, max: 400 }), '0%');
+  assert.equal(fill({ value: -3, max: 400 }), '0%');
   assert.equal(fill({ value: 0, max: 0 }), '0%');
   assert.equal(fill({ value: 5, max: 0 }), '100%');
   // Past the allowance the meter's value stays inside its range; the words say the rest.
-  const over = html(h(Meter, { label: 'Minutes used', value: 640, max: 500 }));
-  assert.match(over, /aria-valuenow="500"/);
-  assert.match(over, /aria-valuetext="640 of 500"/);
+  const over = html(h(Meter, { label: 'Minutes used', value: 520, max: 400 }));
+  assert.match(over, /aria-valuenow="400"/);
+  assert.match(over, /aria-valuetext="520 of 400"/);
 });
 
 test('Meter: a 34px bold figure, 17px secondary caption, a 10px blue bar on the hairline colour, in every theme', () => {

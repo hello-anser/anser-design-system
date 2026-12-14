@@ -3,19 +3,19 @@ import type { HTMLAttributes, ReactNode } from 'react';
 export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** What is counted, for a screen reader, in sentence case: "Minutes used". */
   label: string;
-  /** How much has been used, e.g. 312. */
+  /** How much has been used, e.g. 250. */
   value: number;
-  /** How much is included, e.g. 500. The bar is full at this and stays full past it. */
+  /** How much is included, e.g. 400. The bar is full at this and stays full past it. */
   max: number;
   /**
-   * The large figure, 34px/700, as the screen words it ("312"). Without it
+   * The large figure, 34px/700, as the screen words it ("250"). Without it
    * the value is shown unformatted.
    */
   figure?: ReactNode;
-  /** The words beside the figure in the secondary colour: "of 500 used · resets 1 December". */
+  /** The words beside the figure in the secondary colour: "of 400 used · resets 1 December". */
   caption?: ReactNode;
   /**
-   * What a screen reader hears for the figure ("312 of 500"). Without it the
+   * What a screen reader hears for the figure ("250 of 400"). Without it the
    * two numbers are joined with "of", unformatted.
    */
   valueText?: string;
