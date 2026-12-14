@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
+import { buttonClasses } from './buttonClasses';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -27,13 +28,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
 
-const hasWords = (node: ReactNode): boolean => {
-  if (node == null || typeof node === 'boolean') return false;
-  if (typeof node === 'string') return node.trim() !== '';
-  if (Array.isArray(node)) return node.some(hasWords);
-  return true;
-};
-
 /**
  * Push button. One blue button a section; red with an outline opens a
  * confirm, and solid red is the last press inside it.
@@ -47,32 +41,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   { variant = 'neutral', size = 'md', icon, block = false, className, children, ...rest },
   ref
 ) {
-  const iconOnly = icon != null && !hasWords(children);
-  const named =
-    (typeof rest['aria-label'] === 'string' && rest['aria-label'].trim() !== '') ||
-    (typeof rest['aria-labelledby'] === 'string' && rest['aria-labelledby'].trim() !== '');
-  if (iconOnly && !named) {
-    throw new Error('Button: an icon-only button needs an aria-label that says what it does.');
-  }
-  if (variant === 'danger-solid' && !hasWords(children)) {
-    throw new Error('Button: a danger-solid button needs words, such as "Yes, delete it".');
-  }
+  const classes = buttonClasses('Button', 'button', {
+    variant,
+    size,
+    icon,
+    block,
+    className,
+    children,
+    label: rest['aria-label'],
+    labelledBy: rest['aria-labelledby'],
+  });
 
   return (
-    <button
-      ref={ref}
-      className={[
-        'anser-btn',
-        `anser-btn--${variant}`,
-        `anser-btn--${size}`,
-        iconOnly ? 'anser-btn--icon-only' : undefined,
-        block ? 'anser-btn--block' : undefined,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      {...rest}
-    >
+    <button ref={ref} className={classes} {...rest}>
       {icon != null && (
         <span className="anser-btn__icon" aria-hidden="true">
           {icon}
