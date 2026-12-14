@@ -37,12 +37,13 @@ export const OnItsOwn = () => (
 export const WithPriceAndLines = () => (
   <div style={{ maxWidth: 720 }}>
     <OptionCardGroup
-      label="Plan they bought"
+      label="Cover they chose"
       columns={3}
+      defaultValue="boiler"
       options={[
-        { label: 'Solo', value: 'solo', price: '£119 a month', lines: ['500 minutes', '1 call at a time', '1 phone number'] },
-        { label: 'Team', value: 'team', price: '£359 a month', lines: ['1,800 minutes', '3 calls at a time', '3 phone numbers'] },
-        { label: 'Scale', value: 'scale', price: 'From £599 a month', lines: ['from 3,000 minutes', 'calls at once: custom', 'phone numbers: custom'] },
+        { label: 'Basic', value: 'basic', price: '£8 a month', lines: ['One boiler service a year', 'Phone help'] },
+        { label: 'Boiler', value: 'boiler', price: '£14 a month', lines: ['One boiler service a year', 'Breakdown visits', 'Parts and labour'] },
+        { label: 'Home', value: 'home', price: 'From £22 a month', lines: ['Boiler, plumbing and drains', 'Breakdown visits', 'Parts and labour'] },
       ]}
     />
   </div>

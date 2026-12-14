@@ -9,7 +9,7 @@ One glyph from the boards, an inline SVG stroked in the colour around it, so it 
 ```tsx
 <li style={{ display: 'grid', gridTemplateColumns: '20px 1fr', gap: 10 }}>
   <Icon name="check" tone="positive" />
-  Up to 1,800 minutes of calls a month
+  Every call answered, day and night
 </li>
 ```
 
