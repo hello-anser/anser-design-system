@@ -18,6 +18,8 @@ export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
 export { CheckPanel } from './components/CheckPanel/CheckPanel';
 export type { CheckPanelProps } from './components/CheckPanel/CheckPanel';
+export { CodePanel } from './components/CodePanel/CodePanel';
+export type { CodePanelProps } from './components/CodePanel/CodePanel';
 export { CodeInput } from './components/CodeInput/CodeInput';
 export type { CodeInputProps } from './components/CodeInput/CodeInput';
 export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip';
