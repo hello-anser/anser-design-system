@@ -152,3 +152,48 @@
     border-radius: 0;
   }
 }
+
+/* The start row (BO-939), the Bookings board's job row: a start part (72px,
+   17px at 600 in tabular figures, a booking's time) before the title and
+   note, then the end part at 13px in the secondary colour; 16px apart, at
+   least 64px tall, padding 10px 16px (raised, the surface with its 1px inset
+   line, from the tone). A row with no `href` is a `div` and goes nowhere. On
+   a phone the start is 56px wide and the end part sits under the note. Every
+   colour is a token. */
+.anser-link-row--start {
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 16px;
+}
+
+.anser-link-row__start {
+  font-size: var(--anser-size-body);
+  font-weight: var(--anser-weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+
+.anser-link-row--start .anser-link-row__end {
+  font-size: var(--anser-size-fine);
+  color: var(--a-text-secondary);
+}
+
+.anser-link-list--start {
+  gap: 8px;
+}
+
+@media (max-width: 719.98px) {
+  .anser-link-row--start {
+    grid-auto-flow: row;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 10px 12px;
+  }
+
+  .anser-link-row--start > .anser-link-row__end,
+  .anser-link-row--start > .anser-link-row__meta,
+  .anser-link-row--start > .anser-link-row__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

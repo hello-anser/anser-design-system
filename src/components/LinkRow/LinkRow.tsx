@@ -1,13 +1,25 @@
-import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode, Ref } from 'react';
 import { Children, forwardRef, isValidElement } from 'react';
 
-export interface LinkRowProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> {
-  /** Where the row goes. The whole row is the one link. */
-  href: string;
+export interface LinkRowProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'title' | 'href'> {
+  /**
+   * Where the row goes. The whole row is the one link. Without it the row is
+   * the same row drawn as a `div`, and is no link: the Bookings board's jobs,
+   * which have no page of their own (BO-939).
+   */
+  href?: string;
   /** The row's title: 15px at 600, the caller's name, say. */
   title: ReactNode;
   /** A line under the title: 13px in the secondary colour. In the plain tone it is one line, cut with an ellipsis. */
   note?: ReactNode;
+  /**
+   * A part before the title (BO-939), the Bookings board's job row: 72px wide,
+   * 17px at 600 in tabular figures, a booking's time, say. With it the row
+   * takes that board's measures (64px tall, padding 10px 16px) and its end
+   * part is 13px in the secondary colour; on a phone the start is 56px wide
+   * and the end part sits under the note. Inline rows only.
+   */
+  start?: ReactNode;
   /** A part after the title, a `Badge`, say. */
   end?: ReactNode;
   /** The row's far end: 13px in the secondary colour, tabular figures, 64px wide and right-aligned (a longer one wraps). A time, say. */
@@ -39,24 +51,37 @@ export interface LinkRowProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElemen
  * title over an optional note, then an optional end part, meta and action
  * word, the whole row pressing through. `raised` is the board's Needs you
  * row; `layout="stacked"` the Calls board's list row, chosen when
- * `aria-current="true"` (BO-938). Every colour is a token; every other
- * anchor attribute passes through.
+ * `aria-current="true"` (BO-938); a `start` part the Bookings board's job
+ * row, and with no `href` the row is a `div` that goes nowhere (BO-939).
+ * Every colour is a token; every other anchor attribute passes through.
  */
-export const LinkRow = forwardRef<HTMLAnchorElement, LinkRowProps>(function LinkRow(
-  { href, title, note, end, meta, action, tone = 'plain', layout = 'inline', className, ...rest },
+export const LinkRow = forwardRef<HTMLElement, LinkRowProps>(function LinkRow(
+  { href, title, note, start, end, meta, action, tone = 'plain', layout = 'inline', className, ...rest },
   ref
 ) {
+  const startShown = layout !== 'stacked' && start != null;
   const classes = [
     'anser-link-row',
     tone === 'raised' ? 'anser-link-row--raised' : undefined,
     layout === 'stacked' ? 'anser-link-row--stacked' : undefined,
+    startShown ? 'anser-link-row--start' : undefined,
     className,
   ]
     .filter(Boolean)
     .join(' ');
+  const root = (children: ReactNode) =>
+    href === undefined ? (
+      <div ref={ref as Ref<HTMLDivElement>} className={classes} {...(rest as HTMLAttributes<HTMLDivElement>)}>
+        {children}
+      </div>
+    ) : (
+      <a ref={ref as Ref<HTMLAnchorElement>} className={classes} href={href} {...rest}>
+        {children}
+      </a>
+    );
   if (layout === 'stacked') {
-    return (
-      <a ref={ref} className={classes} href={href} {...rest}>
+    return root(
+      <>
         <span className="anser-link-row__top">
           <span className="anser-link-row__title">{title}</span>
           {meta != null && <span className="anser-link-row__meta">{meta}</span>}
@@ -64,11 +89,12 @@ export const LinkRow = forwardRef<HTMLAnchorElement, LinkRowProps>(function Link
         {note != null && <span className="anser-link-row__note">{note}</span>}
         {end != null && <span className="anser-link-row__end">{end}</span>}
         {action != null && <span className="anser-link-row__action">{action}</span>}
-      </a>
+      </>
     );
   }
-  return (
-    <a ref={ref} className={classes} href={href} {...rest}>
+  return root(
+    <>
+      {startShown && <span className="anser-link-row__start">{start}</span>}
       <span className="anser-link-row__body">
         <span className="anser-link-row__title">{title}</span>
         {note != null && <span className="anser-link-row__note">{note}</span>}
@@ -76,13 +102,15 @@ export const LinkRow = forwardRef<HTMLAnchorElement, LinkRowProps>(function Link
       {end != null && <span className="anser-link-row__end">{end}</span>}
       {meta != null && <span className="anser-link-row__meta">{meta}</span>}
       {action != null && <span className="anser-link-row__action">{action}</span>}
-    </a>
+    </>
   );
 });
 
 export interface LinkListProps extends HTMLAttributes<HTMLUListElement> {
   /** As its rows': `plain` rows sit 4px apart, `raised` rows 12px, as the Main board spaces them. */
   tone?: 'plain' | 'raised';
+  /** Rows with a `start` part, the Bookings board's jobs, sit 8px apart (BO-939), whatever their tone. */
+  start?: boolean;
   /** The rows, each a `LinkRow`. Each is held in its own list item. */
   children?: ReactNode;
 }
@@ -91,10 +119,15 @@ export interface LinkListProps extends HTMLAttributes<HTMLUListElement> {
  * A list of `LinkRow`s (BO-937): a list, one row an item, 4px apart, or 12px
  * for raised rows. Extra attributes (`aria-label`, `data-…`) go on the list.
  */
-export function LinkList({ tone = 'plain', className, children, ...rest }: LinkListProps) {
+export function LinkList({ tone = 'plain', start = false, className, children, ...rest }: LinkListProps) {
   return (
     <ul
-      className={['anser-link-list', tone === 'raised' ? 'anser-link-list--raised' : undefined, className]
+      className={[
+        'anser-link-list',
+        tone === 'raised' ? 'anser-link-list--raised' : undefined,
+        start ? 'anser-link-list--start' : undefined,
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       {...rest}
