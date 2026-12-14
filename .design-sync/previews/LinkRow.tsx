@@ -53,3 +53,12 @@ export const Stacked = () => (
   </div>
 );
 export const TitleOnly = () => <LinkRow href="#" title="Priya Shah" />;
+export const Start = () => (
+  <div style={{ width: 560 }}>
+    <LinkList start aria-label="Wednesday 18 November">
+      <LinkRow tone="raised" start="8:30" title="Rachel Doyle · Boiler repair" note="8:30 to 9:30 · B13 9DN" end="Booked on a call" />
+      <LinkRow tone="raised" start="13:00" title="Tom Hughes · Radiators" note="13:00 to 14:00 · B27 6PL" end="Booking link" />
+      <LinkRow tone="raised" start="15:30" title="Graham Lee · Boiler service" note="15:30 to 16:15" end={<Badge tone="quiet" dot>Cancelled</Badge>} />
+    </LinkList>
+  </div>
+);

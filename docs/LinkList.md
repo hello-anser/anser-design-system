@@ -4,7 +4,7 @@ category: Data display
 
 # LinkList
 
-A list of `LinkRow`s, as the Main board lays out Home's Latest calls and Needs you: a `<ul>`, each row in its own list item, 4px apart, or 12px with `tone="raised"` for raised rows. Extra attributes, such as `aria-label`, go on the list.
+A list of `LinkRow`s, as the Main board lays out Home's Latest calls and Needs you: a `<ul>`, each row in its own list item, 4px apart, or 12px with `tone="raised"` for raised rows, or 8px with `start` for rows with a start part, as the Bookings board spaces its jobs. Extra attributes, such as `aria-label`, go on the list.
 
 ```tsx
 <LinkList aria-label="Latest calls">

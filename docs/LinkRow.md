@@ -49,3 +49,20 @@ Hold rows in a `LinkList`: a list, one row an item, 4px apart, or 12px with `ton
   <LinkRow layout="stacked" href="/app/calls?call=c2" title="Withheld" meta="29 Aug, 08:02" note="No summary yet" />
 </LinkList>
 ```
+
+A `start` part is the Bookings board's job row: the `start` (a booking's time, 17px at 600 in tabular figures, 72px wide) before the `title` and `note`, then the `end` part at 13px in the secondary colour, 16px apart, at least 64px tall, padding 10px 16px; with `tone="raised"` on the surface colour with its 1px inset line. On a phone the start is 56px wide and the end part sits under the note. Hold such rows in a `LinkList` with `start`, 8px apart. The stacked row draws no start part.
+
+A row given no `href` is the same row drawn as a `div`, and is no link: a booking has no page of its own.
+
+```tsx
+<LinkList start aria-label="Wednesday 18 November">
+  <LinkRow
+    tone="raised"
+    start="8:30"
+    title="Rachel Doyle · Boiler repair"
+    note="8:30 to 9:30 · B13 9DN"
+    end="Booked on a call"
+  />
+  <LinkRow tone="raised" start="13:00" title="Tom Hughes · Radiators" note="13:00 to 14:00" end={<Badge tone="quiet" dot>Cancelled</Badge>} />
+</LinkList>
+```

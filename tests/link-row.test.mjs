@@ -191,3 +191,76 @@ test("LinkRow stacked: the Calls board's measures, its line under the row, and t
     assert.equal(ruleValue(sheet, '.anser-link-row--stacked[aria-current="true"]', 'box-shadow', t), `inset 0 0 0 2px ${t.get('--a-chosen-line')}`, name);
   }
 });
+
+// BO-939: the start row, as the Bookings board draws a job, and a row that goes nowhere.
+
+test('LinkRow start: the start part before the title and note, then the end; with no href a div and no link', () => {
+  const props = {
+    tone: 'raised',
+    start: '8:30',
+    title: 'Rachel Doyle · Boiler repair',
+    note: '8:30 to 9:30 · B13 9DN',
+    end: 'Booked on a call',
+  };
+  const row = html(h(LinkRow, props));
+  assert.equal(
+    row,
+    '<div class="anser-link-row anser-link-row--raised anser-link-row--start"><span class="anser-link-row__start">8:30</span><span class="anser-link-row__body"><span class="anser-link-row__title">Rachel Doyle · Boiler repair</span><span class="anser-link-row__note">8:30 to 9:30 · B13 9DN</span></span><span class="anser-link-row__end">Booked on a call</span></div>',
+  );
+  assert.equal(anchors(row), 0);
+  const linked = html(h(LinkRow, { ...props, href: '/x' }));
+  assert.match(linked, /^<a class="anser-link-row anser-link-row--raised anser-link-row--start" href="\/x"><span class="anser-link-row__start">8:30<\/span>/);
+  assert.equal(anchors(linked), 1);
+  const cancelled = html(h(LinkRow, { ...props, end: h(Badge, { tone: 'quiet', dot: true }, 'Cancelled') }));
+  assert.match(cancelled, /<span class="anser-link-row__end"><span class="anser-badge[^"]*"[^>]*>.*Cancelled<\/span><\/span><\/div>$/);
+});
+
+test('LinkRow: with no href the row is a div whatever its form, attributes on it; with no start no start class', () => {
+  assert.equal(
+    html(h(LinkRow, { title: 'Withheld', 'data-booking': 'b1' })),
+    '<div class="anser-link-row" data-booking="b1"><span class="anser-link-row__body"><span class="anser-link-row__title">Withheld</span></span></div>',
+  );
+  assert.equal(
+    html(h(LinkRow, { layout: 'stacked', title: 'Withheld' })),
+    '<div class="anser-link-row anser-link-row--stacked"><span class="anser-link-row__top"><span class="anser-link-row__title">Withheld</span></span></div>',
+  );
+  // A start part is the inline row's: the stacked row draws none.
+  assert.ok(!html(h(LinkRow, { layout: 'stacked', href: '/x', start: '9:00', title: 'A' })).includes('anser-link-row__start'));
+  assert.ok(!html(h(LinkRow, { layout: 'stacked', href: '/x', start: '9:00', title: 'A' })).includes('anser-link-row--start'));
+});
+
+test('LinkList start: rows 8px apart, the class beside the tone', () => {
+  const list = html(h(LinkList, { start: true, 'aria-label': 'Wednesday' }, h(LinkRow, { key: 'a', tone: 'raised', start: '9:00', title: 'A' })));
+  assert.match(list, /^<ul class="anser-link-list anser-link-list--start" aria-label="Wednesday"><li class="anser-link-list__item"><div class="anser-link-row anser-link-row--raised anser-link-row--start">/);
+  assert.match(html(h(LinkList, { tone: 'raised', start: true })), /^<ul class="anser-link-list anser-link-list--raised anser-link-list--start">/);
+  assert.equal(html(h(LinkList, {})), '<ul class="anser-link-list"></ul>');
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-link-list--start', 'gap', v), '8px');
+});
+
+test("LinkRow start: the Bookings board's measures, the phone rule, and its colours tokens in every theme", () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-link-row--start', 'grid-template-columns', v), '72px minmax(0, 1fr)');
+  assert.equal(ruleValue(sheet, '.anser-link-row--start', 'gap', v), '16px');
+  assert.equal(ruleValue(sheet, '.anser-link-row--start', 'min-height', v), '64px');
+  assert.equal(ruleValue(sheet, '.anser-link-row--start', 'padding', v), '10px 16px');
+  assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-weight', v), '600');
+  assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-variant-numeric', v), 'tabular-nums');
+  assert.equal(ruleValue(sheet, '.anser-link-row--start .anser-link-row__end', 'font-size', v), '0.8125rem');
+  // The start row's measures win over the raised tone's: its rule comes after.
+  const at = (selector) => sheet.findIndex((r) => r.media === null && r.selectors.includes(selector));
+  assert.ok(at('.anser-link-row--start') > at('.anser-link-row--raised'));
+  const phone = sheet.filter((r) => r.media === '@media (max-width: 719.98px)');
+  const startPhone = phone.find((r) => r.selectors.includes('.anser-link-row--start'));
+  assert.deepEqual(
+    new Map(startPhone?.decls ?? []),
+    new Map([['grid-auto-flow', 'row'], ['grid-template-columns', '56px minmax(0, 1fr)'], ['gap', '4px 12px'], ['padding', '10px 12px']]),
+  );
+  const endPhone = phone.find((r) => r.selectors.includes('.anser-link-row--start > .anser-link-row__end'));
+  assert.deepEqual(new Map(endPhone?.decls ?? []), new Map([['grid-column', '2'], ['justify-self', 'start']]));
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-link-row--start .anser-link-row__end', 'color', t), t.get('--a-text-secondary'), name);
+  }
+});
