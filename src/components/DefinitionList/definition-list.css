@@ -1,0 +1,65 @@
+/* A definition list (BO-963), as the boards draw a screen's facts: a dl
+   whose dt and dd pairs are its own grid items, the label in the secondary
+   colour and the value in the ink. The label column is as wide as its
+   longest label (the Main board's `auto 1fr`) unless the screen fixes it
+   with an inline width (the Calls board's `120px 1fr`); the value-first form
+   is the Bookings board's `1fr auto`. 15px, pairs 10px apart and 16px
+   between a label and its value, each overridable to the boards' other
+   measures. A label keeps its words whole; a value breaks anywhere, so a
+   long address or email never pushes the list wider than its card. Every
+   colour is a token. */
+.anser-definition-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 0;
+  padding: 0;
+  font-size: var(--anser-size-small);
+  color: var(--a-text);
+}
+
+/* The value-first form: the values at the right in their own column, the
+   labels the rest, each label kept on its line however long a value is (a
+   value as wide as the list would otherwise squeeze its label to nothing). */
+.anser-definition-list--fit-value {
+  grid-template-columns: minmax(max-content, 1fr) auto;
+}
+
+.anser-definition-list--rows-8 {
+  row-gap: 8px;
+}
+
+.anser-definition-list--columns-12 {
+  column-gap: 12px;
+}
+
+.anser-definition-list--size-13 {
+  font-size: var(--anser-size-fine);
+}
+
+/* The Calls board's call facts: the value at 17px, its label at 15px. */
+.anser-definition-list--size-17 {
+  font-size: var(--anser-size-body);
+}
+
+.anser-definition-list--size-17 .anser-definition__label {
+  font-size: var(--anser-size-small);
+}
+
+.anser-definition__label {
+  min-width: 0;
+  margin: 0;
+  color: var(--a-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.anser-definition__value {
+  min-width: 0;
+  margin: 0;
+  color: var(--a-text);
+  overflow-wrap: anywhere;
+}
+
+.anser-definition__value--tabular {
+  font-variant-numeric: tabular-nums;
+}
