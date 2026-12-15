@@ -37,6 +37,22 @@ test('Fact: a tag, after the value in the markup, only when given', () => {
   assert.ok(!html(h(Fact, { label: 'A' }, 'B')).includes('anser-fact__tag'));
 });
 
+test('Fact: a tag given as words is the board\'s plain word; a node tag is drawn unchanged (BO-966)', () => {
+  // Words: the word class, and no pill.
+  const word = html(h(Fact, { label: 'Gas emergency', tag: 'Fixed' }, 'Great Britain'));
+  assert.equal(
+    word,
+    '<div class="anser-fact"><dt class="anser-fact__label">Gas emergency</dt><dd class="anser-fact__value">Great Britain</dd><dd class="anser-fact__tag anser-fact__tag--word">Fixed</dd></div>',
+  );
+  assert.ok(!word.includes('anser-badge'));
+  assert.ok(html(h(Fact, { label: 'Jobs', tag: 3 }, 'Three')).includes('<dd class="anser-fact__tag anser-fact__tag--word">3</dd>'));
+  // A node: the tag's cell holds it as given and takes no word class.
+  const badge = h(Badge, { tone: 'needs-you' }, 'Needs you');
+  const node = html(h(Fact, { label: 'Callout fee', tag: badge }, 'Ask us'));
+  assert.ok(node.includes(`<dd class="anser-fact__tag">${html(badge)}</dd>`), node);
+  assert.ok(!node.includes('anser-fact__tag--word'));
+});
+
 test('Fact: a source under the value, last, only when given', () => {
   assert.equal(
     html(h(Fact, { label: 'Opening hours', source: 'Not found on your website: check this' }, 'Monday to Friday')),
@@ -46,7 +62,7 @@ test('Fact: a source under the value, last, only when given', () => {
   // Label, value, tag, source: the order a screen reader reads them in.
   assert.match(
     html(h(Fact, { label: 'L', tag: 'T', source: 'S' }, 'V')),
-    /^<div class="anser-fact"><dt class="anser-fact__label">L<\/dt><dd class="anser-fact__value">V<\/dd><dd class="anser-fact__tag">T<\/dd><dd class="anser-fact__source">S<\/dd><\/div>$/,
+    /^<div class="anser-fact"><dt class="anser-fact__label">L<\/dt><dd class="anser-fact__value">V<\/dd><dd class="anser-fact__tag anser-fact__tag--word">T<\/dd><dd class="anser-fact__source">S<\/dd><\/div>$/,
   );
 });
 
@@ -111,6 +127,20 @@ test("FactList: the board's measures, 13px/600 label, 15px value, 13px source, 4
   assert.equal(ruleValue(sheet, '.anser-fact__source', 'grid-column', v), '1 / -1');
   // A dd's own indent and margins are gone.
   for (const part of ['label', 'tag', 'value', 'source']) assert.equal(ruleValue(sheet, `.anser-fact__${part}`, 'margin', v), '0', part);
+});
+
+test("FactList: a word tag reads 13px at 600 in the secondary colour, in every theme; the tag's own cell sets no type (BO-966)", () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-fact__tag--word', 'font-size', v), '0.8125rem');
+  assert.equal(ruleValue(sheet, '.anser-fact__tag--word', 'font-weight', v), '600');
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-fact__tag--word', 'color', t), t.get('--a-text-secondary'), name);
+  }
+  // The word style lives on the modifier only, so a Badge passed in is drawn as the Badge draws itself.
+  for (const prop of ['font-size', 'font-weight', 'color', 'line-height']) {
+    assert.throws(() => ruleValue(sheet, '.anser-fact__tag', prop, v), /declares no/, prop);
+  }
 });
 
 test('FactList: a line under every fact but the last', () => {
