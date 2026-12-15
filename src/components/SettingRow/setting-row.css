@@ -1,0 +1,121 @@
+/* A setting's row (BO-954), the Settings board's row: the title (15px, 600)
+   over a note (13px, secondary, wrapping) on the left, then a read-only
+   state (13px, secondary, right-aligned, at most half the row, giving way
+   before the words) and a control that never shrinks, 16px apart, at least
+   52px tall, centred, a 1px line under it. Every colour is a token. */
+.anser-setting-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 6px 0;
+  box-shadow: inset 0 -1px 0 var(--a-border);
+  color: var(--a-text);
+}
+
+.anser-setting-row__words {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.anser-setting-row__title {
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text);
+}
+
+.anser-setting-row__note {
+  font-size: var(--anser-size-fine);
+  line-height: 1.45;
+  color: var(--a-text-secondary);
+}
+
+.anser-setting-row__state {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  font-size: var(--anser-size-fine);
+  line-height: 1.45;
+  text-align: right;
+  color: var(--a-text-secondary);
+}
+
+.anser-setting-row__end {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The Call settings board's row in Record calls' well: padding 14px 16px,
+   top-aligned, 24px apart, no line of its own. */
+.anser-setting-row--inset {
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 0;
+  padding: 14px 16px;
+  box-shadow: none;
+}
+
+/* The Always on and On the way cards' row: words with no line and no
+   height of their own. */
+.anser-setting-row--plain {
+  min-height: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* A lead, the Always on card's tick: a 32px column before the words, 12px
+   apart, top-aligned; the tile on the surface colour, its mark in the booked
+   green. */
+.anser-setting-row--lead {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.anser-setting-row__lead {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--a-surface);
+  color: var(--a-status-booked-text);
+}
+
+/* The list: one row an item; line rows flush, plain rows 16px apart, inset
+   rows in the raised well with a 1px line between them. */
+.anser-setting-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anser-setting-list__item {
+  display: block;
+  min-width: 0;
+}
+
+.anser-setting-list--plain {
+  gap: 16px;
+}
+
+.anser-setting-list--inset {
+  border-radius: var(--anser-radius-md);
+  background: var(--a-surface-raised);
+}
+
+.anser-setting-list--inset > .anser-setting-list__item + .anser-setting-list__item {
+  box-shadow: inset 0 1px 0 var(--a-border);
+}
