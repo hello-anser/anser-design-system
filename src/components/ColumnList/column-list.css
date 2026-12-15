@@ -1,0 +1,76 @@
+/* Rows of plain values in columns (BO-964), the Billing board's invoices: no
+   head row and no link across the row, each row a grid of the caller's
+   columns (through `--anser-column-list-columns`), 16px apart, centred
+   across at least 48px, 15px, a 1px line under each. A cell wraps rather
+   than spilling; a link in a cell keeps a 44px target. Every colour is a
+   token. */
+.anser-column-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anser-column-list__row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--anser-column-list-columns, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+  min-height: 48px;
+  font-size: var(--anser-size-small);
+  color: var(--a-text);
+  box-shadow: inset 0 -1px 0 var(--a-border);
+}
+
+.anser-column-list__cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.anser-column-list__cell > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.anser-column-list__cell--secondary {
+  color: var(--a-text-secondary);
+}
+
+.anser-column-list__cell--strong {
+  font-weight: var(--anser-weight-semi);
+}
+
+.anser-column-list__cell--figures {
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone a row wraps rather than squeezing every column onto one line:
+   the other cells share the first line, the `fr` ones taking the room, and
+   each secondary cell drops to a line of its own under them, at 13px. */
+@media (max-width: 719.98px) {
+  .anser-column-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    padding: 8px 0;
+  }
+
+  .anser-column-list__cell {
+    flex: 0 0 auto;
+  }
+
+  .anser-column-list__cell--fill {
+    flex: 1 1 0;
+  }
+
+  .anser-column-list__cell--secondary {
+    order: 1;
+    flex: 1 0 100%;
+    font-size: var(--anser-size-fine);
+  }
+}
