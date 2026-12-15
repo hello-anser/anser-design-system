@@ -114,7 +114,9 @@ test("SettingRow: the Settings board's measures, the words wrapping and the cont
   assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'text-align', v), 'right');
   assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'max-width', v), '50%');
-  assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'flex', v), '0 1 auto');
+  // BO-964: the state keeps its own width up to half the row, so a long note
+  // (Billing's switch sentences) wraps beside it rather than squeezing it to nothing.
+  assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'flex', v), '0 0 auto');
   assert.equal(ruleValue(sheet, '.anser-setting-row__end', 'flex-shrink', v), '0');
   // Record calls' well (CallSettings.dc.html): 14px 16px, top-aligned, 24px apart, a line between rows only.
   assert.equal(ruleValue(sheet, '.anser-setting-row--inset', 'padding', v), '14px 16px');
