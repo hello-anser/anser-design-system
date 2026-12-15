@@ -18,7 +18,7 @@ export const BusinessDetails = () => (
       <Fact label="Service area">Leeds, Bradford, Wakefield</Fact>
       <Fact label="Opening hours">Monday to Friday, 8am to 6pm</Fact>
       <Fact label="Callout fee">£60, taken off the job if you go ahead</Fact>
-      <Fact label="Gas emergency" tag={<Badge tone="quiet">Fixed</Badge>} source="Set by Anser for every gas business">
+      <Fact label="Gas emergency" tag="Fixed" source="Set by Anser for every gas business">
         Great Britain · <span className="anser-mono">0800 111 999</span>
       </Fact>
     </FactList>
@@ -51,6 +51,20 @@ export const Chips = () => (
       </Fact>
       <Fact label="Escalation number">
         <span className="anser-mono">07700 900123</span>
+      </Fact>
+    </FactList>
+  </div>
+);
+
+export const Tags = () => (
+  <div style={card}>
+    <FactList>
+      <Fact label="Gas emergency" tag="Fixed" source="Set by Anser for every gas business">
+        Great Britain · <span className="anser-mono">0800 111 999</span>
+      </Fact>
+      <Fact label="Opening hours" tag="Checked">Monday to Friday, 8am to 6pm</Fact>
+      <Fact label="Callout fee" tag={<Badge tone="needs-you">Needs you</Badge>} source="Not found on your website: check this">
+        Ask us about our callout fee
       </Fact>
     </FactList>
   </div>

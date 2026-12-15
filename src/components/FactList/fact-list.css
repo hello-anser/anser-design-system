@@ -1,7 +1,8 @@
 /* A fact list (BO-962), the Knowledge board's business details: a dl of
    facts, 14px apart (the board's card gap), each 12px clear of a 1px line
    under it, and no line under the last. A fact is its label (13px, 600,
-   secondary) with an optional tag at the end of the label's line, the value
+   secondary) with an optional tag at the end of the label's line (words at
+   13px, 600, secondary, as the board's "Fixed"; a node as it is), the value
    (15px, ink) under them and the source (13px, secondary) under that, 4px
    apart. The markup keeps label, value, tag, source in that order, so a
    screen reader reads the label and the value as a pair; the grid puts the
@@ -49,6 +50,17 @@
   grid-column: 2;
   justify-self: end;
   margin: 0;
+}
+
+/* BO-966: a tag given as words is the board's plain word ("Fixed",
+   Knowledge.dc.html lines 86 to 90), not a pill: 13px at 600 in the
+   secondary colour. A node (a Badge) gets no type of its own here. */
+.anser-fact__tag--word {
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1.45;
+  color: var(--a-text-secondary);
+  white-space: nowrap;
 }
 
 .anser-fact__value {
