@@ -2,7 +2,9 @@
    over a note (13px, secondary, wrapping) on the left, then a read-only
    state (13px, secondary, right-aligned, at most half the row, giving way
    before the words) and a control that never shrinks, 16px apart, at least
-   52px tall, centred, a 1px line under it. Every colour is a token. */
+   52px tall, centred, a 1px line under it. Padding 4px 0: a title over a
+   note (44px) sits in the board's 52px, and words wrapped on a phone keep
+   off the line. Every colour is a token. */
 .anser-setting-row {
   box-sizing: border-box;
   display: flex;
@@ -10,7 +12,7 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 52px;
-  padding: 6px 0;
+  padding: 4px 0;
   box-shadow: inset 0 -1px 0 var(--a-border);
   color: var(--a-text);
 }

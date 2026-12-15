@@ -104,7 +104,7 @@ test("SettingRow: the Settings board's measures, the words wrapping and the cont
   assert.equal(ruleValue(sheet, '.anser-setting-row', 'justify-content', v), 'space-between');
   assert.equal(ruleValue(sheet, '.anser-setting-row', 'gap', v), '16px');
   assert.equal(ruleValue(sheet, '.anser-setting-row', 'min-height', v), '52px');
-  assert.equal(ruleValue(sheet, '.anser-setting-row', 'padding', v), '6px 0');
+  assert.equal(ruleValue(sheet, '.anser-setting-row', 'padding', v), '4px 0');
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'min-width', v), '0');
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'overflow-wrap', v), 'anywhere');
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'gap', v), '2px');

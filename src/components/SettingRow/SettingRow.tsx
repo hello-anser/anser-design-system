@@ -23,8 +23,9 @@ export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
    */
   children?: ReactNode;
   /**
-   * `line` (the default) is the Settings board's row: at least 52px tall,
-   * the words and the end part centred across it, a 1px line under it.
+   * `line` (the default) is the Settings board's row: at least 52px tall
+   * (a title over a note fits it), the words and the end part centred across
+   * it, a 1px line under it.
    * `inset` is the Call settings board's row inside Record calls' well:
    * padding 14px 16px, top-aligned, 24px apart, no line of its own (its
    * `SettingList` draws one between rows). `plain` is the Always on and On
