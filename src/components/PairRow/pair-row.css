@@ -4,11 +4,13 @@
    wraps first, then an end part that never shrinks, 12px apart, centred
    across at least 40px (44px by the size). A note sits on a line of its own
    under them, across the row. The line between rows is the list's. Every
-   colour is a token. */
+   colour is a token. The label's column is as wide as its words up to 60%
+   of the row, so a long label wraps before a short value ("2 hours") is
+   broken in two. */
 .anser-pair-row {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: fit-content(60%) 1fr;
   column-gap: 12px;
   align-items: center;
   min-height: 40px;
@@ -22,7 +24,7 @@
 }
 
 .anser-pair-row--end {
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: fit-content(60%) 1fr auto;
 }
 
 .anser-pair-row__label {

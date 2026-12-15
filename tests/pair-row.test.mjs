@@ -125,9 +125,10 @@ test('PairRow: a note on a line of its own under the row, across it, only when g
 test("PairRow: the boards' measures, the value wrapping before the label and the end never shrinking", () => {
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'display', v), 'grid');
-  // The label's column is as wide as its words; the value takes what is left.
-  assert.equal(ruleValue(sheet, '.anser-pair-row', 'grid-template-columns', v), 'auto 1fr');
-  assert.equal(ruleValue(sheet, '.anser-pair-row--end', 'grid-template-columns', v), 'auto 1fr auto');
+  // The label's column is as wide as its words up to 60% of the row, so a long
+  // label wraps before a short value is broken in two; the value takes what is left.
+  assert.equal(ruleValue(sheet, '.anser-pair-row', 'grid-template-columns', v), 'fit-content(60%) 1fr');
+  assert.equal(ruleValue(sheet, '.anser-pair-row--end', 'grid-template-columns', v), 'fit-content(60%) 1fr auto');
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'column-gap', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'font-size', v), '0.9375rem');
