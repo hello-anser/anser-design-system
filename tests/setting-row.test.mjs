@@ -8,7 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 
 import { parseCss, ruleValue, themeVars } from './css.mjs';
-import { Button, Icon, SettingList, SettingRow, Switch } from '../dist/index.js';
+import { Badge, Button, Icon, SettingList, SettingRow, Switch } from '../dist/index.js';
 
 const h = createElement;
 const html = (el) => renderToStaticMarkup(el);
@@ -150,6 +150,73 @@ test('SettingRow: every colour a token, in every theme: the ink, the secondary t
   }
   const own = readFileSync(new URL('../src/components/SettingRow/setting-row.css', import.meta.url), 'utf8');
   assert.ok(!/#[0-9a-f]{3,8}\b/i.test(own), 'no hex in the row');
+});
+
+test("SettingRow: the Rules board's flush row, edge to edge, at least 72px, padding 8px 24px, a line above it (BO-960)", () => {
+  const markup = html(h(SettingRow, { tone: 'flush', title: 'How it speaks', note: 'The tone of voice it uses with your callers.' }, h('select', { name: 'communication_style' })));
+  assert.equal(
+    markup,
+    '<div class="anser-setting-row anser-setting-row--flush"><span class="anser-setting-row__words"><span class="anser-setting-row__title">How it speaks</span><span class="anser-setting-row__note">The tone of voice it uses with your callers.</span></span><div class="anser-setting-row__end"><select name="communication_style"></select></div></div>',
+  );
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-setting-row--flush', 'min-height', v), '72px');
+  assert.equal(ruleValue(sheet, '.anser-setting-row--flush', 'padding', v), '8px 24px');
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-setting-row--flush', 'box-shadow', t), `inset 0 1px 0 ${t.get('--a-border')}`, name);
+  }
+});
+
+test('SettingRow: with an onClick the whole row is one button, its aria passed through, ending in the state then a chevron (BO-960)', () => {
+  const markup = html(
+    h(
+      SettingRow,
+      {
+        tone: 'flush',
+        title: 'Angry callers',
+        note: 'It stays calm and offers a callback.',
+        state: h(Badge, { tone: 'booked' }, 'On'),
+        onClick: () => {},
+        'aria-haspopup': 'dialog',
+        id: 'angry-row',
+      },
+      h(Switch, { 'aria-label': 'never drawn' }),
+    ),
+  );
+  assert.match(
+    markup,
+    /^<button type="button" class="anser-setting-row anser-setting-row--flush anser-setting-row--button" aria-haspopup="dialog" id="angry-row"><span class="anser-setting-row__words"><span class="anser-setting-row__title">Angry callers<\/span><span class="anser-setting-row__note">It stays calm and offers a callback\.<\/span><\/span><span class="anser-setting-row__opens"><span class="anser-setting-row__state"><span class="anser-badge[^"]*">On<\/span><\/span><svg class="anser-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.75"[^>]*data-icon="chevron-right"[^>]*>.*<\/svg><\/span><\/button>$/,
+  );
+  // One button, and nothing to press inside it: a button row draws no children.
+  assert.equal((markup.match(/<button/g) ?? []).length, 1);
+  assert.ok(!markup.includes('role="switch"'));
+  assert.ok(!markup.includes('anser-setting-row__end'));
+  // With no state, still the chevron at its end.
+  assert.match(html(h(SettingRow, { title: 'Pronunciation', onClick: () => {} })), /<span class="anser-setting-row__opens"><svg [^>]*data-icon="chevron-right"/);
+  // Without one it is the plain row, a div with no chevron.
+  const plain = html(h(SettingRow, { tone: 'flush', title: 'Angry callers', state: 'Off' }));
+  assert.match(plain, /^<div class="anser-setting-row anser-setting-row--flush">/);
+  assert.ok(!plain.includes('chevron-right'));
+});
+
+test("SettingRow: the button row's hover, focus ring and chevron are the design system's, every colour a token (BO-960)", () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-setting-row--button', 'width', v), '100%');
+  assert.equal(ruleValue(sheet, '.anser-setting-row--button', 'cursor', v), 'pointer');
+  assert.equal(ruleValue(sheet, '.anser-setting-row--button', 'text-align', v), 'left');
+  assert.equal(ruleValue(sheet, '.anser-setting-row--button:focus-visible', 'outline', v), 'none');
+  assert.equal(ruleValue(sheet, '.anser-setting-row__opens', 'gap', v), '10px');
+  assert.equal(ruleValue(sheet, '.anser-setting-row__opens', 'flex-shrink', v), '0');
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-setting-row--button:hover', 'background', t), t.get('--a-surface-raised'), name);
+    assert.equal(
+      ruleValue(sheet, '.anser-setting-row--flush.anser-setting-row--button:focus-visible', 'box-shadow', t),
+      `inset 0 1px 0 ${t.get('--a-border')}, ${t.get('--a-focus')}`,
+      name,
+    );
+    assert.equal(ruleValue(sheet, '.anser-setting-row__opens', 'color', t), t.get('--a-text-secondary'), name);
+  }
 });
 
 test('SettingRow: rendered to a string on the server, with no state of its own', () => {

@@ -1,7 +1,9 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import { Children, isValidElement } from 'react';
 
-export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+import { Icon } from '../Icon/Icon';
+
+export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onClick'> {
   /** What the row is about: 15px at 600, "Two-step sign-in", say. */
   title: ReactNode;
   /** A line under the title: 13px in the secondary colour. It wraps. */
@@ -30,17 +32,29 @@ export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
    * padding 14px 16px, top-aligned, 24px apart, no line of its own (its
    * `SettingList` draws one between rows). `plain` is the Always on and On
    * the way cards' row: the words (and a lead) with no line and no height of
-   * its own.
+   * its own. `flush` is the Rules board's row (BO-960), edge to edge in a
+   * card with no padding: at least 72px tall, padding 8px 24px, a 1px line
+   * above it.
    */
-  tone?: 'line' | 'inset' | 'plain';
+  tone?: 'line' | 'inset' | 'plain' | 'flush';
+  /**
+   * Makes the whole row one `<button type="button">` (BO-960), the Rules
+   * board's row that opens a drawer: pressing anywhere on it calls this, its
+   * `aria-*` (an `aria-haspopup="dialog"`, say) are passed through, and it
+   * ends in the state and a chevron, 10px apart. A button row holds no
+   * control of its own, so its `children` are not drawn.
+   */
+  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
 }
 
 /**
  * A setting's row (BO-954), as the Settings and Call settings boards draw
  * them: a title over an optional note on the left, an optional read-only
  * state and an optional control on the right, a 1px line under it, or the
- * board's inset and plain rows by `tone`. Every colour is a token; every
- * other attribute (an `id`, `data-…`) goes on the row.
+ * board's inset, plain and flush rows by `tone`. With an `onClick` the whole
+ * row is one button ending in a chevron, the Rules board's row that opens a
+ * drawer (BO-960). Every colour is a token; every other attribute (an `id`,
+ * `data-…`, `aria-…`) goes on the row.
  */
 export function SettingRow({
   title,
@@ -49,26 +63,48 @@ export function SettingRow({
   state,
   children,
   tone = 'line',
+  onClick,
   className,
   ...rest
 }: SettingRowProps) {
-  return (
-    <div
-      className={[
-        'anser-setting-row',
-        tone === 'line' ? undefined : `anser-setting-row--${tone}`,
-        lead != null ? 'anser-setting-row--lead' : undefined,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      {...rest}
-    >
+  const button = onClick !== undefined;
+  const classes = [
+    'anser-setting-row',
+    tone === 'line' ? undefined : `anser-setting-row--${tone}`,
+    lead != null ? 'anser-setting-row--lead' : undefined,
+    button ? 'anser-setting-row--button' : undefined,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const words = (
+    <>
       {lead != null && <span className="anser-setting-row__lead">{lead}</span>}
       <span className="anser-setting-row__words">
         <span className="anser-setting-row__title">{title}</span>
         {note != null && <span className="anser-setting-row__note">{note}</span>}
       </span>
+    </>
+  );
+  if (button) {
+    return (
+      <button
+        type="button"
+        className={classes}
+        onClick={onClick}
+        {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
+      >
+        {words}
+        <span className="anser-setting-row__opens">
+          {state != null && <span className="anser-setting-row__state">{state}</span>}
+          <Icon name="chevron-right" size={20} />
+        </span>
+      </button>
+    );
+  }
+  return (
+    <div className={classes} {...rest}>
+      {words}
       {state != null && <span className="anser-setting-row__state">{state}</span>}
       {children != null && <div className="anser-setting-row__end">{children}</div>}
     </div>
