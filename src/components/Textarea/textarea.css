@@ -1,0 +1,8 @@
+/* The box of more than one line. Its border, surface, radius, padding,
+   type, focus ring and error colour are Input's (`anser-input__field`), so
+   it changes when the input does; only what a box of several lines needs
+   is here. The boards draw it at its rows, never resized by hand. */
+.anser-textarea__field {
+  resize: none;
+  line-height: 1.5;
+}

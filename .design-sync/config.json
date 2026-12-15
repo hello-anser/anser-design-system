@@ -12,6 +12,7 @@
   "overrides": {
     "Table": { "cardMode": "column" },
     "Input": { "cardMode": "column" },
+    "Textarea": { "cardMode": "column" },
     "Modal": { "cardMode": "single", "primaryStory": "ConfirmDelete", "viewport": "560x560" },
     "Pipeline": { "cardMode": "column" }
   }

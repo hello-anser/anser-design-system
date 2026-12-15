@@ -28,6 +28,8 @@ export { FilterChip, FilterChipGroup } from './components/FilterChip/FilterChip'
 export type { FilterChipProps, FilterChipGroupProps } from './components/FilterChip/FilterChip';
 export { Input } from './components/Input/Input';
 export type { InputProps } from './components/Input/Input';
+export { Textarea } from './components/Textarea/Textarea';
+export type { TextareaProps } from './components/Textarea/Textarea';
 export { LineChart } from './components/LineChart/LineChart';
 export type { LineChartProps, LineChartPoint } from './components/LineChart/LineChart';
 export { Meter } from './components/Meter/Meter';
