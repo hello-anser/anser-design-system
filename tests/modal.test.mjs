@@ -124,3 +124,34 @@ test('Modal: the title, the lede and the Close button take their colours from to
   const own = readFileSync(new URL('../src/components/Modal/modal.css', import.meta.url), 'utf8');
   assert.ok(!/#[0-9a-f]{3,8}\b/i.test(own), 'no hex in the dialog');
 });
+
+// BO-983: every dialog is NumberModals.dc.html's panel (line 141): no border,
+// 20px corners, white with `0 8px 24px rgba(10,10,46,0.16)`, its body words
+// at 15px in #4A4C68 (line 24). No board draws a dark dialog, so dark takes
+// the save bar's pairing: ink-raised with a Mist-dark edge.
+test("Modal: the board's surface, from the dialog tokens, in every theme, and no June alias left", () => {
+  const LIGHT = { surface: '#FFFFFF', shadow: '0 8px 24px rgba(10, 10, 46, 0.16)' };
+  const DARK = { surface: '#15173A', shadow: '0 0 0 1px #2A2C4E, 0 8px 24px rgba(0, 0, 0, 0.40)' };
+  const expected = {
+    light: LIGHT,
+    dark: DARK,
+    'dark provider under a light root': DARK,
+    'OS dark, nothing stamped': DARK,
+  };
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const t = themeVars(sheet, ctx);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'background', t), t.get('--a-dialog-surface'), name);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'box-shadow', t), t.get('--a-dialog-shadow'), name);
+    assert.equal(t.get('--a-dialog-surface').toUpperCase(), expected[name].surface, name);
+    assert.equal(t.get('--a-dialog-shadow'), expected[name].shadow, name);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border', t), '0', name);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border-radius', t), '20px', name);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'color', t), t.get('--a-text'), name);
+    assert.equal(ruleValue(sheet, '.anser-modal__body', 'color', t), t.get('--a-text-secondary'), name);
+  }
+  assert.equal(themeVars(sheet, CONTEXTS.light).get('--a-text-secondary').toUpperCase(), '#4A4C68');
+  const own = readFileSync(new URL('../src/components/Modal/modal.css', import.meta.url), 'utf8');
+  for (const alias of ['--anser-panel', '--anser-line', '--anser-muted', '--anser-navy', '--anser-text)']) {
+    assert.ok(!own.includes(alias), `modal.css names no ${alias}`);
+  }
+});
