@@ -44,7 +44,7 @@ export { Menu, MenuItem } from './components/Menu/Menu';
 export type { MenuProps, MenuItemProps } from './components/Menu/Menu';
 export { Modal } from './components/Modal/Modal';
 export type { ModalProps } from './components/Modal/Modal';
-export { createModalStack, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget } from './components/Modal/Modal';
+export { createModalStack, holdOverlay, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget } from './components/Modal/Modal';
 export type { ModalPageStyle } from './components/Modal/Modal';
 export { Drawer } from './components/Drawer/Drawer';
 export type { DrawerProps } from './components/Drawer/Drawer';

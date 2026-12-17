@@ -1,0 +1,153 @@
+// BO-987: an open Drawer holds the keyboard and the page, as an open Modal
+// does since BO-982, with the same hold and the same stack of open overlays.
+// No DOM runs in these tests, so `holdOverlay` (what both panels call as they
+// open) is driven against a small stand-in document.
+
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { Drawer, createModalStack, holdOverlay } from '../dist/index.js';
+
+/** A stand-in document: elements that take focus, a page style, key listeners. */
+function page(overflow = 'auto') {
+  class Node {}
+  class HTMLElement extends Node {
+    constructor(name, children = []) {
+      super();
+      this.name = name;
+      this.children = children;
+      this.isConnected = true;
+    }
+    focus() {
+      doc.activeElement = this;
+    }
+    contains(other) {
+      return other === this || this.children.some((child) => child.contains(other));
+    }
+    querySelectorAll() {
+      return this.children.flatMap((child) => [child, ...child.querySelectorAll()]);
+    }
+    getClientRects() {
+      return [{}];
+    }
+  }
+  const listeners = { keydown: new Set(), focusin: new Set() };
+  const doc = {
+    activeElement: null,
+    documentElement: { style: { overflow } },
+    defaultView: { HTMLElement, Node },
+    addEventListener: (type, fn) => listeners[type].add(fn),
+    removeEventListener: (type, fn) => listeners[type].delete(fn),
+  };
+  const element = (name, children = []) => {
+    const el = new HTMLElement(name, children);
+    el.ownerDocument = doc;
+    return el;
+  };
+  const press = (key, shiftKey = false) => {
+    const event = { key, shiftKey, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    for (const fn of [...listeners.keydown]) fn(event);
+    return event;
+  };
+  return { doc, element, press, listeners };
+}
+
+/** A panel with three controls, as a drawer with its Close button, a field and Save. */
+function panel(p, name) {
+  const controls = ['close', 'field', 'save'].map((part) => p.element(`${name} ${part}`));
+  return { node: p.element(name, controls), controls };
+}
+
+test('Drawer hold: the panel takes focus as it opens and gives it back to what had it as it closes', () => {
+  const p = page();
+  const opener = p.element('row');
+  opener.focus();
+  const drawer = panel(p, 'drawer');
+  const release = holdOverlay(drawer.node, { current: () => {} }, createModalStack());
+  assert.equal(p.doc.activeElement, drawer.node);
+  release();
+  assert.equal(p.doc.activeElement, opener);
+  assert.equal(p.listeners.keydown.size, 0);
+  assert.equal(p.listeners.focusin.size, 0);
+});
+
+test('Drawer hold: Tab and Shift+Tab wrap inside the panel and never leave it', () => {
+  const p = page();
+  const drawer = panel(p, 'drawer');
+  const release = holdOverlay(drawer.node, { current: () => {} }, createModalStack());
+  // From the panel itself Tab goes to the first control, Shift+Tab to the last.
+  assert.equal(p.press('Tab').defaultPrevented, true);
+  assert.equal(p.doc.activeElement, drawer.controls[0]);
+  drawer.controls[2].focus();
+  p.press('Tab');
+  assert.equal(p.doc.activeElement, drawer.controls[0]);
+  p.press('Tab', true);
+  assert.equal(p.doc.activeElement, drawer.controls[2]);
+  // In the middle the browser moves focus, which stays inside.
+  drawer.controls[1].focus();
+  assert.equal(p.press('Tab').defaultPrevented, false);
+  release();
+});
+
+test('Drawer hold: Escape calls onClose when there is one, and nothing without', () => {
+  const p = page();
+  let closed = 0;
+  const release = holdOverlay(panel(p, 'drawer').node, { current: () => { closed += 1; } }, createModalStack());
+  assert.equal(p.press('Escape').defaultPrevented, true);
+  assert.equal(closed, 1);
+  p.press('Enter');
+  assert.equal(closed, 1);
+  release();
+  const q = page();
+  const quiet = holdOverlay(panel(q, 'drawer').node, { current: undefined }, createModalStack());
+  assert.equal(q.press('Escape').defaultPrevented, false);
+  quiet();
+});
+
+test('Drawer hold: a dialog over a drawer answers keys first, and the page scrolls again once, closed in either order', () => {
+  for (const order of [['drawer', 'dialog'], ['dialog', 'drawer']]) {
+    const p = page('auto');
+    const stack = createModalStack();
+    let drawerClosed = 0;
+    let dialogClosed = 0;
+    const drawer = panel(p, 'drawer');
+    const dialog = panel(p, 'dialog');
+    const release = { drawer: holdOverlay(drawer.node, { current: () => { drawerClosed += 1; } }, stack) };
+    assert.equal(p.doc.documentElement.style.overflow, 'hidden');
+    release.dialog = holdOverlay(dialog.node, { current: () => { dialogClosed += 1; } }, stack);
+    assert.equal(p.doc.activeElement, dialog.node);
+    p.press('Escape');
+    assert.deepEqual([drawerClosed, dialogClosed], [0, 1], 'only the dialog on top closes');
+    p.press('Tab');
+    assert.equal(p.doc.activeElement, dialog.controls[0], 'Tab stays in the dialog on top');
+    release[order[0]]();
+    assert.equal(p.doc.documentElement.style.overflow, 'hidden', `still held with the ${order[1]} open`);
+    release[order[1]]();
+    assert.equal(p.doc.documentElement.style.overflow, 'auto', `given back after ${order.join(' then ')}`);
+    assert.equal(stack.size, 0);
+  }
+});
+
+test('Drawer hold: the panel is focusable but not in the Tab order, its markup otherwise as before', () => {
+  const markup = renderToStaticMarkup(createElement(Drawer, { open: true, title: 'Angry caller', onClose: () => {} }, 'fields'));
+  assert.match(markup, /^<div class="anser-drawer"><div class="anser-drawer__scrim"><\/div><aside role="dialog" aria-modal="true" aria-label="Angry caller" class="anser-drawer__panel" style="width:520px" tabindex="-1"><div class="anser-drawer__head">/);
+  assert.equal((markup.match(/tabindex=/g) ?? []).length, 1);
+});
+
+test('Drawer hold: Drawer ships as a client component holding the page through Modal\'s module, so there is one stack', () => {
+  const drawer = readFileSync(new URL('../dist/drawer.js', import.meta.url), 'utf8');
+  assert.match(drawer, /^'use client';\n/);
+  assert.match(drawer, /import \{ holdOverlay \} from "\.\/modal\.js";/);
+  assert.match(drawer, /holdOverlay\(node, close\)/, 'the drawer holds on the page\'s one stack, the default');
+  assert.ok(!drawer.includes('createModalStack'), 'no stack of its own');
+  const bundle = readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
+  assert.match(bundle, /import \{ Drawer \} from "\.\/drawer\.js";/);
+  assert.ok(!bundle.includes('function DrawerPanel'), 'the panel lives in drawer.js only');
+  assert.ok(!bundle.includes('use client'), 'the rest of the bundle stays as it was');
+  const modal = readFileSync(new URL('../dist/modal.js', import.meta.url), 'utf8');
+  assert.ok(modal.includes('function holdOverlay'), 'the one hold, beside the one stack');
+  assert.match(modal, /return holdOverlay\(node, close\);/, 'the dialog holds the same way');
+});
