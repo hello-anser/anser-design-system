@@ -74,6 +74,8 @@ export { SettingRow, SettingList } from './components/SettingRow/SettingRow';
 export type { SettingRowProps, SettingListProps } from './components/SettingRow/SettingRow';
 export { PairRow, PairList } from './components/PairRow/PairRow';
 export type { PairRowProps, PairRowDivProps, PairRowFormProps, PairRowParts, PairListProps } from './components/PairRow/PairRow';
+export { Fact, FactList } from './components/FactList/FactList';
+export type { FactProps, FactListProps } from './components/FactList/FactList';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatusDot } from './components/StatusDot/StatusDot';
