@@ -83,6 +83,8 @@ export type {
   DefinitionListLabelFitProps,
   DefinitionListValueFitProps,
 } from './components/DefinitionList/DefinitionList';
+export { ColumnList } from './components/ColumnList/ColumnList';
+export type { ColumnListProps, ColumnListColumn, ColumnListRow } from './components/ColumnList/ColumnList';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatusDot } from './components/StatusDot/StatusDot';

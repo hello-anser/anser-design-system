@@ -1,7 +1,8 @@
 /* A setting's row (BO-954), the Settings board's row: the title (15px, 600)
    over a note (13px, secondary, wrapping) on the left, then a read-only
-   state (13px, secondary, right-aligned, at most half the row, giving way
-   before the words) and a control that never shrinks, 16px apart, at least
+   state (13px, secondary, right-aligned, as wide as its words up to half
+   the row, so a long note beside it wraps rather than squeezing it to
+   nothing; BO-964) and a control that never shrinks, 16px apart, at least
    52px tall, centred, a 1px line under it. Padding 4px 0: a title over a
    note (44px) sits in the board's 52px, and words wrapped on a phone keep
    off the line. The Rules board's flush row and the button row are below
@@ -40,7 +41,7 @@
 }
 
 .anser-setting-row__state {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
   max-width: 50%;
   font-size: var(--anser-size-fine);

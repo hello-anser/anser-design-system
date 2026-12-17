@@ -15,8 +15,9 @@ export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   lead?: ReactNode;
   /**
    * What the row reads on its right, with nothing to press ("Owner",
-   * "Call summaries"): 13px in the secondary colour, right-aligned, at most
-   * half the row, and it wraps before the words do.
+   * "Call summaries"): 13px in the secondary colour, right-aligned, as wide
+   * as its words up to half the row, where it wraps; a long note beside it
+   * wraps rather than squeezing it.
    */
   state?: ReactNode;
   /**
