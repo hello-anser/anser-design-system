@@ -68,6 +68,39 @@ export function holdOverlay(
   };
 }
 
+/**
+ * `holdOverlay` for a panel that can be in the page and not drawn (BO-987):
+ * Set-up's hand-over drawer is drawn open inside a wrapper it hides until its
+ * button is pressed, so its panel is mounted while nobody can see it. The hold
+ * is taken while the panel is drawn and given back while it is not, read as it
+ * changes (a `ResizeObserver` reports a panel going from no box to a box and
+ * back), so a hidden drawer neither takes focus nor stops the page scrolling.
+ */
+export function holdOverlayWhileShown(
+  node: HTMLElement,
+  close: { readonly current: (() => void) | undefined },
+  overlays: ReturnType<typeof createModalStack> = stack
+): () => void {
+  const view = node.ownerDocument.defaultView;
+  let release: (() => void) | null = null;
+  const sync = () => {
+    const shown = node.getClientRects().length > 0;
+    if (shown && release === null) release = holdOverlay(node, close, overlays);
+    else if (!shown && release !== null) {
+      release();
+      release = null;
+    }
+  };
+  sync();
+  const observer = view?.ResizeObserver ? new view.ResizeObserver(sync) : null;
+  observer?.observe(node);
+  return () => {
+    observer?.disconnect();
+    release?.();
+    release = null;
+  };
+}
+
 export interface ModalProps {
   /** Whether the dialog is shown. When `false` the component renders nothing. */
   open: boolean;

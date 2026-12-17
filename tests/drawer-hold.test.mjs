@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Drawer, createModalStack, holdOverlay } from '../dist/index.js';
+import { Drawer, createModalStack, holdOverlay, holdOverlayWhileShown } from '../dist/index.js';
 
 /** A stand-in document: elements that take focus, a page style, key listeners. */
 function page(overflow = 'auto') {
@@ -20,6 +20,7 @@ function page(overflow = 'auto') {
       this.name = name;
       this.children = children;
       this.isConnected = true;
+      this.shown = true;
     }
     focus() {
       doc.activeElement = this;
@@ -31,14 +32,29 @@ function page(overflow = 'auto') {
       return this.children.flatMap((child) => [child, ...child.querySelectorAll()]);
     }
     getClientRects() {
-      return [{}];
+      return this.shown ? [{}] : [];
     }
   }
   const listeners = { keydown: new Set(), focusin: new Set() };
+  const observers = [];
+  class ResizeObserver {
+    constructor(callback) {
+      this.callback = callback;
+      this.watching = false;
+      observers.push(this);
+    }
+    observe() {
+      this.watching = true;
+    }
+    disconnect() {
+      this.watching = false;
+    }
+  }
+  const resized = () => observers.filter((o) => o.watching).forEach((o) => o.callback([]));
   const doc = {
     activeElement: null,
     documentElement: { style: { overflow } },
-    defaultView: { HTMLElement, Node },
+    defaultView: { HTMLElement, Node, ResizeObserver },
     addEventListener: (type, fn) => listeners[type].add(fn),
     removeEventListener: (type, fn) => listeners[type].delete(fn),
   };
@@ -52,7 +68,7 @@ function page(overflow = 'auto') {
     for (const fn of [...listeners.keydown]) fn(event);
     return event;
   };
-  return { doc, element, press, listeners };
+  return { doc, element, press, listeners, resized, observers };
 }
 
 /** A panel with three controls, as a drawer with its Close button, a field and Save. */
@@ -140,14 +156,63 @@ test('Drawer hold: the panel is focusable but not in the Tab order, its markup o
 test('Drawer hold: Drawer ships as a client component holding the page through Modal\'s module, so there is one stack', () => {
   const drawer = readFileSync(new URL('../dist/drawer.js', import.meta.url), 'utf8');
   assert.match(drawer, /^'use client';\n/);
-  assert.match(drawer, /import \{ holdOverlay \} from "\.\/modal\.js";/);
-  assert.match(drawer, /holdOverlay\(node, close\)/, 'the drawer holds on the page\'s one stack, the default');
+  assert.match(drawer, /import \{ holdOverlayWhileShown \} from "\.\/modal\.js";/);
+  assert.match(drawer, /return holdOverlayWhileShown\(node, close\);/, 'the drawer holds on the page\'s one stack, the default');
   assert.ok(!drawer.includes('createModalStack'), 'no stack of its own');
   const bundle = readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
   assert.match(bundle, /import \{ Drawer \} from "\.\/drawer\.js";/);
   assert.ok(!bundle.includes('function DrawerPanel'), 'the panel lives in drawer.js only');
   assert.ok(!bundle.includes('use client'), 'the rest of the bundle stays as it was');
   const modal = readFileSync(new URL('../dist/modal.js', import.meta.url), 'utf8');
-  assert.ok(modal.includes('function holdOverlay'), 'the one hold, beside the one stack');
+  assert.ok(modal.includes('function holdOverlay('), 'the one hold, beside the one stack');
+  assert.ok(modal.includes('function holdOverlayWhileShown('), 'and the drawer\'s, which takes it');
   assert.match(modal, /return holdOverlay\(node, close\);/, 'the dialog holds the same way');
+});
+
+test('Drawer hold: a drawer mounted open but not drawn holds nothing until it is drawn, and gives everything back when it is hidden again', () => {
+  const p = page('auto');
+  const opener = p.element('Change');
+  opener.focus();
+  const drawer = panel(p, 'drawer');
+  drawer.node.shown = false;
+  let closed = 0;
+  const stack = createModalStack();
+  const release = holdOverlayWhileShown(drawer.node, { current: () => { closed += 1; } }, stack);
+  // Hidden: the page scrolls, focus stays where it was, no key is taken.
+  assert.equal(p.doc.documentElement.style.overflow, 'auto');
+  assert.equal(p.doc.activeElement, opener);
+  assert.equal(p.press('Tab').defaultPrevented, false);
+  assert.equal(p.press('Escape').defaultPrevented, false);
+  assert.equal(closed, 0);
+  // Its wrapper shows it: the hold is taken.
+  drawer.node.shown = true;
+  p.resized();
+  assert.equal(p.doc.documentElement.style.overflow, 'hidden');
+  assert.equal(p.doc.activeElement, drawer.node);
+  p.press('Escape');
+  assert.equal(closed, 1);
+  // Hidden again: everything comes back, focus to what opened it.
+  drawer.node.shown = false;
+  p.resized();
+  assert.equal(p.doc.documentElement.style.overflow, 'auto');
+  assert.equal(p.doc.activeElement, opener);
+  assert.equal(stack.size, 0);
+  // Shown a second time it holds again, and the release ends it and stops watching.
+  drawer.node.shown = true;
+  p.resized();
+  assert.equal(stack.size, 1);
+  release();
+  assert.equal(stack.size, 0);
+  assert.equal(p.doc.documentElement.style.overflow, 'auto');
+  assert.ok(p.observers.every((o) => !o.watching));
+});
+
+test('Drawer hold: a drawer drawn as it mounts holds at once', () => {
+  const p = page('auto');
+  const drawer = panel(p, 'drawer');
+  const release = holdOverlayWhileShown(drawer.node, { current: () => {} }, createModalStack());
+  assert.equal(p.doc.activeElement, drawer.node);
+  assert.equal(p.doc.documentElement.style.overflow, 'hidden');
+  release();
+  assert.equal(p.doc.documentElement.style.overflow, 'auto');
 });

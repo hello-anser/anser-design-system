@@ -2,8 +2,9 @@ import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactN
 
 // The page's one overlay stack lives in Modal's module, so a dialog opened over
 // a drawer answers Tab and Escape first and the page's scroll comes back once
-// (BO-987).
-import { holdOverlay } from '../Modal/Modal';
+// (BO-987). The drawer holds only while its panel is drawn, because a caller
+// may mount it open inside a wrapper it hides (Set-up's hand-over drawer).
+import { holdOverlayWhileShown } from '../Modal/Modal';
 
 export interface DrawerProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'role'> {
   /** Whether the drawer is shown. When `false` the component renders nothing. */
@@ -100,7 +101,7 @@ interface DrawerPanelProps {
   children?: ReactNode;
 }
 
-/** The drawer's panel, which holds the keyboard and the page while it is drawn. */
+/** The drawer's panel, which holds the keyboard and the page while it is drawn, and only then. */
 function DrawerPanel({ title, className, style, onClose, rest, children }: DrawerPanelProps) {
   const panel = useRef<HTMLElement>(null);
   const close = useRef(onClose);
@@ -109,7 +110,7 @@ function DrawerPanel({ title, className, style, onClose, rest, children }: Drawe
   useEffect(() => {
     const node = panel.current;
     if (!node) return;
-    return holdOverlay(node, close);
+    return holdOverlayWhileShown(node, close);
   }, []);
 
   return (
