@@ -127,29 +127,29 @@ test('Modal: the title, the lede and the Close button take their colours from to
 
 // BO-983: every dialog is NumberModals.dc.html's panel (line 141): no border,
 // 20px corners, white with `0 8px 24px rgba(10,10,46,0.16)`, its body words
-// at 15px in #4A4C68 (line 24). No board draws a dark dialog, so dark takes
+// at 15px in Slate (line 24). No board draws a dark dialog, so dark takes
 // the save bar's pairing: ink-raised with a Mist-dark edge.
 test("Modal: the board's surface, from the dialog tokens, in every theme, and no June alias left", () => {
-  const LIGHT = { surface: '#FFFFFF', shadow: '0 8px 24px rgba(10, 10, 46, 0.16)' };
-  const DARK = { surface: '#15173A', shadow: '0 0 0 1px #2A2C4E, 0 8px 24px rgba(0, 0, 0, 0.40)' };
-  const expected = {
-    light: LIGHT,
-    dark: DARK,
-    'dark provider under a light root': DARK,
-    'OS dark, nothing stamped': DARK,
-  };
+  // Expected values from the tokens' own primitives, so no colour is written here twice.
+  const expected = (t, dark) =>
+    dark
+      ? { surface: t.get('--anser-ink-raised'), shadow: `0 0 0 1px ${t.get('--anser-mist-dark')}, 0 8px 24px rgba(0, 0, 0, 0.40)` }
+      : { surface: t.get('--anser-paper'), shadow: '0 8px 24px rgba(10, 10, 46, 0.16)' };
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const t = themeVars(sheet, ctx);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'background', t), t.get('--a-dialog-surface'), name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'box-shadow', t), t.get('--a-dialog-shadow'), name);
-    assert.equal(t.get('--a-dialog-surface').toUpperCase(), expected[name].surface, name);
-    assert.equal(t.get('--a-dialog-shadow'), expected[name].shadow, name);
+    const want = expected(t, name !== 'light');
+    assert.ok(want.surface && !want.shadow.includes('undefined'), name);
+    assert.equal(t.get('--a-dialog-surface'), want.surface, name);
+    assert.equal(t.get('--a-dialog-shadow'), want.shadow, name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border', t), '0', name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border-radius', t), '20px', name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'color', t), t.get('--a-text'), name);
     assert.equal(ruleValue(sheet, '.anser-modal__body', 'color', t), t.get('--a-text-secondary'), name);
   }
-  assert.equal(themeVars(sheet, CONTEXTS.light).get('--a-text-secondary').toUpperCase(), '#4A4C68');
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(light.get('--a-text-secondary'), light.get('--anser-slate'), "line 24's colour is Slate");
   const own = readFileSync(new URL('../src/components/Modal/modal.css', import.meta.url), 'utf8');
   for (const alias of ['--anser-panel', '--anser-line', '--anser-muted', '--anser-navy', '--anser-text)']) {
     assert.ok(!own.includes(alias), `modal.css names no ${alias}`);
