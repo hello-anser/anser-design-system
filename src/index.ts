@@ -76,6 +76,13 @@ export { PairRow, PairList } from './components/PairRow/PairRow';
 export type { PairRowProps, PairRowDivProps, PairRowFormProps, PairRowParts, PairListProps } from './components/PairRow/PairRow';
 export { Fact, FactList } from './components/FactList/FactList';
 export type { FactProps, FactListProps } from './components/FactList/FactList';
+export { Definition, DefinitionList } from './components/DefinitionList/DefinitionList';
+export type {
+  DefinitionProps,
+  DefinitionListProps,
+  DefinitionListLabelFitProps,
+  DefinitionListValueFitProps,
+} from './components/DefinitionList/DefinitionList';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatusDot } from './components/StatusDot/StatusDot';
