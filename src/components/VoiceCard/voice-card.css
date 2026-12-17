@@ -1,0 +1,109 @@
+/* One voice to choose (BO-976), the Receptionist board's voice rows and the
+   Voice library board's cards: at least 60px tall, 8px by 14px of padding,
+   12px apart, a 12px radius and a 1px line inside; the chosen card washed
+   blue with a 2px Blue Deep line. A 44px round ink play button, the name at
+   15px/600 with its age beside it at 13px, a 13px note under them, and
+   Choose as a 15px link-blue underlined word in a 44px target, or the chosen
+   label at 13px/600 in link blue. The words wrap rather than spill. Every
+   colour is a token. */
+.anser-voice-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 8px 14px;
+  border-radius: var(--anser-radius-md);
+  background: var(--a-surface);
+  box-shadow: inset 0 0 0 1px var(--a-border);
+  color: var(--a-text);
+  font-family: var(--anser-font-sans);
+}
+
+.anser-voice-card--chosen {
+  background: var(--a-accent-wash);
+  box-shadow: inset 0 0 0 2px var(--a-chosen-line);
+}
+
+.anser-voice-card__play {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--anser-radius-pill);
+  background: var(--a-text);
+  color: var(--a-surface);
+  cursor: pointer;
+}
+
+.anser-voice-card__play:focus-visible,
+.anser-voice-card__choose:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+
+.anser-voice-card__no-sample {
+  flex-shrink: 0;
+  min-width: 44px;
+  font-size: var(--anser-size-fine);
+  line-height: 1.3;
+  color: var(--a-text-secondary);
+}
+
+.anser-voice-card__words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.anser-voice-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.anser-voice-card__name {
+  font-size: var(--anser-size-small);
+  font-weight: var(--anser-weight-semi);
+  line-height: 1.3;
+}
+
+.anser-voice-card__age,
+.anser-voice-card__note {
+  font-size: var(--anser-size-fine);
+  line-height: 1.4;
+  color: var(--a-text-secondary);
+}
+
+.anser-voice-card__choose {
+  flex-shrink: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--anser-radius-sm);
+  background: transparent;
+  color: var(--a-text-link);
+  font-family: inherit;
+  font-size: var(--anser-size-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.anser-voice-card__chosen {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: var(--anser-size-fine);
+  font-weight: var(--anser-weight-semi);
+  color: var(--a-text-link);
+}
