@@ -83,8 +83,13 @@ test("ColumnList: the board's measures, 48px rows 16px apart, 15px, a line under
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-column-list', 'list-style', v), 'none');
   assert.equal(ruleValue(sheet, '.anser-column-list', 'padding', v), '0');
+  assert.equal(ruleValue(sheet, '.anser-column-list', 'display', v), 'grid');
+  assert.equal(ruleValue(sheet, '.anser-column-list', 'grid-template-columns', v), 'var(--anser-column-list-columns, minmax(0, 1fr))');
+  assert.equal(ruleValue(sheet, '.anser-column-list', 'column-gap', v), '16px');
+  assert.equal(ruleValue(sheet, '.anser-column-list', 'row-gap', v), '0');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'display', v), 'grid');
-  assert.equal(ruleValue(sheet, '.anser-column-list__row', 'grid-template-columns', v), 'var(--anser-column-list-columns, minmax(0, 1fr))');
+  assert.equal(ruleValue(sheet, '.anser-column-list__row', 'grid-column', v), '1 / -1');
+  assert.equal(ruleValue(sheet, '.anser-column-list__row', 'grid-template-columns', v), 'subgrid');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'gap', v), '16px');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'min-height', v), '48px');
@@ -96,13 +101,39 @@ test("ColumnList: the board's measures, 48px rows 16px apart, 15px, a line under
 });
 
 test('ColumnList: on a phone a row wraps, the fr cells take the room and a secondary cell drops under them at 13px', () => {
-  assert.equal(mediaRule('.anser-column-list__row', 'display'), 'flex');
-  assert.equal(mediaRule('.anser-column-list__row', 'flex-wrap'), 'wrap');
-  assert.equal(mediaRule('.anser-column-list__cell', 'flex'), '0 0 auto');
-  assert.equal(mediaRule('.anser-column-list__cell--fill', 'flex'), '1 1 0');
+  // The first line stays in the tracks every row shares: no rule turns the
+  // row back into a box of its own on a phone.
+  assert.ok(!sheet.some((r) => r.media?.includes(PHONE) && r.selectors.includes('.anser-column-list__row') && r.decls.some(([p]) => p === 'display' || p === 'grid-template-columns')));
+  assert.ok(!sheet.some((r) => r.media?.includes(PHONE) && r.selectors.includes('.anser-column-list') && r.decls.some(([p]) => p === 'display' || p === 'grid-template-columns')));
+  assert.equal(mediaRule('.anser-column-list', 'column-gap'), '12px');
+  assert.equal(mediaRule('.anser-column-list__row', 'gap'), '2px 12px');
   assert.equal(mediaRule('.anser-column-list__cell--secondary', 'order'), '1');
-  assert.equal(mediaRule('.anser-column-list__cell--secondary', 'flex'), '1 0 100%');
+  assert.equal(mediaRule('.anser-column-list__cell--secondary', 'grid-column'), '1 / -1');
   assert.equal(mediaRule('.anser-column-list__cell--secondary', 'font-size'), 'var(--anser-size-fine)');
+  // The secondary column's track is taken by the cell after it, or before it when it is last.
+  assert.equal(mediaRule('.anser-column-list__cell--secondary + .anser-column-list__cell:not(.anser-column-list__cell--secondary)', 'grid-column'), 'span 2');
+  assert.equal(mediaRule('.anser-column-list__cell:not(.anser-column-list__cell--secondary):has(+ .anser-column-list__cell--secondary:last-child)', 'grid-column'), 'span 2');
+});
+
+test('ColumnList: every row shares the list\'s tracks, so an empty cell keeps its column (BO-979)', () => {
+  // An invoice with no PDF: its last cell is drawn, empty, in the same
+  // column as every other row's link, and the amount stays on one edge.
+  const markup = html(
+    h(ColumnList, {
+      columns: INVOICES,
+      rows: [
+        { key: 'a', cells: ['12 Nov 2026', 'Invoice ANSER-0100', '£49.00', h('a', { href: '/pdf' }, 'PDF')] },
+        { key: 'b', cells: ['12 Oct 2026', 'Invoice ANSER-0099', '£12,480.00', null] },
+      ],
+    }),
+  );
+  const rows = markup.split('<li class="anser-column-list__row">').slice(1);
+  assert.equal(rows.length, 2);
+  for (const row of rows) assert.equal((row.match(/<span class="anser-column-list__cell/g) ?? []).length, 4);
+  assert.match(rows[1], /<span class="anser-column-list__cell"><\/span><\/li>/);
+  // The tracks are on the list alone; a row has no tracks of its own.
+  assert.ok(!/<li[^>]*style=/.test(markup));
+  assert.match(markup, /^<ul class="anser-column-list" style="--anser-column-list-columns:90px 1fr auto auto">/);
 });
 
 test('ColumnList: every colour a token, in every theme: the ink, the secondary cell and the line', () => {
