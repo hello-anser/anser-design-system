@@ -121,6 +121,9 @@ test("FactList: the board's measures, 13px/600 label, 15px value, 13px source, 4
   assert.equal(ruleValue(sheet, '.anser-fact__tag', 'grid-row', v), '1');
   assert.equal(ruleValue(sheet, '.anser-fact__tag', 'grid-column', v), '2');
   assert.equal(ruleValue(sheet, '.anser-fact__tag', 'justify-self', v), 'end');
+  // BO-978: the tag cell is a flex box, so a Badge sets its height with no line of the page's text around it.
+  assert.equal(ruleValue(sheet, '.anser-fact__tag', 'display', v), 'flex');
+  assert.equal(ruleValue(sheet, '.anser-fact__tag', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-fact__value', 'grid-row', v), '2');
   assert.equal(ruleValue(sheet, '.anser-fact__value', 'grid-column', v), '1 / -1');
   assert.equal(ruleValue(sheet, '.anser-fact__source', 'grid-row', v), '3');

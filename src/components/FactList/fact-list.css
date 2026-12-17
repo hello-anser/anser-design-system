@@ -45,7 +45,14 @@
   overflow-wrap: anywhere;
 }
 
+/* BO-978: a flex cell, so a Badge passed in sets the cell's height and the
+   cell adds no line of the page's own text height around it: the small
+   Badge's pill (17px) then sits inside the label's 19px line, as the
+   Knowledge board draws "Needs you". A tag given as words is one line of
+   its own type either way. */
 .anser-fact__tag {
+  display: flex;
+  align-items: center;
   grid-row: 1;
   grid-column: 2;
   justify-self: end;

@@ -150,6 +150,24 @@ test('Badge: the board tones render, quiet by default, and the old names alias t
   assert.match(html(h(Badge, { tone: 'booked', dot: true }, 'Booked')), /anser-badge__dot/);
 });
 
+test('Badge: size="sm" adds the compact class, and the default adds none', () => {
+  assert.match(html(h(Badge, { tone: 'needs-you', size: 'sm' }, 'Needs you')), /class="anser-badge anser-badge--needs-you anser-badge--sm"/);
+  assert.equal(html(h(Badge, { tone: 'needs-you' }, 'Needs you')), '<span class="anser-badge anser-badge--needs-you">Needs you</span>');
+  assert.equal(html(h(Badge, { tone: 'needs-you', size: 'md' }, 'Needs you')), '<span class="anser-badge anser-badge--needs-you">Needs you</span>');
+});
+
+test('Badge: the default is the Parts board\'s 28px pill at 0 12px, and sm the Knowledge board\'s 2px 10px with no fixed height', () => {
+  const v = new Map();
+  assert.equal(ruleValue(sheet, '.anser-badge', 'height', v), '28px');
+  assert.equal(ruleValue(sheet, '.anser-badge', 'padding', v), '0 12px');
+  assert.equal(ruleValue(sheet, '.anser-badge--sm', 'padding', v), '2px 10px');
+  assert.equal(ruleValue(sheet, '.anser-badge--sm', 'height', v), 'auto');
+  // The same type at either size: sm declares no font, radius or colour of its own.
+  const sm = sheet.filter((r) => r.selectors.includes('.anser-badge--sm'));
+  assert.equal(sm.length, 1);
+  assert.deepEqual(sm[0].decls.map(([p]) => p).sort(), ['height', 'padding']);
+});
+
 test('Badge: a label is never outlined', () => {
   const rules = sheet.filter((r) => r.selectors.some((s) => s.startsWith('.anser-badge')));
   assert.ok(rules.length >= 6);

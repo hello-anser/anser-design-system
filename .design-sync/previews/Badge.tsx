@@ -26,3 +26,11 @@ export const InContext = () => (
     <Badge tone="booked" dot>Booked, Wed 8:30am</Badge>
   </div>
 );
+
+export const Sizes = () => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <Badge tone="needs-you">Needs you</Badge>
+    <span style={{ fontSize: 15, fontWeight: 600 }}>Callout fee</span>
+    <Badge tone="needs-you" size="sm">Needs you</Badge>
+  </div>
+);

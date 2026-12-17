@@ -16,6 +16,14 @@
   white-space: nowrap;
 }
 
+/* BO-978: the Knowledge board's compact pill (Knowledge.dc.html, a fact's
+   "Needs you"): 2px 10px and no fixed height, so it sits on a label's line
+   no taller than the line. The same type, radius and tones as the default. */
+.anser-badge--sm {
+  height: auto;
+  padding: 2px 10px;
+}
+
 .anser-badge--booked {
   background: var(--a-status-booked-wash);
   color: var(--a-status-booked-text);
