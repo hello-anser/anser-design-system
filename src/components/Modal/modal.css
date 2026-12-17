@@ -40,6 +40,12 @@
   box-shadow: 0 24px 64px color-mix(in srgb, var(--anser-navy) 30%, transparent);
 }
 
+/* The panel takes focus as it opens (BO-982) so the keyboard starts inside
+   it; it is not a control, so it draws no ring of its own. */
+.anser-modal__dialog:focus {
+  outline: none;
+}
+
 /* The head: the title (and its sentence) beside a 44px Close button. */
 .anser-modal__head {
   display: flex;

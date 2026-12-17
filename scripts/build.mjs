@@ -10,8 +10,30 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'fonts'), { recursive: true });
 
-// 1. JS bundle — ESM, React external
+// 1. JS bundle — ESM, React external. `Modal` holds focus and the page with
+// hooks (BO-982), so it ships as its own module marked `'use client'` and the
+// bundle imports it: a server component can still draw it, as the app's staff
+// Team page does. Everything else stays in the one bundle, as before.
+const clientModules = {
+  name: 'client-modules',
+  setup(b) {
+    b.onResolve({ filter: /\/components\/Modal\/Modal$/ }, (args) =>
+      args.importer.endsWith(join('src', 'index.ts')) ? { path: './modal.js', external: true } : undefined
+    );
+  },
+};
 await build({
+  entryPoints: [join(root, 'src/components/Modal/Modal.tsx')],
+  bundle: true,
+  format: 'esm',
+  outfile: join(dist, 'modal.js'),
+  external: ['react', 'react-dom', 'react/jsx-runtime'],
+  jsx: 'automatic',
+  target: 'es2020',
+  banner: { js: "'use client';" },
+});
+await build({
+  plugins: [clientModules],
   entryPoints: [join(root, 'src/index.ts')],
   bundle: true,
   format: 'esm',

@@ -59,7 +59,7 @@ test('Modal: without onClose no Close button is drawn (a dialog drawn on the ser
   assert.ok(!markup.includes('anser-modal__close'));
   assert.match(markup, /<div class="anser-modal__head"><div class="anser-modal__words"><h2 class="anser-modal__title">Remove this person\?<\/h2><\/div><\/div>/);
   // No title, no lede and no onClose: no head at all, the body first.
-  assert.match(html(h(Modal, { open: true }, 'Only a body')), /aria-modal="true" class="anser-modal__dialog" style="width:520px"><div class="anser-modal__body">Only a body<\/div><\/div>/);
+  assert.match(html(h(Modal, { open: true }, 'Only a body')), /aria-modal="true" class="anser-modal__dialog" style="width:520px" tabindex="-1"><div class="anser-modal__body">Only a body<\/div><\/div>/);
 });
 
 test('Modal: the lede is drawn under the title, inside the head, and only when given', () => {
@@ -73,7 +73,7 @@ test('Modal: the lede is drawn under the title, inside the head, and only when g
 
 test('Modal: a labelled dialog, 520 wide by default, the width the caller’s, the footer after the body', () => {
   const markup = html(h(Modal, { open: true, title: 'Add a closure', footer: h(Button, null, 'Save') }, 'fields'));
-  assert.match(markup, /^<div class="anser-modal"><div class="anser-modal__scrim"><\/div><div role="dialog" aria-modal="true" aria-label="Add a closure" class="anser-modal__dialog" style="width:520px">/);
+  assert.match(markup, /^<div class="anser-modal"><div class="anser-modal__scrim"><\/div><div role="dialog" aria-modal="true" aria-label="Add a closure" class="anser-modal__dialog" style="width:520px" tabindex="-1">/);
   assert.match(markup, /<div class="anser-modal__body">fields<\/div><div class="anser-modal__footer"><button/);
   assert.match(html(h(Modal, { open: true, width: 760 })), /style="width:760px"/);
 });
