@@ -70,6 +70,8 @@ export { LinkRow, LinkList } from './components/LinkRow/LinkRow';
 export type { LinkRowProps, LinkListProps } from './components/LinkRow/LinkRow';
 export { LinkTable } from './components/LinkTable/LinkTable';
 export type { LinkTableProps, LinkTableColumn, LinkTableRow } from './components/LinkTable/LinkTable';
+export { SettingRow, SettingList } from './components/SettingRow/SettingRow';
+export type { SettingRowProps, SettingListProps } from './components/SettingRow/SettingRow';
 export { StateCard } from './components/StateCard/StateCard';
 export type { StateCardProps } from './components/StateCard/StateCard';
 export { StatusDot } from './components/StatusDot/StatusDot';
