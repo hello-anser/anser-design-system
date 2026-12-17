@@ -4,7 +4,8 @@
    before the words) and a control that never shrinks, 16px apart, at least
    52px tall, centred, a 1px line under it. Padding 4px 0: a title over a
    note (44px) sits in the board's 52px, and words wrapped on a phone keep
-   off the line. Every colour is a token. */
+   off the line. The Rules board's flush row and the button row are below
+   (BO-960). Every colour is a token. */
 .anser-setting-row {
   box-sizing: border-box;
   display: flex;
@@ -71,6 +72,53 @@
   min-height: 0;
   padding: 0;
   box-shadow: none;
+}
+
+/* The Rules board's row (BO-960), edge to edge in a card with no padding:
+   at least 72px tall, padding 8px 24px, a 1px line above it. */
+.anser-setting-row--flush {
+  min-height: 72px;
+  padding: 8px 24px;
+  box-shadow: inset 0 1px 0 var(--a-border);
+}
+
+/* A row that is one button (BO-960), the Rules board's row that opens a
+   drawer: the whole row presses, the surface's raised colour under the
+   pointer, the focus ring on the keyboard, and it ends in the state and a
+   20px chevron in the secondary colour, 10px apart. */
+.anser-setting-row--button {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.anser-setting-row--button:hover {
+  background: var(--a-surface-raised);
+}
+
+.anser-setting-row--button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -1px 0 var(--a-border), var(--a-focus);
+}
+
+.anser-setting-row--flush.anser-setting-row--button:focus-visible {
+  box-shadow: inset 0 1px 0 var(--a-border), var(--a-focus);
+}
+
+.anser-setting-row__opens {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--a-text-secondary);
+}
+
+.anser-setting-row__opens > .anser-setting-row__state {
+  max-width: none;
 }
 
 /* A lead, the Always on card's tick: a 32px column before the words, 12px

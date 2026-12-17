@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Button, Icon, SettingList, SettingRow, Switch } from '@anser/ui';
+import { Badge, Button, Icon, Select, SettingList, SettingRow, Switch } from '@anser/ui';
 
 const card: CSSProperties = {
   display: 'flex',
@@ -57,5 +57,35 @@ export const AlwaysOn = () => (
       />
       <SettingRow tone="plain" lead={<Icon name="check" />} title="Sticks to what you told it" note="It never makes up a price, a promise or a fact." />
     </SettingList>
+  </div>
+);
+
+const flushCard: CSSProperties = { ...card, padding: 0, overflow: 'hidden' };
+
+export const RulesRows = () => (
+  <div style={flushCard}>
+    <SettingRow
+      tone="flush"
+      title={<label htmlFor="preview-style">How it speaks</label>}
+      note="The tone of voice it uses with your callers."
+    >
+      <Select
+        id="preview-style"
+        style={{ width: 264 }}
+        options={[
+          { value: 'default', label: "Anser's usual tone" },
+          { value: 'friendly', label: 'Professional and friendly' },
+        ]}
+      />
+    </SettingRow>
+    <SettingRow
+      tone="flush"
+      title="Angry callers"
+      note="It stays calm, says sorry once and offers a callback."
+      state={<Badge tone="booked">On</Badge>}
+      aria-haspopup="dialog"
+      onClick={() => {}}
+    />
+    <SettingRow tone="flush" title="Sales calls" note="It takes a message and ends the call politely." state={<Badge tone="quiet">Off</Badge>} />
   </div>
 );
