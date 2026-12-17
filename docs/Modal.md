@@ -4,7 +4,7 @@ category: Overlay
 
 # Modal
 
-Centered dialog over a dark scrim, rendered in place — no portal, so it drops into any tree and shows statically from `open`. One decision per modal: a `title` that asks the question, a short body, and a `footer` with a ghost dismiss beside the single action that answers it. Clicking the scrim calls `onClose`; when `open` is false it renders nothing.
+Centered dialog over a dark scrim, rendered in place — no portal, so it drops into any tree and shows statically from `open`. It is the canvas's dialog (`NumberModals`, `VoiceLibrary`): 32px of padding and 20px between its head, body and footer, a 27px `title` at the page's heading size, an optional `lede` under it (15px, secondary, 6px under the title) and, when `onClose` is given, a 44px Close button beside the title (an X at 20px, named by `closeLabel`, "Close" by default). The body is 15px; the footer's buttons sit 12px apart. One decision per modal: a `title` that asks the question, a short body, and a `footer` with a ghost dismiss beside the single action that answers it. The Close button and a click on the scrim call `onClose`; a dialog with no `onClose` draws no Close button. When `open` is false it renders nothing.
 
 ```tsx
 <Modal
@@ -21,6 +21,19 @@ Centered dialog over a dark scrim, rendered in place — no portal, so it drops 
 >
   Callers dialling 0161 496 0724 will no longer reach Anser, and forwarding
   from your existing line stops immediately.
+</Modal>
+```
+
+```tsx
+<Modal
+  open={choosing}
+  onClose={() => setChoosing(false)}
+  title="Choose a voice"
+  lede="256 voices. Press play to hear a voice, then choose it."
+  width={760}
+  footer={<Button variant="primary">Use this voice</Button>}
+>
+  {/* the search, the filters and the voices */}
 </Modal>
 ```
 
@@ -44,4 +57,4 @@ Centered dialog over a dark scrim, rendered in place — no portal, so it drops 
 </Modal>
 ```
 
-`width` sets the dialog width in pixels (default 480) and is capped to the viewport. The dialog is a standard panel — white surface, 1px line border, 14px radius — so nested Inputs and Buttons sit on it exactly as they do on any panel.
+`width` sets the dialog width in pixels (default 520, the canvas's) and is capped to the viewport. The dialog is a standard panel — white surface, 1px line border, 20px radius — so nested Inputs and Buttons sit on it exactly as they do on any panel.

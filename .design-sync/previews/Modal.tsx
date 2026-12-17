@@ -42,3 +42,21 @@ export const RescheduleBooking = () => (
     </div>
   </Modal>
 );
+
+export const WithALede = () => (
+  <Modal
+    open
+    onClose={() => {}}
+    title="Choose a voice"
+    lede="256 voices. Press play to hear a voice, then choose it. It answers from the next call once this page is saved."
+    width={560}
+    footer={
+      <>
+        <Button variant="ghost">Cancel</Button>
+        <Button variant="primary">Use this voice</Button>
+      </>
+    }
+  >
+    Search, filters and the voices go here.
+  </Modal>
+);
