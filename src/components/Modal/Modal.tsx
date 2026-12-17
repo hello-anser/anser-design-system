@@ -73,8 +73,10 @@ export function holdOverlay(
  * Set-up's hand-over drawer is drawn open inside a wrapper it hides until its
  * button is pressed, so its panel is mounted while nobody can see it. The hold
  * is taken while the panel is drawn and given back while it is not, read as it
- * changes (a `ResizeObserver` reports a panel going from no box to a box and
- * back), so a hidden drawer neither takes focus nor stops the page scrolling.
+ * changes: a `MutationObserver` on the panel's ancestors sees a wrapper's
+ * `hidden`, `class` or `style` change as it is made, and a `ResizeObserver`
+ * sees the panel go from no box to a box by any other route, so a hidden
+ * drawer neither takes focus nor stops the page scrolling.
  */
 export function holdOverlayWhileShown(
   node: HTMLElement,
@@ -92,10 +94,21 @@ export function holdOverlayWhileShown(
     }
   };
   sync();
-  const observer = view?.ResizeObserver ? new view.ResizeObserver(sync) : null;
-  observer?.observe(node);
+  const observers: { disconnect(): void }[] = [];
+  if (view?.MutationObserver) {
+    const ancestors = new view.MutationObserver(sync);
+    for (let el = node.parentElement; el; el = el.parentElement) {
+      ancestors.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    }
+    observers.push(ancestors);
+  }
+  if (view?.ResizeObserver) {
+    const box = new view.ResizeObserver(sync);
+    box.observe(node);
+    observers.push(box);
+  }
   return () => {
-    observer?.disconnect();
+    for (const observer of observers) observer.disconnect();
     release?.();
     release = null;
   };

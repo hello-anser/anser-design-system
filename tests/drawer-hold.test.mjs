@@ -21,6 +21,8 @@ function page(overflow = 'auto') {
       this.children = children;
       this.isConnected = true;
       this.shown = true;
+      this.parentElement = null;
+      for (const child of children) child.parentElement = this;
     }
     focus() {
       doc.activeElement = this;
@@ -50,11 +52,26 @@ function page(overflow = 'auto') {
       this.watching = false;
     }
   }
+  const watched = [];
+  class MutationObserver {
+    constructor(callback) {
+      this.callback = callback;
+      this.targets = [];
+      watched.push(this);
+    }
+    observe(target, options) {
+      this.targets.push({ target, options });
+    }
+    disconnect() {
+      this.targets = [];
+    }
+  }
   const resized = () => observers.filter((o) => o.watching).forEach((o) => o.callback([]));
+  const mutated = () => watched.filter((o) => o.targets.length > 0).forEach((o) => o.callback([]));
   const doc = {
     activeElement: null,
     documentElement: { style: { overflow } },
-    defaultView: { HTMLElement, Node, ResizeObserver },
+    defaultView: { HTMLElement, Node, ResizeObserver, MutationObserver },
     addEventListener: (type, fn) => listeners[type].add(fn),
     removeEventListener: (type, fn) => listeners[type].delete(fn),
   };
@@ -68,7 +85,7 @@ function page(overflow = 'auto') {
     for (const fn of [...listeners.keydown]) fn(event);
     return event;
   };
-  return { doc, element, press, listeners, resized, observers };
+  return { doc, element, press, listeners, resized, observers, mutated, watched };
 }
 
 /** A panel with three controls, as a drawer with its Close button, a field and Save. */
@@ -215,4 +232,31 @@ test('Drawer hold: a drawer drawn as it mounts holds at once', () => {
   assert.equal(p.doc.documentElement.style.overflow, 'hidden');
   release();
   assert.equal(p.doc.documentElement.style.overflow, 'auto');
+});
+
+test("Drawer hold: a wrapper's hidden attribute is read as it changes, without waiting for a frame", () => {
+  const p = page('auto');
+  const opener = p.element('Change');
+  opener.focus();
+  const drawer = panel(p, 'drawer');
+  const wrapper = p.element('wrapper', [p.element('scrim'), drawer.node]);
+  const form = p.element('form', [wrapper]);
+  drawer.node.shown = false;
+  const release = holdOverlayWhileShown(drawer.node, { current: () => {} }, createModalStack());
+  // Every ancestor is watched for the attributes that show or hide it.
+  const targets = p.watched.flatMap((o) => o.targets);
+  assert.deepEqual(targets.map((t) => t.target.name), ['wrapper', 'form']);
+  for (const t of targets) assert.deepEqual(t.options, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+  // The wrapper drops `hidden`: the mutation alone takes the hold.
+  drawer.node.shown = true;
+  p.mutated();
+  assert.equal(p.doc.documentElement.style.overflow, 'hidden');
+  assert.equal(p.doc.activeElement, drawer.node);
+  // And sets it again: the mutation alone gives it back.
+  drawer.node.shown = false;
+  p.mutated();
+  assert.equal(p.doc.documentElement.style.overflow, 'auto');
+  assert.equal(p.doc.activeElement, opener);
+  release();
+  assert.ok(p.watched.every((o) => o.targets.length === 0), 'the release stops watching');
 });
