@@ -101,6 +101,8 @@ const ICONS = {
   'chevron-left': { d: 'M15 6l-6 6 6 6', stroke: 2 },
   /** Receptionist: "Browse voices", a waveform. */
   voices: { d: 'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', stroke: 1.75 },
+  /** Calls and the Voice library: a search field's magnifier (BO-981). */
+  search: { d: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', stroke: 1.75 },
 } as const;
 
 export type IconName = keyof typeof ICONS;

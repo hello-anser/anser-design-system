@@ -1,4 +1,4 @@
-import { Input } from '@anser/ui';
+import { Icon, Input } from '@anser/ui';
 
 export const BusinessName = () => (
   <div style={{ width: 340 }}>
@@ -41,5 +41,11 @@ export const Disabled = () => (
       disabled
       hint="Assigned once your number port completes."
     />
+  </div>
+);
+
+export const Search = () => (
+  <div style={{ width: 320 }}>
+    <Input type="search" aria-label="Search calls" placeholder="Search calls" start={<Icon name="search" />} />
   </div>
 );

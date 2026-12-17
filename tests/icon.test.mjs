@@ -73,6 +73,8 @@ const GLYPHS = {
   'chevron-left': ['M15 6l-6 6 6 6', 2],
   // BO-976: the Receptionist board's "Browse voices" waveform.
   voices: ['M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', 1.75],
+  // BO-981: the Calls and Voice library boards' search magnifier.
+  search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', 1.75],
 };
 const ICON_NAMES = Object.keys(GLYPHS);
 
