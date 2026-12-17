@@ -89,7 +89,11 @@ test("Modal hold: Modal ships as a client component, so a server page can draw i
   const modal = readFileSync(new URL('../dist/modal.js', import.meta.url), 'utf8');
   assert.match(modal, /^'use client';\n/);
   const bundle = readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
-  assert.match(bundle, /import \{ Modal \} from "\.\/modal\.js";/);
   assert.ok(!bundle.includes('use client'), 'the rest of the bundle stays as it was');
   assert.ok(!bundle.includes('function ModalPanel'), 'the panel lives in modal.js only, so there is one stack');
+  assert.match(bundle, /import \{ Modal \} from "\.\/modal\.js";|from "\.\/modal\.js"/);
+  for (const name of ['modalTabTarget', 'modalClosesOnEscape', 'createModalStack']) {
+    assert.ok(!bundle.includes(`function ${name}`), `${name} has one copy, in modal.js, the one the dialog uses`);
+    assert.ok(modal.includes(`function ${name}`), name);
+  }
 });

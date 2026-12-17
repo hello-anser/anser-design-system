@@ -2,6 +2,11 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 import { createModalStack, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget } from './hold';
 
+// The hold's pure functions ship from this module too, so the package carries
+// one copy of them: the one the dialog uses is the one a test reads.
+export { createModalStack, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget } from './hold';
+export type { ModalPageStyle } from './hold';
+
 // Every open dialog in the page, newest last (BO-982). This module is the
 // package's one client component, so there is one stack however many places
 // import `Modal`.
