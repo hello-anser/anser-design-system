@@ -89,3 +89,12 @@ export const RulesRows = () => (
     <SettingRow tone="flush" title="Sales calls" note="It takes a message and ends the call politely." state={<Badge tone="quiet">Off</Badge>} />
   </div>
 );
+
+export const OnTheWay = () => (
+  <div style={grey}>
+    <SettingList tone="plain" spacing="tight">
+      <SettingRow tone="plain" title="Pass a call to any number you name" note="Beyond handing over to you." />
+      <SettingRow tone="plain" title="Press keypad digits during a call" note="For example, to get through another company's phone menu." />
+    </SettingList>
+  </div>
+);
