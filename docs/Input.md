@@ -35,3 +35,9 @@ Single-line text field. The field rests quietly on the `panel-2` surface; focus 
   end={<Button variant="ghost" type="button" aria-label="Show password" onClick={toggle}>Show</Button>}
 />
 ```
+
+`start` puts something inside the field at its left, such as the search boards' magnifier: in the secondary colour, inside the field's 14px padding, with the text starting 8px after its 18px. It never takes a click from the field, and it sits beside or without `end`.
+
+```tsx
+<Input type="search" name="q" aria-label="Search calls" placeholder="Search calls" start={<Icon name="search" />} />
+```

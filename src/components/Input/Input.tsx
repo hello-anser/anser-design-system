@@ -23,6 +23,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
    * (BO-798). The field's text stops short of it.
    */
   end?: ReactNode;
+  /**
+   * Something inside the field at its left, such as the search boards'
+   * magnifier (BO-981, `<Icon name="search" />`), in the secondary colour,
+   * 8px before the text, which starts after it. Beside or without `end`.
+   */
+  start?: ReactNode;
 }
 
 /**
@@ -30,7 +36,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * moment — amber border plus a soft ring — so colour lands only where typing happens.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, mono = false, labelEnd, end, className, ...rest },
+  { label, hint, error, mono = false, labelEnd, end, start, className, ...rest },
   ref
 ) {
   return (
@@ -40,6 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         mono && 'anser-input--mono',
         error != null && 'anser-input--error',
         end != null && 'anser-input--with-end',
+        start != null && 'anser-input--with-start',
         className,
       ]
         .filter(Boolean)
@@ -54,15 +61,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         ) : (
           <span className="anser-label anser-input__label">{label}</span>
         ))}
-      {end != null ? (
+      {end != null || start != null ? (
         <span className="anser-input__control">
+          {start != null && <span className="anser-input__start">{start}</span>}
           <input
             ref={ref}
             className="anser-input__field"
             aria-invalid={error != null ? true : undefined}
             {...rest}
           />
-          <span className="anser-input__end">{end}</span>
+          {end != null && <span className="anser-input__end">{end}</span>}
         </span>
       ) : (
         <input

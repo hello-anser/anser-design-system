@@ -93,3 +93,21 @@
   display: flex;
   align-items: center;
 }
+
+/* Something inside the field at its left (BO-981: the search boards'
+   magnifier, `Calls.dc.html` and `VoiceLibrary.dc.html`): inside the
+   field's 14px padding, in the secondary colour, the text starting 8px
+   after its 18px. It never takes a click from the field. */
+.anser-input--with-start .anser-input__field {
+  padding-left: 40px;
+}
+.anser-input__start {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  color: var(--a-text-secondary);
+  pointer-events: none;
+}
