@@ -29,6 +29,13 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone | BadgeLegacyTone;
   /** A leading 7px dot in the label's own colour, for lists of calls. */
   dot?: boolean;
+  /**
+   * `md` (the default): the Parts board's 28px pill, `0 12px`. `sm`: the
+   * Knowledge board's compact pill, `2px 10px` with no fixed height, for a
+   * label that sits on a line of text (a fact's "Needs you") and must be no
+   * taller than it. Same type, radius and tones at either size.
+   */
+  size?: 'md' | 'sm';
   /** The label, e.g. "Booked" or "Handed over". */
   children?: ReactNode;
 }
@@ -42,10 +49,12 @@ function badgeTone(tone: BadgeTone | BadgeLegacyTone): BadgeTone {
  * A label that only tells you something. It never has an outline, so it
  * is never mistaken for a button.
  */
-export function Badge({ tone = 'quiet', dot = false, className, children, ...rest }: BadgeProps) {
+export function Badge({ tone = 'quiet', dot = false, size = 'md', className, children, ...rest }: BadgeProps) {
   return (
     <span
-      className={['anser-badge', `anser-badge--${badgeTone(tone)}`, className].filter(Boolean).join(' ')}
+      className={['anser-badge', `anser-badge--${badgeTone(tone)}`, size === 'sm' && 'anser-badge--sm', className]
+        .filter(Boolean)
+        .join(' ')}
       {...rest}
     >
       {dot && <span className="anser-badge__dot" aria-hidden="true" />}
