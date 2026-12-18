@@ -119,19 +119,31 @@ export interface SettingListProps extends HTMLAttributes<HTMLUListElement> {
    * line between rows. `plain` rows sit 16px apart.
    */
   tone?: 'line' | 'inset' | 'plain';
+  /**
+   * How far apart a `plain` list's rows sit (BO-993). Omitted, 16px: the
+   * Call settings board's Always on card and the Rules board's. `tight` is
+   * 14px, the Call settings board's On the way card. Only `tight` adds a
+   * class, and it spaces only a `plain` list.
+   */
+  spacing?: 'tight';
   /** The rows, each a `SettingRow`. Each is held in its own list item. */
   children?: ReactNode;
 }
 
 /**
  * A list of `SettingRow`s (BO-954): one row an item, flush, in the inset
- * well, or 16px apart. Extra attributes (`aria-label`, `data-…`) go on the
- * list.
+ * well, or 16px apart (14px with `spacing="tight"`, BO-993). Extra
+ * attributes (`aria-label`, `data-…`) go on the list.
  */
-export function SettingList({ tone = 'line', className, children, ...rest }: SettingListProps) {
+export function SettingList({ tone = 'line', spacing, className, children, ...rest }: SettingListProps) {
   return (
     <ul
-      className={['anser-setting-list', tone === 'line' ? undefined : `anser-setting-list--${tone}`, className]
+      className={[
+        'anser-setting-list',
+        tone === 'line' ? undefined : `anser-setting-list--${tone}`,
+        spacing === 'tight' ? 'anser-setting-list--tight' : undefined,
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       {...rest}

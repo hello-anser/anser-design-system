@@ -162,6 +162,12 @@
   gap: 16px;
 }
 
+/* The Call settings board's On the way card (BO-993): its rows 14px apart,
+   where Always on's sit 16px. */
+.anser-setting-list--plain.anser-setting-list--tight {
+  gap: 14px;
+}
+
 .anser-setting-list--inset {
   border-radius: var(--anser-radius-md);
   background: var(--a-surface-raised);
