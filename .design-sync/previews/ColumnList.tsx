@@ -46,3 +46,17 @@ export const WithAStatus = () => (
     />
   </div>
 );
+
+export const OneWithNoPdf = () => (
+  <div style={card}>
+    <ColumnList
+      aria-label="Invoices"
+      columns={invoiceColumns}
+      rows={[
+        { key: 'in_0102', cells: ['12 Dec 2026', 'Invoice ANSER-0102', '£12,480.00', <a href="#" aria-label="Invoice ANSER-0102, PDF">PDF</a>] },
+        { key: 'in_0101', cells: ['20 Nov 2026', 'Invoice ANSER-0101', '£49.00', null] },
+        { key: 'in_0100', cells: ['12 Nov 2026', 'Invoice ANSER-0100', '£49.00', <a href="#" aria-label="Invoice ANSER-0100, PDF">PDF</a>] },
+      ]}
+    />
+  </div>
+);

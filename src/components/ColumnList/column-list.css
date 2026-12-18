@@ -1,12 +1,16 @@
 /* Rows of plain values in columns (BO-964), the Billing board's invoices: no
-   head row and no link across the row, each row a grid of the caller's
-   columns (through `--anser-column-list-columns`), 16px apart, centred
-   across at least 48px, 15px, a 1px line under each. A cell wraps rather
-   than spilling; a link in a cell keeps a 44px target. Every colour is a
-   token. */
+   head row and no link across the row, the caller's columns (through
+   `--anser-column-list-columns`) 16px apart, each row centred across at
+   least 48px, 15px, a 1px line under each. The tracks are the list's and
+   every row takes them as a subgrid (BO-979), so an `auto` column is as
+   wide as its widest cell in any row and an empty cell keeps its column. A
+   cell wraps rather than spilling; a link in a cell keeps a 44px target.
+   Every colour is a token. */
 .anser-column-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: var(--anser-column-list-columns, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 0;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -16,7 +20,8 @@
 .anser-column-list__row {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: var(--anser-column-list-columns, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   gap: 16px;
   align-items: center;
   min-height: 48px;
@@ -49,28 +54,29 @@
 }
 
 /* On a phone a row wraps rather than squeezing every column onto one line:
-   the other cells share the first line, the `fr` ones taking the room, and
-   each secondary cell drops to a line of its own under them, at 13px. */
+   the other cells share the first line, still in the tracks every row
+   shares, the `fr` ones taking the room, and each secondary cell drops to a
+   line of its own under them, at 13px. A secondary column's track is taken
+   by the cell after it (or, when the secondary column is last, the cell
+   before it), so the first line has no empty track where it was. */
 @media (max-width: 719.98px) {
+  .anser-column-list {
+    column-gap: 12px;
+  }
+
   .anser-column-list__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 2px 12px;
     padding: 8px 0;
   }
 
-  .anser-column-list__cell {
-    flex: 0 0 auto;
-  }
-
-  .anser-column-list__cell--fill {
-    flex: 1 1 0;
-  }
-
   .anser-column-list__cell--secondary {
     order: 1;
-    flex: 1 0 100%;
+    grid-column: 1 / -1;
     font-size: var(--anser-size-fine);
+  }
+
+  .anser-column-list__cell--secondary + .anser-column-list__cell:not(.anser-column-list__cell--secondary),
+  .anser-column-list__cell:not(.anser-column-list__cell--secondary):has(+ .anser-column-list__cell--secondary:last-child) {
+    grid-column: span 2;
   }
 }
