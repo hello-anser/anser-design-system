@@ -71,6 +71,8 @@ const GLYPHS = {
   pulse: ['M3 12h4l2-6 4 12 2-6h6', 1.75],
   toggle: ['M8 7h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8zM16 11h.01M5 19h14', 1.75],
   'chevron-left': ['M15 6l-6 6 6 6', 2],
+  // BO-976: the Receptionist board's "Browse voices" waveform.
+  voices: ['M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', 1.75],
 };
 const ICON_NAMES = Object.keys(GLYPHS);
 

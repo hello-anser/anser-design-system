@@ -31,6 +31,7 @@ const NAMES = [
   'pulse',
   'toggle',
   'chevron-left',
+  'voices',
 ] as const;
 
 export const Set = () => (

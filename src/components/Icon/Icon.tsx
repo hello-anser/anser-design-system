@@ -99,6 +99,8 @@ const ICONS = {
   toggle: { d: 'M8 7h8a4 4 0 0 1 0 8H8a4 4 0 0 1 0-8zM16 11h.01M5 19h14', stroke: 1.75 },
   /** AdminCustomerNew, AdminCustomer, AdminDemo: the back arrow before "Customers" or "Demos", at 18px. */
   'chevron-left': { d: 'M15 6l-6 6 6 6', stroke: 2 },
+  /** Receptionist: "Browse voices", a waveform. */
+  voices: { d: 'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', stroke: 1.75 },
 } as const;
 
 export type IconName = keyof typeof ICONS;

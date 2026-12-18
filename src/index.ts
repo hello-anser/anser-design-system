@@ -105,3 +105,5 @@ export { Steps } from './components/Steps/Steps';
 export type { StepsProps } from './components/Steps/Steps';
 export { Wordmark } from './components/Wordmark/Wordmark';
 export type { WordmarkProps } from './components/Wordmark/Wordmark';
+export { VoiceCard } from './components/VoiceCard/VoiceCard';
+export type { VoiceCardProps } from './components/VoiceCard/VoiceCard';
