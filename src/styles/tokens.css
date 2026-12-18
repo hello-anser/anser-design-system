@@ -254,7 +254,12 @@
    ink-raised) and Slate light (8.7:1 and 7.9:1). The dock (BO-785) is
    the Dock board's dark bar in both themes: ink lifted by a deeper
    shadow in light, ink-sunken with a Mist-dark edge in dark, where a
-   shadow would not read. */
+   shadow would not read. Every dialog (BO-983) is the NumberModals
+   board's: white with no edge and a soft 16% shadow in light, where its
+   secondary words (Slate) are 8.3:1; no board draws a dark dialog, so in
+   dark it takes the save bar's pairing, ink-raised with a Mist-dark edge
+   (1.4:1 on ink, the bar's own edge) since a shadow does not read on ink,
+   its words 16.0:1 (text) and 7.9:1 (Slate light) on ink-raised. */
 :root,
 [data-theme="light"] {
   --a-control-line:      #868BA3;             /* Steel: anything you type in or press */
@@ -267,6 +272,8 @@
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed) 10%, transparent);
   --a-bar-surface:        var(--anser-paper);  /* the save bar, floating over the page */
   --a-bar-shadow:         0 0 0 1px var(--anser-mist), 0 8px 24px rgba(10, 10, 46, 0.10);
+  --a-dialog-surface:     var(--anser-paper);  /* every dialog, over the scrim */
+  --a-dialog-shadow:      0 8px 24px rgba(10, 10, 46, 0.16);
   --a-aside-surface:      var(--anser-ink);    /* the sign-in pages' panel */
   --a-aside-text:         var(--anser-cloud);
   --a-aside-muted:        var(--anser-slate-light);
@@ -285,6 +292,8 @@
     --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
     --a-bar-surface:        var(--anser-ink-raised);
     --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
+    --a-dialog-surface:     var(--anser-ink-raised);
+    --a-dialog-shadow:      0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
     --a-aside-surface:      var(--anser-ink-raised);
     --a-aside-text:         var(--anser-cloud);
     --a-aside-muted:        var(--anser-slate-light);
@@ -303,6 +312,8 @@
   --a-status-missed-wash: color-mix(in srgb, var(--anser-missed-dark) 14%, transparent);
   --a-bar-surface:        var(--anser-ink-raised);
   --a-bar-shadow:         0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
+  --a-dialog-surface:     var(--anser-ink-raised);
+  --a-dialog-shadow:      0 0 0 1px var(--anser-mist-dark), 0 8px 24px rgba(0, 0, 0, 0.40);
   --a-aside-surface:      var(--anser-ink-raised);
   --a-aside-text:         var(--anser-cloud);
   --a-aside-muted:        var(--anser-slate-light);

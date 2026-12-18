@@ -59,4 +59,4 @@ While open it holds the keyboard and the page: focus moves to the panel as it op
 </Modal>
 ```
 
-`width` sets the dialog width in pixels (default 520, the canvas's) and is capped to the viewport. The dialog is a standard panel — white surface, 1px line border, 20px radius — so nested Inputs and Buttons sit on it exactly as they do on any panel.
+`width` sets the dialog width in pixels (default 520, the canvas's) and is capped to the viewport. The dialog is the canvas's panel: no border, 20px corners, its surface and soft shadow from `--a-dialog-surface` and `--a-dialog-shadow` (white with `0 8px 24px` at 16% in light; ink-raised with a Mist-dark edge in dark, where no board draws a dialog and a shadow would not read), its body words in `--a-text-secondary`. Nested Inputs and Buttons sit on it as they do on any card.
