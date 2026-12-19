@@ -11,29 +11,41 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'fonts'), { recursive: true });
 
 // 1. JS bundle — ESM, React external. `Modal` holds focus and the page with
-// hooks (BO-982), so it ships as its own module marked `'use client'` and the
-// bundle imports it: a server component can still draw it, as the app's staff
-// Team page does. Everything else stays in the one bundle, as before.
-const clientModules = {
+// hooks (BO-982), and so does `Drawer` (BO-987), so each ships as its own
+// module marked `'use client'` and the bundle imports them: a server component
+// can still draw either, as the app's staff Team page draws `Modal`. `Drawer`
+// imports the hold from `./modal.js`, so the page has one stack of open
+// overlays. Everything else stays in the one bundle, as before.
+const CLIENT_MODULES = [
+  ['Modal', 'modal.js'],
+  ['Drawer', 'drawer.js'],
+];
+// Every client module but the one being built is imported, never bundled.
+const clientModules = (self) => ({
   name: 'client-modules',
   setup(b) {
-    b.onResolve({ filter: /\/components\/Modal\/Modal$/ }, (args) =>
-      args.importer.endsWith(join('src', 'index.ts')) ? { path: './modal.js', external: true } : undefined
-    );
+    for (const [name, file] of CLIENT_MODULES) {
+      if (name === self) continue;
+      b.onResolve({ filter: new RegExp(`/${name}/${name}$`) }, () => ({ path: `./${file}`, external: true }));
+    }
   },
-};
-await build({
-  entryPoints: [join(root, 'src/components/Modal/Modal.tsx')],
-  bundle: true,
-  format: 'esm',
-  outfile: join(dist, 'modal.js'),
-  external: ['react', 'react-dom', 'react/jsx-runtime'],
-  jsx: 'automatic',
-  target: 'es2020',
-  banner: { js: "'use client';" },
 });
+for (const [name, file] of CLIENT_MODULES) {
+  const entry = join(root, `src/components/${name}/${name}.tsx`);
+  await build({
+    plugins: [clientModules(name)],
+    entryPoints: [entry],
+    bundle: true,
+    format: 'esm',
+    outfile: join(dist, file),
+    external: ['react', 'react-dom', 'react/jsx-runtime'],
+    jsx: 'automatic',
+    target: 'es2020',
+    banner: { js: "'use client';" },
+  });
+}
 await build({
-  plugins: [clientModules],
+  plugins: [clientModules(null)],
   entryPoints: [join(root, 'src/index.ts')],
   bundle: true,
   format: 'esm',
