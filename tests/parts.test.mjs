@@ -136,6 +136,40 @@ test('Card: tone sets the card, outline by default', () => {
   assert.equal(ruleValue(sheet, '.anser-card--blue', 'background', light), '#E8F5FF');
 });
 
+test('Card: the page card by default, its markup byte for byte as before BO-992', () => {
+  assert.equal(
+    html(h(Card, { title: 'Your hours', note: 'Monday to Friday', actions: h('span', null, 'Edit') }, 'Body')),
+    '<div class="anser-card anser-card--outline anser-card--padded"><div class="anser-card__head"><div class="anser-card__heading"><div class="anser-card__title">Your hours</div><div class="anser-card__note">Monday to Friday</div></div><div class="anser-card__actions"><span>Edit</span></div></div>Body</div>',
+  );
+  assert.equal(html(h(Card, { size: 'page', title: 'Your hours' })), html(h(Card, { title: 'Your hours' })));
+  assert.equal(html(h(Card, { padded: false, tone: 'grey' })), '<div class="anser-card anser-card--grey"></div>');
+});
+
+test('Card: a small card adds the one class, and only when asked', () => {
+  assert.equal(
+    html(h(Card, { size: 'small', title: 'Call details' })),
+    '<div class="anser-card anser-card--outline anser-card--padded anser-card--small"><div class="anser-card__head"><div class="anser-card__heading"><div class="anser-card__title">Call details</div></div></div></div>',
+  );
+  assert.equal(
+    html(h(Card, { size: 'small', padded: false, className: 'x' })),
+    '<div class="anser-card anser-card--outline anser-card--small x"></div>',
+  );
+  assert.doesNotMatch(html(h(Card, { title: 'Your hours' })), /anser-card--small/);
+});
+
+test('Card: the page boards\' 24px and 21px, the small card\'s 20px and 17px', () => {
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-card--padded', 'padding', light), '24px');
+  assert.equal(ruleValue(sheet, '.anser-card__title', 'font-size', light), '1.3125rem');
+  assert.equal(ruleValue(sheet, '.anser-card--padded.anser-card--small', 'padding', light), '20px');
+  assert.equal(
+    ruleValue(sheet, '.anser-card--small > .anser-card__head .anser-card__title', 'font-size', light),
+    '1.0625rem',
+  );
+  assert.equal(ruleValue(sheet, '.anser-card__head', 'margin-bottom', light), '14px');
+  assert.equal(ruleValue(sheet, '.anser-card__note', 'font-size', light), '0.8125rem');
+});
+
 // -------------------------------------------------------------- Badge
 
 test('Badge: the board tones render, quiet by default, and the old names alias them', () => {

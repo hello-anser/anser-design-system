@@ -97,6 +97,24 @@ test('SettingList: one row an item, the tone on the list, attributes on the list
   assert.match(html(h(SettingList, { tone: 'plain' }, h(SettingRow, { title: 'A' }))), /^<ul class="anser-setting-list anser-setting-list--plain"><li /);
 });
 
+test("SettingList: a tight plain list's rows sit 14px apart, a plain list's 16px, its markup as before (BO-993)", () => {
+  const v = themeVars(sheet, {});
+  assert.equal(ruleValue(sheet, '.anser-setting-list--plain', 'gap', v), '16px');
+  assert.equal(ruleValue(sheet, '.anser-setting-list--plain.anser-setting-list--tight', 'gap', v), '14px');
+  const row = h(SettingRow, { tone: 'plain', title: 'Pass a call to any number you name' });
+  assert.equal(
+    html(h(SettingList, { tone: 'plain' }, row)),
+    '<ul class="anser-setting-list anser-setting-list--plain"><li class="anser-setting-list__item"><div class="anser-setting-row anser-setting-row--plain"><span class="anser-setting-row__words"><span class="anser-setting-row__title">Pass a call to any number you name</span></span></div></li></ul>',
+  );
+  assert.equal(
+    html(h(SettingList, { tone: 'plain', spacing: 'tight', 'aria-label': 'On the way' }, row)),
+    html(h(SettingList, { tone: 'plain', 'aria-label': 'On the way' }, row)).replace(
+      'anser-setting-list--plain"',
+      'anser-setting-list--plain anser-setting-list--tight"',
+    ),
+  );
+});
+
 test("SettingRow: the Settings board's measures, the words wrapping and the control never shrinking", () => {
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-setting-row', 'display', v), 'flex');
