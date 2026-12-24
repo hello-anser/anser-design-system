@@ -7,10 +7,112 @@ import { createModalStack, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget 
 export { createModalStack, MODAL_FOCUSABLE, modalClosesOnEscape, modalTabTarget } from './hold';
 export type { ModalPageStyle } from './hold';
 
-// Every open dialog in the page, newest last (BO-982). This module is the
-// package's one client component, so there is one stack however many places
-// import `Modal`.
+// Every open overlay in the page, newest last (BO-982): dialogs, and since
+// BO-987 drawers too. This module is the one copy of it in the package (the
+// drawer's module imports it from here), so there is one stack however many
+// places import `Modal` or `Drawer`.
 const stack = createModalStack();
+
+/**
+ * Holds the keyboard and the page for an open overlay's panel (BO-982, shared
+ * with `Drawer` since BO-987): focus moves to the panel, Tab and Shift+Tab
+ * stay inside it, Escape calls `close.current` when there is one, the page
+ * behind does not scroll, and the returned function gives all of it back,
+ * focus to what had it. Only the newest open overlay answers keys. `overlays`
+ * is the page's one stack; it is a parameter only so a test can see it.
+ */
+export function holdOverlay(
+  node: HTMLElement,
+  close: { readonly current: (() => void) | undefined },
+  overlays: ReturnType<typeof createModalStack> = stack
+): () => void {
+  const doc = node.ownerDocument;
+  const view = doc.defaultView;
+  const isElement = (value: unknown): value is HTMLElement => view != null && value instanceof view.HTMLElement;
+  const isNode = (value: unknown): value is Node => view != null && value instanceof view.Node;
+  const page = doc.documentElement.style;
+  const token = {};
+  const before = isElement(doc.activeElement) ? doc.activeElement : null;
+  overlays.push(token, page);
+  if (!node.contains(doc.activeElement)) node.focus({ preventScroll: true });
+
+  const reachable = () =>
+    Array.from(node.querySelectorAll<HTMLElement>(MODAL_FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (!overlays.isTop(token) || event.defaultPrevented) return;
+    if (event.key === 'Tab') {
+      const controls = reachable();
+      const target = modalTabTarget(controls.length, controls.indexOf(doc.activeElement as HTMLElement), event.shiftKey);
+      if (target === null && node.contains(doc.activeElement)) return;
+      event.preventDefault();
+      (target === null || target === -1 ? node : controls[target]).focus();
+      return;
+    }
+    if (modalClosesOnEscape(event.key, close.current)) {
+      event.preventDefault();
+      close.current?.();
+    }
+  };
+  // Focus that lands outside the newest overlay (a click on the scrim, say) comes back to it.
+  const onFocusIn = (event: FocusEvent) => {
+    if (overlays.isTop(token) && isNode(event.target) && !node.contains(event.target)) node.focus({ preventScroll: true });
+  };
+  doc.addEventListener('keydown', onKeyDown);
+  doc.addEventListener('focusin', onFocusIn);
+  return () => {
+    doc.removeEventListener('keydown', onKeyDown);
+    doc.removeEventListener('focusin', onFocusIn);
+    overlays.remove(token, page);
+    if (before?.isConnected) before.focus({ preventScroll: true });
+  };
+}
+
+/**
+ * `holdOverlay` for a panel that can be in the page and not drawn (BO-987):
+ * Set-up's hand-over drawer is drawn open inside a wrapper it hides until its
+ * button is pressed, so its panel is mounted while nobody can see it. The hold
+ * is taken while the panel is drawn and given back while it is not, read as it
+ * changes: a `MutationObserver` on the panel's ancestors sees a wrapper's
+ * `hidden`, `class` or `style` change as it is made, and a `ResizeObserver`
+ * sees the panel go from no box to a box by any other route, so a hidden
+ * drawer neither takes focus nor stops the page scrolling.
+ */
+export function holdOverlayWhileShown(
+  node: HTMLElement,
+  close: { readonly current: (() => void) | undefined },
+  overlays: ReturnType<typeof createModalStack> = stack
+): () => void {
+  const view = node.ownerDocument.defaultView;
+  let release: (() => void) | null = null;
+  const sync = () => {
+    const shown = node.getClientRects().length > 0;
+    if (shown && release === null) release = holdOverlay(node, close, overlays);
+    else if (!shown && release !== null) {
+      release();
+      release = null;
+    }
+  };
+  sync();
+  const observers: { disconnect(): void }[] = [];
+  if (view?.MutationObserver) {
+    const ancestors = new view.MutationObserver(sync);
+    for (let el = node.parentElement; el; el = el.parentElement) {
+      ancestors.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    }
+    observers.push(ancestors);
+  }
+  if (view?.ResizeObserver) {
+    const box = new view.ResizeObserver(sync);
+    box.observe(node);
+    observers.push(box);
+  }
+  return () => {
+    for (const observer of observers) observer.disconnect();
+    release?.();
+    release = null;
+  };
+}
 
 export interface ModalProps {
   /** Whether the dialog is shown. When `false` the component renders nothing. */
@@ -128,43 +230,7 @@ function ModalPanel({ title, className, style, onClose, children }: ModalPanelPr
   useEffect(() => {
     const node = panel.current;
     if (!node) return;
-    const doc = node.ownerDocument;
-    const page = doc.documentElement.style;
-    const token = {};
-    const before = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
-    stack.push(token, page);
-    if (!node.contains(doc.activeElement)) node.focus({ preventScroll: true });
-
-    const reachable = () =>
-      Array.from(node.querySelectorAll<HTMLElement>(MODAL_FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!stack.isTop(token) || event.defaultPrevented) return;
-      if (event.key === 'Tab') {
-        const controls = reachable();
-        const target = modalTabTarget(controls.length, controls.indexOf(doc.activeElement as HTMLElement), event.shiftKey);
-        if (target === null && node.contains(doc.activeElement)) return;
-        event.preventDefault();
-        (target === null || target === -1 ? node : controls[target]).focus();
-        return;
-      }
-      if (modalClosesOnEscape(event.key, close.current)) {
-        event.preventDefault();
-        close.current?.();
-      }
-    };
-    // Focus that lands outside the newest dialog (a click on the scrim, say) comes back to it.
-    const onFocusIn = (event: FocusEvent) => {
-      if (stack.isTop(token) && event.target instanceof Node && !node.contains(event.target)) node.focus({ preventScroll: true });
-    };
-    doc.addEventListener('keydown', onKeyDown);
-    doc.addEventListener('focusin', onFocusIn);
-    return () => {
-      doc.removeEventListener('keydown', onKeyDown);
-      doc.removeEventListener('focusin', onFocusIn);
-      stack.remove(token, page);
-      if (before?.isConnected) before.focus({ preventScroll: true });
-    };
+    return holdOverlay(node, close);
   }, []);
 
   return (

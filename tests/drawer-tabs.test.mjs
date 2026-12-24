@@ -40,7 +40,7 @@ test('Drawer: a labelled dialog at the right edge, its heading, sentence, close 
       h('p', null, 'fields'),
     ),
   );
-  assert.match(markup, /^<div class="anser-drawer"><div class="anser-drawer__scrim"><\/div><aside role="dialog" aria-modal="true" aria-label="Angry caller" class="anser-drawer__panel" style="width:520px">/);
+  assert.match(markup, /^<div class="anser-drawer"><div class="anser-drawer__scrim"><\/div><aside role="dialog" aria-modal="true" aria-label="Angry caller" class="anser-drawer__panel" style="width:520px" tabindex="-1">/);
   assert.match(markup, /<h2 class="anser-drawer__title">Angry caller<\/h2><p class="anser-drawer__description">How your receptionist handles a caller who is angry or upset.<\/p>/);
   assert.match(markup, /<button type="button" class="anser-drawer__close" aria-label="Close">/);
   assert.match(markup, /<div class="anser-drawer__body"><p>fields<\/p><\/div><div class="anser-drawer__footer"><button/);

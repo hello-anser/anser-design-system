@@ -1,9 +1,15 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+
+// The page's one overlay stack lives in Modal's module, so a dialog opened over
+// a drawer answers Tab and Escape first and the page's scroll comes back once
+// (BO-987). The drawer holds only while its panel is drawn, because a caller
+// may mount it open inside a wrapper it hides (Set-up's hand-over drawer).
+import { holdOverlayWhileShown } from '../Modal/Modal';
 
 export interface DrawerProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'role'> {
   /** Whether the drawer is shown. When `false` the component renders nothing. */
   open: boolean;
-  /** Called by the close button and by a click on the scrim. Wire it to set `open` to false. */
+  /** Called by the close button, by a click on the scrim and by Escape. Wire it to set `open` to false. */
   onClose?: () => void;
   /** The drawer's heading: what it sets, e.g. "Angry caller". */
   title: string;
@@ -27,6 +33,12 @@ export interface DrawerProps extends Omit<HTMLAttributes<HTMLElement>, 'title' |
  * portal): the heading and its sentence, a close button, the fields, and a
  * footer with Cancel and Save. For settings with several fields that open
  * from a row; one decision is a `Modal`.
+ *
+ * While open it holds the keyboard and the page as `Modal` does (BO-987,
+ * from BO-982's hold and the same stack of open overlays): focus moves to the
+ * panel as it opens, Tab and Shift+Tab stay inside it, Escape calls `onClose`
+ * when one is given, the page behind does not scroll, and focus goes back to
+ * what had it when the drawer closes.
  */
 export function Drawer({
   open,
@@ -46,13 +58,12 @@ export function Drawer({
   return (
     <div className="anser-drawer">
       <div className="anser-drawer__scrim" onClick={onClose} />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
+      <DrawerPanel
+        title={title}
         className={['anser-drawer__panel', className].filter(Boolean).join(' ')}
         style={{ width, ...style }}
-        {...rest}
+        onClose={onClose}
+        rest={rest}
       >
         <div className="anser-drawer__head">
           <div className="anser-drawer__words">
@@ -76,7 +87,44 @@ export function Drawer({
         </div>
         <div className="anser-drawer__body">{children}</div>
         {footer != null && <div className="anser-drawer__footer">{footer}</div>}
-      </aside>
+      </DrawerPanel>
     </div>
+  );
+}
+
+interface DrawerPanelProps {
+  title: string;
+  className: string;
+  style: CSSProperties;
+  onClose?: () => void;
+  rest: Omit<HTMLAttributes<HTMLElement>, 'title' | 'role'>;
+  children?: ReactNode;
+}
+
+/** The drawer's panel, which holds the keyboard and the page while it is drawn, and only then. */
+function DrawerPanel({ title, className, style, onClose, rest, children }: DrawerPanelProps) {
+  const panel = useRef<HTMLElement>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+
+  useEffect(() => {
+    const node = panel.current;
+    if (!node) return;
+    return holdOverlayWhileShown(node, close);
+  }, []);
+
+  return (
+    <aside
+      ref={panel}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className={className}
+      style={style}
+      tabIndex={-1}
+      {...rest}
+    >
+      {children}
+    </aside>
   );
 }
