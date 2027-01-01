@@ -1,6 +1,6 @@
 # Building with @anser/ui
 
-Anser is an AI receptionist for UK trades businesses. Screens you build must feel like "the answer, given": calm navy-and-neutral surfaces, one deliberate amber mark, nothing decorative.
+Anser is the AI receptionist that answers every call. Build to the brand guidelines v1.0 (January 2027): mostly white, Ink words, one deliberate touch of Anser Blue, nothing decorative.
 
 ## Wrap every screen
 
@@ -10,28 +10,28 @@ Wrap the whole screen in `AnserProvider` — it applies the Inter type, the canv
 <AnserProvider theme="light">…screen…</AnserProvider>
 ```
 
-`theme="light"` is the product default (warm off-white); `theme="dark"` flips every token. Never hard-code theme colours — use tokens and both themes work automatically.
+`theme="light"` is the product default (white); `theme="dark"` flips every token. Never hard-code theme colours — use tokens and both themes work automatically.
 
 ## The styling idiom: tokens, not invented CSS
 
 Components carry their look via props (`variant`, `tone`, `size`, `emphasis`). For your own layout glue, style with the CSS custom properties the system ships — never hex literals, never made-up class names:
 
-- Surfaces: `--anser-bg` (canvas), `--anser-panel` (cards), `--anser-panel-2` (nested/inputs), `--anser-panel-3` (chips/tracks), `--anser-line` (hairline borders)
-- Text: `--anser-text`, `--anser-muted`, `--anser-faint`
-- Brand: `--anser-navy`, `--anser-amber`, `--anser-amber-soft`, `--anser-amber-strong` (text-safe amber on light)
-- Signals: `--anser-green`, `--anser-red`, `--anser-red-soft`, `--anser-steel` (the "transferred" outcome)
-- Type: `--anser-font-sans` (Inter), `--anser-font-mono` (JetBrains Mono)
-- Radii: `--anser-radius-sm` 8px, `--anser-radius` 10px (controls), `--anser-radius-lg` 14px (panels), `--anser-radius-pill`
+- Surfaces: `--a-surface` (the page), `--a-surface-raised` (grey cards and bands), `--a-surface-sunken` (wells), `--a-border` (hairlines)
+- Text: `--a-text`, `--a-text-body` (long-form), `--a-text-secondary`, `--a-text-link`
+- Brand: `--a-accent` (fills and marks), `--a-accent-wash` and `--a-accent-line` (a blue card and its edge), `--a-action` (the dark Ink button)
+- Call outcomes only: `--a-status-answered`, `--a-status-booked`, `--a-status-missed`
+- Type: `--anser-font` (Inter); headings `--anser-weight-heading` (Medium, never bold)
+- Radii: `--anser-radius-md` 9px (controls), `--anser-radius-lg` 14px (cards), `--anser-radius-plan` 20px (plan cards), `--anser-radius-panel` 24px (dialogs and drawers), `--anser-radius-pill` (labels)
 
-Two shipped utility classes: `anser-label` (the instrument-marking idiom — mono 10px letter-spaced uppercase, used for micro-captions and section labels) and `anser-mono` (mono for phone numbers, durations, URLs, call IDs).
+Two shipped utility classes: `anser-label` (a small sentence-case label) and `anser-mono` (tabular figures for phone numbers, durations and times).
 
-## The amber law
+## One blue button
 
-Amber is a scalpel, never a brush. Per screen: **one** `Button variant="primary"`, **one** `StatTile emphasis`, **one** active `SidebarItem`, **one** highlighted `BarChart` bar. Everything else is navy, neutral, or hairline. When in doubt, don't use amber.
+Per screen: **one** `Button variant="primary"`, for the main action. Every other action that does something is `variant="ink"`, and the second choice is the plain button. White on blue is for a button's words and short labels only; longer text on blue is Ink.
 
 ## Content voice
 
-Plain-spoken, in jobs and money, never AI jargon: "14 calls recovered this week", "Boiler repair — booked for Thu 9am", UK phone numbers (07911 123456). A stat is anchored by a tiny mono caption citing its period or source.
+Plain-spoken, in jobs and money, never AI jargon: "14 calls recovered this week", "Boiler repair — booked for Thu 9am", UK phone numbers (07911 123456). A stat is anchored by a small caption citing its period or source.
 
 ## Where the truth lives
 

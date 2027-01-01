@@ -92,15 +92,15 @@ test("DefinitionList: the value-first form, the Bookings board's `1fr auto`, eac
   assert.ok(!html(h(DefinitionList, { fit: 'value', labelWidth: 120 })).includes('style='));
 });
 
-test('DefinitionList: each size, 15 by default; at 17 the value is 17px and its label 15px', () => {
+test('DefinitionList: each size, 15 by default; at 17 the value is 16px and its label 14.5px', () => {
   const v = themeVars(sheet, {});
   assert.equal(html(h(DefinitionList, { size: 15 })), '<dl class="anser-definition-list"></dl>');
   assert.equal(html(h(DefinitionList, { size: 13 })), '<dl class="anser-definition-list anser-definition-list--size-13"></dl>');
   assert.equal(html(h(DefinitionList, { size: 17 })), '<dl class="anser-definition-list anser-definition-list--size-17"></dl>');
-  assert.equal(ruleValue(sheet, '.anser-definition-list', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-definition-list', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-definition-list--size-13', 'font-size', v), '0.8125rem');
-  assert.equal(ruleValue(sheet, '.anser-definition-list--size-17', 'font-size', v), '1.0625rem');
-  assert.equal(ruleValue(sheet, '.anser-definition-list--size-17 .anser-definition__label', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-definition-list--size-17', 'font-size', v), '1rem');
+  assert.equal(ruleValue(sheet, '.anser-definition-list--size-17 .anser-definition__label', 'font-size', v), '0.90625rem');
 });
 
 test("DefinitionList: the boards' gaps, 10px by 16px by default, 8px between pairs and 12px between label and value on request", () => {

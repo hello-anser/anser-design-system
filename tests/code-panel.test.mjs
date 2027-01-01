@@ -60,22 +60,22 @@ test('CodePanel: the Getting live measures at md, the DivertHelpers measures at 
   assert.equal(ruleValue(sheet, '.anser-code-panel', 'flex-direction', v), 'column');
   assert.equal(ruleValue(sheet, '.anser-code-panel', 'gap', v), '10px');
   assert.equal(ruleValue(sheet, '.anser-code-panel', 'padding', v), '16px');
-  assert.equal(ruleValue(sheet, '.anser-code-panel', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-code-panel', 'border-radius', v), '9px');
   assert.equal(ruleValue(sheet, '.anser-code-panel__label', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-code-panel__label', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'font-size', v), '24px');
-  assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'font-weight', v), '700');
+  assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'line-height', v), '1.2');
   assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'font-variant-numeric', v), 'tabular-nums');
   assert.equal(ruleValue(sheet, '.anser-code-panel__code', 'overflow-wrap', v), 'anywhere');
-  assert.equal(ruleValue(sheet, '.anser-code-panel__sentence', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-code-panel__sentence', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-code-panel__sentence', 'line-height', v), '1.45');
   assert.equal(ruleValue(sheet, '.anser-code-panel__actions', 'flex-wrap', v), 'wrap');
   assert.equal(ruleValue(sheet, '.anser-code-panel__actions', 'gap', v), '8px');
   assert.equal(ruleValue(sheet, '.anser-code-panel--lg', 'gap', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-code-panel--lg', 'padding', v), '20px');
-  assert.equal(ruleValue(sheet, '.anser-code-panel--lg', 'border-radius', v), '20px');
-  assert.equal(ruleValue(sheet, '.anser-code-panel--lg .anser-code-panel__code', 'font-size', v), '1.3125rem');
+  assert.equal(ruleValue(sheet, '.anser-code-panel--lg', 'border-radius', v), '14px');
+  assert.equal(ruleValue(sheet, '.anser-code-panel--lg .anser-code-panel__code', 'font-size', v), '1.1875rem');
   assert.equal(ruleValue(sheet, '.anser-code-panel--lg .anser-code-panel__code', 'letter-spacing', v), 'normal');
 });
 

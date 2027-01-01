@@ -101,7 +101,7 @@
   gap: var(--anser-space-6);
   padding: var(--anser-space-6) var(--anser-space-4);
   background: var(--a-surface);
-  border-radius: var(--anser-radius-lg) var(--anser-radius-lg) 0 0;
+  border-radius: var(--anser-radius-panel) var(--anser-radius-panel) 0 0;
   box-shadow: var(--a-bar-shadow);
   color: var(--a-text);
 }

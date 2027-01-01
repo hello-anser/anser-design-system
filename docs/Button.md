@@ -4,19 +4,20 @@ category: Actions
 
 # Button
 
-Push button, 44px tall, as the canvas's Parts board draws it. **One blue button a section**, on the action that matters most. Red with an outline opens a confirm; solid red is the last press inside it.
+Push button, as the brand guidelines draw it: 40px tall (44px under a finger), 9px corners, sentence case. **One blue button a screen**, on the action that matters most; the dark `ink` button for every other action that does something. Red with an outline opens a confirm; solid red is the last press inside it.
 
 ```tsx
 <Button variant="primary">Save changes</Button>
+<Button variant="ink">Add a closure</Button>
 <Button>Cancel</Button>
 <Button variant="ghost">See every call</Button>
 <Button variant="danger">Delete this caller</Button>
 <Button variant="danger-solid">Yes, delete it</Button>
 ```
 
-`neutral` (the default) is the second action: the page colour with a Steel outline. `ghost` is a link in Blue Deep. Sizes: `md` (default) and `sm` for table rows; both are at least 44px tall, `sm` only tightens the type and padding.
+`neutral` (the default) is the second choice: the page colour with a hairline. `ghost` is a link in Blue deep. Sizes: `md` (default) and `sm` for table rows; both are the same height, `sm` only tightens the type and padding.
 
-`icon` takes a leading glyph. Given with no children, the button is icon-only, a 44px square, and **must** carry an `aria-label`; it throws without one, as does a `danger-solid` button with no words:
+`icon` takes a leading glyph. Given with no children, the button is icon-only, a square, and **must** carry an `aria-label`; it throws without one, as does a `danger-solid` button with no words:
 
 ```tsx
 <Button variant="ghost" icon={<CloseIcon />} aria-label="Close the drawer" />

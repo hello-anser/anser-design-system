@@ -1,4 +1,4 @@
-/* The canvas's States board (BO-785): a 20px radius, 32px of padding and
+/* The canvas's States board (BO-785): a 14px radius, 32px of padding and
    12px between the parts; the empty card grey and lifted by the system's
    one shadow (a border in dark), the failed card outlined in the danger
    colour on the page's own surface. */
@@ -69,7 +69,7 @@
 .anser-state-card__title {
   margin: 0;
   font-size: var(--anser-size-h4);
-  font-weight: var(--anser-weight-semi);
+  font-weight: var(--anser-weight-heading);
   line-height: var(--anser-leading-heading);
   color: var(--a-text);
 }

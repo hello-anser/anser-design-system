@@ -12,8 +12,8 @@
 
 .anser-stat-tile__value {
   font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  font-weight: var(--anser-weight-heading);
+  letter-spacing: var(--anser-tracking-heading);
   line-height: 1;
   color: var(--anser-text);
 }

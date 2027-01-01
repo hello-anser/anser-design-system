@@ -36,7 +36,7 @@ const fills = (width: string) => /\dfr\b/.test(width);
 /**
  * Rows of plain values in columns (BO-964), as the Billing board draws its
  * invoices: no head row and no link across the row, each row at least 48px
- * tall, 15px, its cells 16px apart and centred, a 1px line under each. The
+ * tall, 14.5px, its cells 16px apart and centred, a 1px line under each. The
  * columns are the caller's, each a width, a tone (`secondary`, `strong`) and
  * tabular figures; a cell may hold a link or a badge of its own. Every row
  * shares the list's tracks (BO-979), so an `auto` column is as wide as its

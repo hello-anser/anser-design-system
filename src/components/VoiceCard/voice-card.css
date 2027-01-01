@@ -1,9 +1,9 @@
 /* One voice to choose (BO-976), the Receptionist board's voice rows and the
    Voice library board's cards: at least 60px tall, 8px by 14px of padding,
-   12px apart, a 12px radius and a 1px line inside; the chosen card washed
-   blue with a 2px Blue Deep line. A 44px round ink play button, the name at
-   15px/600 with its age beside it at 13px, a 13px note under them, and
-   Choose as a 15px link-blue underlined word in a 44px target, or the chosen
+   12px apart, a 9px radius and a 1px line inside; the chosen card washed
+   blue with a 2px Blue deep line. A 44px round ink play button, the name at
+   14.5px/600 with its age beside it at 13px, a 13px note under them, and
+   Choose as a 14.5px link-blue underlined word in a 44px target, or the chosen
    label at 13px/600 in link blue. The words wrap rather than spill. Every
    colour is a token. */
 .anser-voice-card {

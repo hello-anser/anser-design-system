@@ -131,7 +131,7 @@ test("PairRow: the boards' measures, the value wrapping before the label and the
   assert.equal(ruleValue(sheet, '.anser-pair-row--end', 'grid-template-columns', v), 'fit-content(60%) 1fr auto');
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-pair-row', 'column-gap', v), '12px');
-  assert.equal(ruleValue(sheet, '.anser-pair-row', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-pair-row', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-pair-row__label', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-pair-row__value', 'text-align', v), 'right');
   assert.equal(ruleValue(sheet, '.anser-pair-row__value--tabular', 'font-variant-numeric', v), 'tabular-nums');

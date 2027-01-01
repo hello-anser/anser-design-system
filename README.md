@@ -1,6 +1,6 @@
 # @anser/ui
 
-The Anser design system: React components for the Anser product (AI receptionist for trades and home services). Built on Samir's brand pack v1.1 (2026-09-15): Ink `#0A0A2E` for words, Anser Blue `#1AA7FE` for the one thing that matters, Figtree as the one family, and the supplied logo files placed, never retyped. Light theme default, dark via `data-theme="dark"` or the OS preference.
+The Anser design system: React components for the Anser product (the AI receptionist that answers every call). Built on the Anser brand guidelines v1.0 (January 2027): Ink `#0A0A2E` for words and dark buttons, Anser Blue `#1AA7FE` for the one thing that matters, Inter as the one family, and the supplied logo files placed, never retyped. Light theme default, dark via `data-theme="dark"` or the OS preference.
 
 ## Use
 
@@ -22,11 +22,11 @@ npm run build    # → dist/index.js, dist/index.d.ts, dist/anser.css, dist/font
 npm test         # builds, then the token and Wordmark tests (node --test)
 ```
 
-See `CONTRIBUTING.md` for the component contract. Brand sources live in the parent Anser folder: `04-Brand-Anser.md`, `17-CTO-Handover-and-Quickstart.md` Part 6.1, `deck/Anser-Deck-Design-Philosophy.md`.
+See `CONTRIBUTING.md` for the component contract. The guidelines and every logo file live in the app repo, `docs/brand/`.
 
-## Tokens, v2 (BO-411, 2026-09-29)
+## Tokens, v3 (BO-1350, 2027-01-01)
 
-`src/styles/tokens.css` Part A is Samir's `anser-tokens.css` v1.1 verbatim: the palette (`--anser-ink`, `--anser-blue`, ...), the semantic `--a-*` layer that components use, each with a dark partner, and the type, spacing, radius and motion scales. Part B adds an explicit-light partner, the controls' tokens from Ali's canvas Parts board (BO-784: `--a-control-line`, the Steel edge of anything you type in or press; `--a-chosen-line`; `--a-danger` and `--a-text-on-danger`; a text and a wash for the booked and missed labels; and `--anser-radius-bar`, 16px), the save bar's surface and shadow (BO-424: `--a-bar-surface` and `--a-bar-shadow`, the Dock board's card), the sign-in pages' aside (BO-798: `--a-aside-surface`, `--a-aside-text` and `--a-aside-muted`, the boards' ink panel), the two logo display switches Wordmark reads, and the old names below.
+`src/styles/tokens.css` Part A is the brand guidelines v1.0: the palette (`--anser-ink`, `--anser-blue`, ...), the semantic `--a-*` layer that components use, each with a dark partner, and the type, spacing, radius and motion scales. The guidelines draw no dark theme, so the dark partners are ours. New in v3: `--a-action`, `--a-action-hover` and `--a-text-on-action` (the dark Ink button), `--a-accent-hover`, `--a-accent-line` (the edge of a blue card), `--a-text-body` (long-form text), `--anser-weight-heading` (headings are Medium, never bold), `--anser-size-card`, `--anser-radius-plan` and `--anser-radius-panel`. `--a-text-on-accent` is white since v3, for a button's words and short labels only (2.6:1). Part B adds an explicit-light partner, the controls' tokens from Ali's canvas Parts board (BO-784: `--a-control-line`, the Steel edge of anything you type in or press; `--a-chosen-line`; `--a-danger` and `--a-text-on-danger`; a text and a wash for the booked and missed labels; and `--anser-radius-bar`, 14px), the save bar's surface and shadow (BO-424: `--a-bar-surface` and `--a-bar-shadow`, the Dock board's card), the sign-in pages' aside (BO-798: `--a-aside-surface`, `--a-aside-text` and `--a-aside-muted`, the boards' ink panel), the two logo display switches Wordmark reads, and the old names below.
 
 ### Old token names (aliases, removed in the release after BO-412 to BO-415)
 
@@ -56,8 +56,8 @@ Every `--anser-*` name the June set defined still resolves, as an alias onto the
 | `--anser-topbar-bg` | `--a-surface` at 85% (`color-mix`) |
 | `--anser-neutral-btn-bg` | `--a-text` |
 | `--anser-neutral-btn-text` | `--a-surface` |
-| `--anser-font-sans`, `--anser-font-mono` | `--anser-font` (Figtree) |
-| `--anser-radius` | `--anser-radius-md` (12px) |
-| `--anser-radius-sm`, `--anser-radius-lg`, `--anser-radius-pill` | Samir's own names now: 6px, 20px, 999px |
+| `--anser-font-sans`, `--anser-font-mono` | `--anser-font` (Inter) |
+| `--anser-radius` | `--anser-radius-md` (9px) |
+| `--anser-radius-sm`, `--anser-radius-lg`, `--anser-radius-pill` | the brand's own names now: 6px, 14px, 999px |
 
-`.anser-label` is now a sentence-case fine label (Figtree, 13px, secondary): the June mono, uppercase, letter-spaced idiom is gone because the brand forbids all caps. `.anser-mono` is Figtree with tabular figures. `Wordmark`'s `sub` prop is accepted and ignored until the aliases go.
+`.anser-label` is now a sentence-case fine label (Inter, 13px, secondary): the June mono, uppercase, letter-spaced idiom is gone because the brand forbids all caps. `.anser-mono` is Inter with tabular figures. `Wordmark`'s `sub` prop is accepted and ignored until the aliases go.

@@ -65,16 +65,16 @@ test('StepList and Spinner: the board’s sizes and colours, in every theme', ()
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const dark = DARK.has(name);
     const v = themeVars(sheet, ctx);
-    assert.equal(ruleValue(sheet, '.anser-step-list', 'border-radius', v), '20px', name);
+    assert.equal(ruleValue(sheet, '.anser-step-list', 'border-radius', v), '14px', name);
     assert.equal(ruleValue(sheet, '.anser-step-list__step', 'min-height', v), '84px', name);
-    assert.equal(ruleValue(sheet, '.anser-step-list__step--next', 'background', v), dark ? '#10203F' : '#E8F5FF', name);
+    assert.equal(ruleValue(sheet, '.anser-step-list__step--next', 'background', v), dark ? '#10203F' : '#EAF6FF', name);
     assert.equal(ruleValue(sheet, '.anser-step-list__mark', 'width', v), '32px', name);
-    assert.equal(ruleValue(sheet, '.anser-step-list__title', 'font-size', v), '1.0625rem', name);
-    assert.equal(ruleValue(sheet, '.anser-step-list__note', 'font-size', v), '0.9375rem', name);
-    assert.equal(ruleValue(sheet, '.anser-step-list__note', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-step-list__title', 'font-size', v), '1rem', name);
+    assert.equal(ruleValue(sheet, '.anser-step-list__note', 'font-size', v), '0.90625rem', name);
+    assert.equal(ruleValue(sheet, '.anser-step-list__note', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
     assert.equal(ruleValue(sheet, '.anser-step-list__done', 'color', v), dark ? '#2BC08F' : '#0A6E4F', name);
     assert.equal(ruleValue(sheet, '.anser-step-list__step--done .anser-step-list__mark', 'background', v), dark ? '#2BC08F' : '#0A6E4F', name);
-    assert.equal(ruleValue(sheet, '.anser-spinner', 'border-top-color', v), dark ? '#4FBDFF' : '#0B6FC4', name);
+    assert.equal(ruleValue(sheet, '.anser-spinner', 'border-top-color', v), dark ? '#4FBDFF' : '#0E86DA', name);
     assert.equal(ruleValue(sheet, '.anser-spinner', 'width', v), '20px', name);
     assert.equal(ruleValue(sheet, '.anser-spinner--sm', 'width', v), '16px', name);
   }

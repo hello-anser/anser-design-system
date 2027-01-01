@@ -5,7 +5,7 @@ import { Spinner } from '../Spinner/Spinner';
 export interface StepListStep {
   /** Stable identity for the row. */
   id: string;
-  /** The step, 17px/600: "Connect your calendar". */
+  /** The step, 16px/600: "Connect your calendar". */
   title: string;
   /** One line under it in the secondary colour: what the step is or what was done. */
   note?: ReactNode;

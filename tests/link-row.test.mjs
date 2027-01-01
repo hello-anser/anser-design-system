@@ -96,11 +96,11 @@ test("LinkRow: the Main board's call row measures, the note cut to one line, the
   assert.equal(ruleValue(sheet, '.anser-link-row', 'gap', v), '16px');
   assert.equal(ruleValue(sheet, '.anser-link-row', 'min-height', v), '56px');
   assert.equal(ruleValue(sheet, '.anser-link-row', 'padding', v), '8px 12px');
-  assert.equal(ruleValue(sheet, '.anser-link-row', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-link-row', 'border-radius', v), '9px');
   assert.equal(ruleValue(sheet, '.anser-link-row', 'text-decoration', v), 'none');
   assert.equal(ruleValue(sheet, '.anser-link-row__body', 'gap', v), '2px');
   assert.equal(ruleValue(sheet, '.anser-link-row__body', 'min-width', v), '0');
-  assert.equal(ruleValue(sheet, '.anser-link-row__title', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-link-row__title', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-link-row__title', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-link-row__note', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-link-row__note', 'white-space', v), 'nowrap');
@@ -244,7 +244,7 @@ test("LinkRow start: the Bookings board's measures, the phone rule, and its colo
   assert.equal(ruleValue(sheet, '.anser-link-row--start', 'gap', v), '16px');
   assert.equal(ruleValue(sheet, '.anser-link-row--start', 'min-height', v), '64px');
   assert.equal(ruleValue(sheet, '.anser-link-row--start', 'padding', v), '10px 16px');
-  assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-size', v), '1rem');
   assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-link-row__start', 'font-variant-numeric', v), 'tabular-nums');
   assert.equal(ruleValue(sheet, '.anser-link-row--start .anser-link-row__end', 'font-size', v), '0.8125rem');

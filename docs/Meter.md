@@ -4,7 +4,7 @@ category: Data display
 
 # Meter
 
-How much of an allowance is used, as the canvas's Home board draws its minutes card: the figure in 34px bold with its caption beside it, over a 10px bar filled in Anser Blue on the hairline colour. A screen reader reads it as a meter. The bar is full at the allowance and stays full past it; the words carry the figure. Every figure comes from the screen: the meter shows what it is given, and the figures here are examples, never a plan's allowance. Put it in a `Card` that titles it.
+How much of an allowance is used, as the canvas's Home board draws its minutes card: the figure in 30px bold with its caption beside it, over a 10px bar filled in Anser Blue on the hairline colour. A screen reader reads it as a meter. The bar is full at the allowance and stays full past it; the words carry the figure. Every figure comes from the screen: the meter shows what it is given, and the figures here are examples, never a plan's allowance. Put it in a `Card` that titles it.
 
 ```tsx
 <Card tone="grey" title="Minutes this month">

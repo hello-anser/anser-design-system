@@ -1,5 +1,9 @@
-/* The canvas's Parts board (BO-784): 20px radius, 20px padding, a 17px
-   title over a 13px note, and a tone for what the card is for. */
+/* The canvas's page boards (BO-992; Settings, Call settings, Billing, Home
+   and the rest): 14px radius, 24px of padding, a 16.5px title over a 13px
+   note, and a tone for what the card is for (BO-784). The small card is the
+   Calls board's card beside a call and the Knowledge board's question card:
+   20px of padding and the same title. A blue card has a Blue 100 edge
+   (brand guidelines v1.0). */
 .anser-card {
   border-radius: var(--anser-radius-lg);
   color: var(--a-text);
@@ -13,8 +17,12 @@
 }
 .anser-card--blue {
   background: var(--a-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--a-accent-line);
 }
 .anser-card--padded {
+  padding: 24px;
+}
+.anser-card--padded.anser-card--small {
   padding: 20px;
 }
 
@@ -29,7 +37,7 @@
   min-width: 0;
 }
 .anser-card__title {
-  font-size: var(--anser-size-body);
+  font-size: var(--anser-size-card);
   font-weight: var(--anser-weight-semi);
   line-height: 1.3;
   color: var(--a-text);

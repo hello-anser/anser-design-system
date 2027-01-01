@@ -21,7 +21,7 @@ const CONTEXTS = {
   'OS dark, nothing stamped': { osDark: true },
 };
 const MAGNIFIER =
-  '<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="search" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>';
+  '<svg class="anser-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-icon="search" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>';
 
 test('Input: start is drawn before the field, inside its control, and the field keeps its name', () => {
   const markup = html(h(Input, { start: h(Icon, { name: 'search' }), type: 'search', 'aria-label': 'Search calls', name: 'q', placeholder: 'Search calls' }));

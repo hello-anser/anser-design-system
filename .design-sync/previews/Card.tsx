@@ -76,3 +76,10 @@ export const Tones = () => (
     <Card tone="blue" title="Light blue" note="One nudge a page, never more." />
   </div>
 );
+
+export const Sizes = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
+    <Card title="Your opening hours" note="The page card: 24px in, a 21px title." />
+    <Card size="small" title="Call details" note="The small card beside a call: 20px in, a 17px title." />
+  </div>
+);

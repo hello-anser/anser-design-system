@@ -1,8 +1,8 @@
 /* A row that is one link (BO-937), the Main board's Latest calls row: the
-   title (15px, 600) over a note (13px, secondary, one line cut with an
+   title (14.5px, 600) over a note (13px, secondary, one line cut with an
    ellipsis), then an end part and a meta (13px, secondary, tabular figures,
    64px wide and right-aligned, so a longer one wraps there), 16px apart, at
-   least 56px tall, padding 8px 12px, a 12px radius. `raised` is the board's
+   least 56px tall, padding 8px 12px, a 9px radius. `raised` is the board's
    Needs you row: the surface colour with a 1px inset line, padding 12px
    16px, 12px apart, and an action word in the link colour, underlined, at
    its end. Every colour is a token. */
@@ -154,7 +154,7 @@
 }
 
 /* The start row (BO-939), the Bookings board's job row: a start part (72px,
-   17px at 600 in tabular figures, a booking's time) before the title and
+   16px at 600 in tabular figures, a booking's time) before the title and
    note, then the end part at 13px in the secondary colour; 16px apart, at
    least 64px tall, padding 10px 16px (raised, the surface with its 1px inset
    line, from the tone). A row with no `href` is a `div` and goes nowhere. On

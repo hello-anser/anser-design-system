@@ -69,16 +69,16 @@ test('Meter: the bar is full at the allowance and stays full past it; empty with
   assert.match(over, /aria-valuetext="520 of 400"/);
 });
 
-test('Meter: a 34px bold figure, 17px secondary caption, a 10px blue bar on the hairline colour, in every theme', () => {
+test('Meter: a 30px Medium figure, 16px secondary caption, a 10px blue bar on the hairline colour, in every theme', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const dark = DARK.has(name);
     const v = themeVars(sheet, ctx);
-    assert.equal(ruleValue(sheet, '.anser-meter__figure', 'font-size', v), '2.125rem', name);
-    assert.equal(ruleValue(sheet, '.anser-meter__figure', 'font-weight', v), '700', name);
+    assert.equal(ruleValue(sheet, '.anser-meter__figure', 'font-size', v), '1.875rem', name);
+    assert.equal(ruleValue(sheet, '.anser-meter__figure', 'font-weight', v), '500', name);
     assert.equal(ruleValue(sheet, '.anser-meter__figure', 'font-variant-numeric', v), 'tabular-nums', name);
     assert.equal(ruleValue(sheet, '.anser-meter__figure', 'color', v), dark ? '#F4F6FC' : '#0A0A2E', name);
-    assert.equal(ruleValue(sheet, '.anser-meter__caption', 'font-size', v), '1.0625rem', name);
-    assert.equal(ruleValue(sheet, '.anser-meter__caption', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-meter__caption', 'font-size', v), '1rem', name);
+    assert.equal(ruleValue(sheet, '.anser-meter__caption', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
     assert.equal(ruleValue(sheet, '.anser-meter__track', 'height', v), '10px', name);
     assert.equal(ruleValue(sheet, '.anser-meter__track', 'background', v), dark ? '#2A2C4E' : '#E4E8F0', name);
     assert.equal(ruleValue(sheet, '.anser-meter__fill', 'background', v), '#1AA7FE', name);

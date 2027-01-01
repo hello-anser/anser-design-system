@@ -110,7 +110,7 @@
   align-items: center;
   height: 28px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--anser-radius-md);
   background: var(--a-text);
   color: var(--a-surface);
   font-size: var(--anser-size-fine);
@@ -150,6 +150,6 @@
 }
 
 .anser-line-chart__label--highlight {
-  font-weight: var(--anser-weight-bold);
+  font-weight: var(--anser-weight-semi);
   color: var(--a-text);
 }

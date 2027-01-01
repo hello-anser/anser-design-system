@@ -1,18 +1,16 @@
-import markDark from '../../assets/logo/anser-mark-darkmode.svg';
-import markLight from '../../assets/logo/anser-mark-navy.svg';
-import wordmarkDark from '../../assets/logo/anser-wordmark-reversed.svg';
-import wordmarkLight from '../../assets/logo/anser-wordmark-primary.svg';
+import appIcon from '../../assets/logo/anser-app-icon.svg';
+import wordmarkLight from '../../assets/logo/anser-wordmark-gradient.svg';
+import wordmarkDark from '../../assets/logo/anser-wordmark-white.svg';
 
 /** The supplied files' own proportions (their viewBox), width over height. */
-export const WORDMARK_ASPECT = 4339.9 / 818.6;
-export const MARK_ASPECT = 1147.9 / 816.4;
-/** Below this width the brand places the mark, not the wordmark. */
-export const WORDMARK_MIN_WIDTH = 96;
+export const WORDMARK_ASPECT = 4214 / 850;
+/** Below this width the brand places the app icon, not the wordmark. */
+export const WORDMARK_MIN_WIDTH = 84;
 
 export interface WordmarkProps {
   /**
-   * `wordmark` places the supplied wordmark file, or the mark when it would
-   * be narrower than 96px. `icon` always places the mark. `lockup` is the
+   * `wordmark` places the supplied wordmark file, or the app icon when it
+   * would be narrower than 84px. `icon` always places the app icon. `lockup` is the
    * June name for the wordmark and renders exactly the same: the brand puts
    * no words and no second device inside the lockup.
    */
@@ -29,22 +27,23 @@ export interface WordmarkProps {
 }
 
 /**
- * The Anser logo. Places Samir's supplied SVG files (brand pack v1.1) and
- * never retypes the name: the primary file on light, the reversed file on
- * dark, and the mark instead of the wordmark below 96px wide. Never
- * recolour, redraw or add words to it.
+ * The Anser logo. Places the supplied SVG files (brand guidelines v1.0) and
+ * never retypes the name: the gradient wordmark on light, the white one on
+ * dark, and the app icon instead of the wordmark below 84px wide. Never
+ * recolour, stretch or redraw it, add a full stop, or put anything inside
+ * its clear space.
  */
 export function Wordmark({ variant = 'wordmark', size = 28, className }: WordmarkProps) {
-  const useMark = variant === 'icon' || size * WORDMARK_ASPECT < WORDMARK_MIN_WIDTH;
-  const [light, dark, aspect] = useMark
-    ? [markLight, markDark, MARK_ASPECT]
+  const useIcon = variant === 'icon' || size * WORDMARK_ASPECT < WORDMARK_MIN_WIDTH;
+  const [light, dark, aspect] = useIcon
+    ? [appIcon, appIcon, 1]
     : [wordmarkLight, wordmarkDark, WORDMARK_ASPECT];
   const width = Math.round(size * aspect * 10) / 10;
   const src = (base64: string) => `data:image/svg+xml;base64,${base64}`;
 
   return (
     <span
-      className={['anser-wordmark', useMark && 'anser-wordmark--mark', className].filter(Boolean).join(' ')}
+      className={['anser-wordmark', useIcon && 'anser-wordmark--icon', className].filter(Boolean).join(' ')}
       role="img"
       aria-label="Anser"
     >

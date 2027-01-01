@@ -33,7 +33,7 @@ Use `value` for controlled selection, `defaultValue` for uncontrolled. `size="sm
 />
 ```
 
-`size="lg"` is the one choice at the head of a page, as the plan page's monthly or yearly switch: 44px pills at 15px in one outlined track.
+`size="lg"` is the one choice at the head of a page, as the plan page's monthly or yearly switch: 44px pills at 14.5px in one outlined track.
 
 ```tsx
 <SegmentedControl

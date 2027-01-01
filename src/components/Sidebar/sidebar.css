@@ -1,6 +1,6 @@
 /* The canvas's Sidebar and Staff sidebar boards (BO-785): 248px open with
    24px by 16px of padding and 24px between its parts, 94px folded with the
-   right 18px left clear for the fold tab, items 44px at 15px with a 12px
+   right 18px left clear for the fold tab, items 44px at 14.5px with a 9px
    radius, and the account row at the foot. */
 .anser-sidebar {
   position: relative;

@@ -1,6 +1,6 @@
-/* — The Getting live board's steps (BO-787): a framed list, 20px radius and
+/* — The Getting live board's steps (BO-787): a framed list, 14px radius and
    a hairline, rows of at least 84px with 24px sides split by hairlines; a
-   32px mark, the title 17px/600 over a 15px secondary note, the action at
+   32px mark, the title 16px/600 over a 14.5px secondary note, the action at
    the end; the next row washed blue, a done mark and its words in the
    booked green. On a phone the action drops under the words. — */
 .anser-step-list {
@@ -39,7 +39,7 @@
   align-items: center;
   justify-content: center;
   font-size: var(--anser-size-small);
-  font-weight: 700;
+  font-weight: var(--anser-weight-semi);
   color: var(--a-text);
   background: var(--a-surface);
   box-shadow: inset 0 0 0 1.5px var(--a-text-secondary);

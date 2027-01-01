@@ -1,4 +1,4 @@
-/* A setting's row (BO-954), the Settings board's row: the title (15px, 600)
+/* A setting's row (BO-954), the Settings board's row: the title (14.5px, 600)
    over a note (13px, secondary, wrapping) on the left, then a read-only
    state (13px, secondary, right-aligned, as wide as its words up to half
    the row, so a long note beside it wraps rather than squeezing it to
@@ -138,7 +138,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--anser-radius-md);
   background: var(--a-surface);
   color: var(--a-status-booked-text);
 }
@@ -160,6 +160,12 @@
 
 .anser-setting-list--plain {
   gap: 16px;
+}
+
+/* The Call settings board's On the way card (BO-993): its rows 14px apart,
+   where Always on's sit 16px. */
+.anser-setting-list--plain.anser-setting-list--tight {
+  gap: 14px;
 }
 
 .anser-setting-list--inset {

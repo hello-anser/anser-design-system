@@ -64,16 +64,16 @@ test('SidebarMeter: the bar is full at the allowance and stays full past it; emp
   assert.doesNotMatch(html(h(SidebarMeter, { label: 'Minutes', value: 1, max: 2 })), /anser-sidebar-meter__note/);
 });
 
-test('SidebarMeter: 16px in, the 20px radius on the raised surface with a hairline, a 6px blue bar; hidden when the rail folds', () => {
+test('SidebarMeter: 16px in, the 14px radius on the raised surface with a hairline, a 6px blue bar; hidden when the rail folds', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'padding', v), '1rem', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'border-radius', v), '20px', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'background', v), dark ? '#15173A' : '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'border-radius', v), '14px', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'background', v), dark ? '#15173A' : '#F6F8FB', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'border', v), `1px solid ${dark ? '#2A2C4E' : '#E4E8F0'}`, name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'font-size', v), '0.8125rem', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-meter', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter__track', 'height', v), '6px', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter__track', 'background', v), dark ? '#2A2C4E' : '#E4E8F0', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-meter__fill', 'background', v), '#1AA7FE', name);
@@ -155,7 +155,7 @@ test('BottomBar: fixed to the foot, equal columns, tabs 52px with 22px glyphs at
     const dark = DARK.has(name);
     assert.equal(ruleValue(sheet, '.anser-bottom-bar', 'background', v), dark ? '#0A0A2E' : '#FFFFFF', name);
     assert.equal(ruleValue(sheet, '.anser-bottom-bar', 'box-shadow', v), `inset 0 1px 0 ${dark ? '#2A2C4E' : '#E4E8F0'}`, name);
-    assert.equal(ruleValue(sheet, '.anser-bottom-bar__item', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-bottom-bar__item', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
     assert.equal(ruleValue(sheet, '.anser-bottom-bar__item--active', 'color', v), dark ? '#F4F6FC' : '#0A0A2E', name);
     assert.equal(ruleValue(sheet, '.anser-bottom-bar__sheet', 'background', v), dark ? '#0A0A2E' : '#FFFFFF', name);
   }

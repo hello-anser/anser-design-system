@@ -4,23 +4,24 @@ import { buttonClasses } from './buttonClasses';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
-   * What the press does, as the canvas's Parts board draws it.
-   * `primary`: the main action, Anser Blue with ink text, one a section.
-   * `neutral`: the second action, white with a Steel outline (the default).
-   * `ghost`: a link in Blue Deep.
+   * What the press does (brand guidelines v1.0, page 9).
+   * `primary`: Anser Blue with white words, the screen's one main action.
+   * `ink`: dark Ink with white words, every other action that does something.
+   * `neutral`: the second choice, white with a hairline (the default).
+   * `ghost`: a link in Blue deep.
    * `danger`: red words and a red outline; it opens a confirm.
    * `danger-solid`: solid red, the last press inside that confirm
    * ("Yes, delete it"). It must carry words.
    */
-  variant?: 'primary' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
+  variant?: 'primary' | 'ink' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
   /**
-   * Type size and padding. Both sizes are at least 44px tall, the board's
-   * one size for anything you press; `sm` is tighter, for table rows.
+   * Type size and padding. Both sizes are 40px tall, and 44px under a
+   * finger; `sm` is tighter, for table rows.
    */
   size?: 'sm' | 'md';
   /**
    * A leading icon. Given with no children, the button is icon-only: a
-   * 44px square that must carry an `aria-label`.
+   * square that must carry an `aria-label`.
    */
   icon?: ReactNode;
   /** As wide as what holds it: the one action of a narrow form (BO-798). */
@@ -29,7 +30,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * Push button. One blue button a section; red with an outline opens a
+ * Push button. One blue button a screen, Ink for the rest. Red with an outline opens a
  * confirm, and solid red is the last press inside it.
  *
  * Throws when it would render with no words for a screen reader: an

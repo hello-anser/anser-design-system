@@ -1,5 +1,5 @@
-/* The canvas's Parts board (BO-784): 44px cards, 12px radius, 15px/600,
-   a 20px radio ring. Chosen: blue wash, a 2px Blue Deep outline. */
+/* The canvas's Parts board (BO-784): 44px cards, 9px radius, 14.5px/600,
+   a 20px radio ring. Chosen: blue wash, a 2px Blue deep outline. */
 .anser-option-cards {
   display: grid;
   gap: 8px;
@@ -81,7 +81,7 @@
   color: var(--a-text-secondary);
 }
 
-/* The AdminCustomerNew board's plan card (BO-918): the price at 15px/600
+/* The AdminCustomerNew board's plan card (BO-918): the price at 14.5px/600
    under the name, then what the plan includes, one 13px line each. */
 .anser-option-card__price {
   font-size: var(--anser-size-small);
@@ -98,8 +98,8 @@
 }
 
 /* The AdminCustomerNew board's plan tile (BO-922): a card with a price is a
-   column, 8px between its parts and 16px padding; its first row the label at
-   17px with the 20px ring at that row's far end, both from the row's top;
+   column on the plan cards' 20px radius, 8px between its parts and 16px padding; its first row the label at
+   16px with the 20px ring at that row's far end, both from the row's top;
    and a group of priced cards sets them 12px apart. */
 .anser-option-cards--priced {
   gap: 12px;
@@ -110,6 +110,7 @@
   align-items: stretch;
   gap: 8px;
   padding: 16px;
+  border-radius: var(--anser-radius-plan);
 }
 
 .anser-option-card__head {

@@ -1,6 +1,6 @@
 /* A pair row (BO-961), the PhoneHours board's week and closures and the
-   Bookings board's job types: the label (15px, 600) on the left, its value
-   (15px, secondary, right-aligned) taking the room the label leaves, so it
+   Bookings board's job types: the label (14.5px, 600) on the left, its value
+   (14.5px, secondary, right-aligned) taking the room the label leaves, so it
    wraps first, then an end part that never shrinks, 12px apart, centred
    across at least 40px (44px by the size). A note sits on a line of its own
    under them, across the row. The line between rows is the list's. Every

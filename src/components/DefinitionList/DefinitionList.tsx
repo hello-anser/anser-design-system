@@ -33,8 +33,8 @@ export function Definition({ label, tabular, className, children, ...rest }: Def
 
 interface DefinitionListBase extends HTMLAttributes<HTMLDListElement> {
   /**
-   * The text size: `15` (the default) draws label and value at 15px; `13`
-   * both at 13px; `17` the value at 17px and its label at 15px, as the Calls
+   * The text size: `15` (the default) draws label and value at 14.5px; `13`
+   * both at 13px; `17` the value at 16px and its label at 14.5px, as the Calls
    * board draws a call's facts.
    */
   size?: 13 | 15 | 17;
@@ -71,7 +71,7 @@ export type DefinitionListProps = DefinitionListLabelFitProps | DefinitionListVa
  * and its value in the ink. The label column is as wide as its longest
  * label (`auto 1fr`) unless `labelWidth` fixes it (`120px 1fr`);
  * `fit="value"` is the value-first form (`1fr auto`), the values in a column
- * at the right. 15px by default, 13 or 17 on request, pairs 10px apart
+ * at the right. 14.5px by default, 13 or 17 on request, pairs 10px apart
  * (8 on request) and 16px between a label and its value (12 on request).
  * Every colour is a token; every other attribute goes on the list.
  */

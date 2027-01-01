@@ -133,7 +133,7 @@ test('LineChart CSS: tokens only, the tip shown on hover and on focus, every the
     assert.equal(ruleValue(sheet, '.anser-line-chart__area', 'fill', v), '#1AA7FE', name);
     assert.equal(ruleValue(sheet, '.anser-line-chart__point--highlight .anser-line-chart__dot circle', 'fill', v), '#1AA7FE', name);
     assert.equal(ruleValue(sheet, '.anser-line-chart__label--highlight', 'color', v), dark ? '#F4F6FC' : '#0A0A2E', name);
-    assert.equal(ruleValue(sheet, '.anser-line-chart__label', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-line-chart__label', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
     assert.equal(ruleValue(sheet, '.anser-line-chart__rule', 'background', v), dark ? '#2A2C4E' : '#E4E8F0', name);
     assert.equal(ruleValue(sheet, '.anser-line-chart__label', 'font-size', v), '0.8125rem', name);
   }

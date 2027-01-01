@@ -8,13 +8,13 @@ export interface LinkRowProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElemen
    * which have no page of their own (BO-939).
    */
   href?: string;
-  /** The row's title: 15px at 600, the caller's name, say. */
+  /** The row's title: 14.5px at 600, the caller's name, say. */
   title: ReactNode;
   /** A line under the title: 13px in the secondary colour. In the plain tone it is one line, cut with an ellipsis. */
   note?: ReactNode;
   /**
    * A part before the title (BO-939), the Bookings board's job row: 72px wide,
-   * 17px at 600 in tabular figures, a booking's time, say. With it the row
+   * 16px at 600 in tabular figures, a booking's time, say. With it the row
    * takes that board's measures (64px tall, padding 10px 16px) and its end
    * part is 13px in the secondary colour; on a phone the start is 56px wide
    * and the end part sits under the note. Inline rows only.

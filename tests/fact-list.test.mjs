@@ -102,7 +102,7 @@ test('FactList: a dl of dt and dd pairs, attributes on the list', () => {
   for (const fact of facts) assert.match(fact, /^<dt[^>]*>[^<]*<\/dt>(<dd[^>]*>[^<]*<\/dd>)+$/);
 });
 
-test("FactList: the board's measures, 13px/600 label, 15px value, 13px source, 4px apart, 12px under, the tag on the label's line", () => {
+test("FactList: the board's measures, 13px/600 label, 14.5px value, 13px source, 4px apart, 12px under, the tag on the label's line", () => {
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-fact-list', 'display', v), 'flex');
   assert.equal(ruleValue(sheet, '.anser-fact-list', 'flex-direction', v), 'column');
@@ -114,7 +114,7 @@ test("FactList: the board's measures, 13px/600 label, 15px value, 13px source, 4
   assert.equal(ruleValue(sheet, '.anser-fact', 'padding-bottom', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-fact__label', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-fact__label', 'font-weight', v), '600');
-  assert.equal(ruleValue(sheet, '.anser-fact__value', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-fact__value', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-fact__source', 'font-size', v), '0.8125rem');
   // The tag sits on the label's line at its end; the value and the source each take a line across.
   assert.equal(ruleValue(sheet, '.anser-fact__label', 'grid-row', v), '1');

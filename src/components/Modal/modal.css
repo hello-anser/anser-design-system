@@ -34,10 +34,10 @@
   max-height: 100%;
   overflow: auto;
   /* The board's panel (BO-983, `NumberModals.dc.html`'s modal style): no
-     edge, 20px corners, the dialog surface and its soft shadow. */
+     edge, 24px corners, the dialog surface and its soft shadow. */
   background: var(--a-dialog-surface);
   border: 0;
-  border-radius: var(--anser-radius-lg);
+  border-radius: var(--anser-radius-panel);
   padding: 32px;
   color: var(--a-text);
   box-shadow: var(--a-dialog-shadow);
@@ -71,7 +71,7 @@
 .anser-modal__title {
   margin: 0;
   font-size: var(--anser-size-h3);
-  font-weight: var(--anser-weight-semi);
+  font-weight: var(--anser-weight-heading);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--a-text);

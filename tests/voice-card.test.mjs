@@ -79,14 +79,14 @@ test("VoiceCard: the board's measures, a 60px card, a 44px round play button and
   assert.equal(ruleValue(sheet, '.anser-voice-card', 'gap', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-voice-card', 'min-height', v), '60px');
   assert.equal(ruleValue(sheet, '.anser-voice-card', 'padding', v), '8px 14px');
-  assert.equal(ruleValue(sheet, '.anser-voice-card', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-voice-card', 'border-radius', v), '9px');
   assert.equal(ruleValue(sheet, '.anser-voice-card__play', 'width', v), '44px');
   assert.equal(ruleValue(sheet, '.anser-voice-card__play', 'height', v), '44px');
   assert.equal(ruleValue(sheet, '.anser-voice-card__play', 'flex-shrink', v), '0');
   assert.equal(ruleValue(sheet, '.anser-voice-card__choose', 'height', v), '44px');
   assert.equal(ruleValue(sheet, '.anser-voice-card__choose', 'text-decoration', v), 'underline');
   assert.equal(ruleValue(sheet, '.anser-voice-card__name', 'font-weight', v), '600');
-  assert.equal(ruleValue(sheet, '.anser-voice-card__name', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-voice-card__name', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-voice-card__note', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-voice-card__words', 'flex', v), '1 1 0');
   assert.equal(ruleValue(sheet, '.anser-voice-card__words', 'min-width', v), '0');

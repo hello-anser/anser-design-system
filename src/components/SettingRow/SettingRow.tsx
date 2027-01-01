@@ -4,7 +4,7 @@ import { Children, isValidElement } from 'react';
 import { Icon } from '../Icon/Icon';
 
 export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onClick'> {
-  /** What the row is about: 15px at 600, "Two-step sign-in", say. */
+  /** What the row is about: 14.5px at 600, "Two-step sign-in", say. */
   title: ReactNode;
   /** A line under the title: 13px in the secondary colour. It wraps. */
   note?: ReactNode;
@@ -115,23 +115,35 @@ export function SettingRow({
 export interface SettingListProps extends HTMLAttributes<HTMLUListElement> {
   /**
    * As its rows'. `line` rows sit flush, their own lines between them.
-   * `inset` is Record calls' well: the raised surface, a 12px radius, a 1px
+   * `inset` is Record calls' well: the raised surface, a 9px radius, a 1px
    * line between rows. `plain` rows sit 16px apart.
    */
   tone?: 'line' | 'inset' | 'plain';
+  /**
+   * How far apart a `plain` list's rows sit (BO-993). Omitted, 16px: the
+   * Call settings board's Always on card and the Rules board's. `tight` is
+   * 14px, the Call settings board's On the way card. Only `tight` adds a
+   * class, and it spaces only a `plain` list.
+   */
+  spacing?: 'tight';
   /** The rows, each a `SettingRow`. Each is held in its own list item. */
   children?: ReactNode;
 }
 
 /**
  * A list of `SettingRow`s (BO-954): one row an item, flush, in the inset
- * well, or 16px apart. Extra attributes (`aria-label`, `data-…`) go on the
- * list.
+ * well, or 16px apart (14px with `spacing="tight"`, BO-993). Extra
+ * attributes (`aria-label`, `data-…`) go on the list.
  */
-export function SettingList({ tone = 'line', className, children, ...rest }: SettingListProps) {
+export function SettingList({ tone = 'line', spacing, className, children, ...rest }: SettingListProps) {
   return (
     <ul
-      className={['anser-setting-list', tone === 'line' ? undefined : `anser-setting-list--${tone}`, className]
+      className={[
+        'anser-setting-list',
+        tone === 'line' ? undefined : `anser-setting-list--${tone}`,
+        spacing === 'tight' ? 'anser-setting-list--tight' : undefined,
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       {...rest}

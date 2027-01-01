@@ -12,7 +12,7 @@ export interface SegmentedControlProps {
   /**
    * Pill height. `md` is the default; `sm` for toolbars and inline range
    * pickers; `lg` is the SignUpPlan board's monthly or yearly switch, 44px
-   * pills at 15px in one outlined track, for the one choice at the head of a
+   * pills at 14.5px in one outlined track, for the one choice at the head of a
    * page.
    */
   size?: 'sm' | 'md' | 'lg';
