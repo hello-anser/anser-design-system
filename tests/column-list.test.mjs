@@ -79,7 +79,7 @@ test('ColumnList: a cell holds a badge of its own; a row takes its own attribute
   assert.equal(html(h(ColumnList, { columns: INVOICES, rows: [] })), '<ul class="anser-column-list" style="--anser-column-list-columns:90px 1fr auto auto"></ul>');
 });
 
-test("ColumnList: the board's measures, 48px rows 16px apart, 15px, a line under each, a link a 44px target", () => {
+test("ColumnList: the board's measures, 48px rows 16px apart, 14.5px, a line under each, a link a 44px target", () => {
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-column-list', 'list-style', v), 'none');
   assert.equal(ruleValue(sheet, '.anser-column-list', 'padding', v), '0');
@@ -93,7 +93,7 @@ test("ColumnList: the board's measures, 48px rows 16px apart, 15px, a line under
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'gap', v), '16px');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-column-list__row', 'min-height', v), '48px');
-  assert.equal(ruleValue(sheet, '.anser-column-list__row', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-column-list__row', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-column-list__cell', 'min-width', v), '0');
   assert.equal(ruleValue(sheet, '.anser-column-list__cell--strong', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-column-list__cell--figures', 'font-variant-numeric', v), 'tabular-nums');

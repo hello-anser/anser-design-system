@@ -13,7 +13,7 @@ export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
 /**
  * Something is on its way that the screen will show by itself, as the Getting
  * live board draws its wait for the first test call: a hairline ring with a
- * Blue Deep arc turning once a second, still for anyone who asks for reduced
+ * Blue deep arc turning once a second, still for anyone who asks for reduced
  * motion. It never stands in for words: a wait is always said as well.
  */
 export function Spinner({ size = 'md', label, className, ...rest }: SpinnerProps) {

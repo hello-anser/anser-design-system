@@ -5,12 +5,12 @@ import { buttonClasses } from '../Button/buttonClasses';
 export interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Where the link goes. A link drawn as a button always goes somewhere. */
   href: string;
-  /** As `Button`'s: `primary`, `neutral` (the default), `ghost`, `danger`, `danger-solid`. */
-  variant?: 'primary' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
-  /** As `Button`'s: both at least 44px tall, `sm` tighter for table rows. */
+  /** As `Button`'s: `primary`, `ink`, `neutral` (the default), `ghost`, `danger`, `danger-solid`. */
+  variant?: 'primary' | 'ink' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
+  /** As `Button`'s: both 40px tall (44px under a finger), `sm` tighter for table rows. */
   size?: 'sm' | 'md';
   /**
-   * A leading icon. Given with no children, the link is icon-only: a 44px
+   * A leading icon. Given with no children, the link is icon-only: a
    * square that must carry an `aria-label`.
    */
   icon?: ReactNode;

@@ -4,7 +4,7 @@ import { Children, isValidElement } from 'react';
 import { Icon } from '../Icon/Icon';
 
 export interface SettingRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onClick'> {
-  /** What the row is about: 15px at 600, "Two-step sign-in", say. */
+  /** What the row is about: 14.5px at 600, "Two-step sign-in", say. */
   title: ReactNode;
   /** A line under the title: 13px in the secondary colour. It wraps. */
   note?: ReactNode;
@@ -115,7 +115,7 @@ export function SettingRow({
 export interface SettingListProps extends HTMLAttributes<HTMLUListElement> {
   /**
    * As its rows'. `line` rows sit flush, their own lines between them.
-   * `inset` is Record calls' well: the raised surface, a 12px radius, a 1px
+   * `inset` is Record calls' well: the raised surface, a 9px radius, a 1px
    * line between rows. `plain` rows sit 16px apart.
    */
   tone?: 'line' | 'inset' | 'plain';

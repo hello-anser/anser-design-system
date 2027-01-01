@@ -55,7 +55,7 @@ test('SaveBar: saving disables both buttons; a refusal shows under the count and
   assert.doesNotMatch(html({ changes: 1, message: '' }), /anser-save-bar__message/);
 });
 
-test('SaveBar: the board\'s card, 360 by 56 at a 16px radius, white over the page in light and ink-raised in dark', () => {
+test('SaveBar: the board\'s card, 360 by 56 at a 14px radius, white over the page in light and ink-raised in dark', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
@@ -68,10 +68,10 @@ test('SaveBar: the board\'s card, 360 by 56 at a 16px radius, white over the pag
     // The undo is the Missed colour, and the refusal is the danger colour.
     assert.equal(ruleValue(sheet, '.anser-save-bar__discard', 'color', v), dark ? '#F2704A' : '#B23A1A', name);
     assert.equal(ruleValue(sheet, '.anser-save-bar__message', 'color', v), dark ? '#F2704A' : '#B23A1A', name);
-    assert.equal(ruleValue(sheet, '.anser-save-bar', 'border-radius', v), '16px', name);
+    assert.equal(ruleValue(sheet, '.anser-save-bar', 'border-radius', v), '14px', name);
   }
   const v = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-save-bar', 'width', v), '360px');
   assert.equal(ruleValue(sheet, '.anser-save-bar', 'min-height', v), '56px');
-  assert.equal(ruleValue(sheet, '.anser-save-bar__count', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-save-bar__count', 'font-size', v), '0.90625rem');
 });

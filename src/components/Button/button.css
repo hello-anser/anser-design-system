@@ -1,13 +1,15 @@
-/* The canvas's Parts board (BO-784): 44px tall, 12px radius, 15px/600. */
+/* Brand guidelines v1.0, page 9 (BO-1350): 40px tall, 9px corners, 14.5px
+   in Medium. Under a finger it is 44px tall (below): the app is used on a
+   phone, in a van. */
 .anser-btn {
   box-sizing: border-box;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 40px;
+  padding: 0 18px;
   border: none;
   border-radius: var(--anser-radius-md);
   font-family: inherit;
   font-size: var(--anser-size-small);
-  font-weight: var(--anser-weight-semi);
+  font-weight: var(--anser-weight-medium);
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -19,7 +21,7 @@
     background var(--anser-duration) var(--anser-ease),
     color var(--anser-duration) var(--anser-ease);
 }
-/* Still 44px tall: smaller type and padding, never a smaller target. */
+/* As tall as the other: smaller type and padding, never a smaller target. */
 .anser-btn--sm {
   padding: 0 14px;
   font-size: var(--anser-size-fine);
@@ -36,24 +38,38 @@
   box-shadow: var(--a-focus);
 }
 
-/* Blue with ink text, in both themes (brand pack v1.1). Never white on
-   blue: 2.6:1. */
+/* The screen's one main action: Anser Blue with white words. White on blue
+   is 2.6:1, so the guidelines keep it to a button's few words. */
 .anser-btn--primary {
   background: var(--a-accent);
   color: var(--a-text-on-accent);
 }
+.anser-btn--primary:not(:disabled):hover {
+  filter: none;
+  background: var(--a-accent-hover);
+}
 
-/* The second action: the page's own surface with a Steel outline. */
+/* Every other action that does something: dark Ink, turned over in dark. */
+.anser-btn--ink {
+  background: var(--a-action);
+  color: var(--a-text-on-action);
+}
+.anser-btn--ink:not(:disabled):hover {
+  filter: none;
+  background: var(--a-action-hover);
+}
+
+/* The second choice: the page's own surface with a fine line. */
 .anser-btn--neutral {
   background: var(--a-surface);
   color: var(--a-text);
-  box-shadow: inset 0 0 0 1px var(--a-control-line);
+  box-shadow: inset 0 0 0 1px var(--a-border);
 }
 .anser-btn--neutral:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--a-control-line), var(--a-focus);
+  box-shadow: inset 0 0 0 1px var(--a-border), var(--a-focus);
 }
 
-/* A link: Blue Deep words, no box. */
+/* A link: Blue deep words, no box. */
 .anser-btn--ghost {
   padding: 0 4px;
   background: transparent;
@@ -82,7 +98,7 @@
 }
 
 .anser-btn--icon-only {
-  width: 44px;
+  width: 40px;
   padding: 0; /* after ghost's padding, so it wins on an icon-only link too */
 }
 
@@ -94,4 +110,14 @@
 /* As wide as what holds it (BO-798). */
 .anser-btn--block {
   width: 100%;
+}
+
+/* A finger needs 44px. Last, so it wins over the heights above. */
+@media (pointer: coarse) {
+  .anser-btn {
+    min-height: 44px;
+  }
+  .anser-btn--icon-only {
+    width: 44px;
+  }
 }

@@ -44,7 +44,7 @@
 }
 
 /* `lg`: the SignUpPlan board's switch. The pills sit in one outlined track,
-   borderless, 44px high with 22px either side at 15px; the chosen one is
+   borderless, 44px high with 22px either side at 14.5px; the chosen one is
    filled as `md` fills it, and the others are bare text on the track. */
 
 .anser-segmented--lg {

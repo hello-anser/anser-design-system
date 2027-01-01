@@ -92,7 +92,7 @@ test('Button: danger-solid with no words throws, and with words renders', () => 
   assert.match(html(h(Button, { variant: 'danger-solid' }, 'Yes, delete it')), /Yes, delete it/);
 });
 
-test('Button: an icon-only button needs an aria-label, and is a 44px square', () => {
+test('Button: an icon-only button needs an aria-label, and is a square, 44px under a finger', () => {
   const icon = h('span', null, '✕');
   assert.throws(() => html(h(Button, { icon })), /icon-only button needs an aria-label/);
   assert.throws(() => html(h(Button, { icon, 'aria-label': ' ' })), /aria-label/);
@@ -101,26 +101,43 @@ test('Button: an icon-only button needs an aria-label, and is a 44px square', ()
   assert.match(named, /anser-btn--icon-only/);
   assert.match(html(h(Button, { icon, 'aria-labelledby': 'drawer-title' })), /anser-btn--icon-only/);
   assert.doesNotMatch(html(h(Button, { icon }, 'Read the website again')), /icon-only/);
-  assert.equal(ruleValue(sheet, '.anser-btn--icon-only', 'width', new Map()), '44px');
+  assert.equal(ruleValue(sheet, '.anser-btn--icon-only', 'width', new Map()), '40px');
+  assert.match(sheetText, /@media \(pointer: coarse\) \{\s*\.anser-btn \{\s*min-height: 44px;\s*\}\s*\.anser-btn--icon-only \{\s*width: 44px;/);
 });
 
-test('Button: both sizes are at least 44px tall, md at 15px and sm at 13px', () => {
+test('Button: both sizes are 40px tall on 9px corners in Medium, md at 14.5px and sm at 13px', () => {
   const vars = themeVars(sheet, CONTEXTS.light);
-  assert.equal(ruleValue(sheet, '.anser-btn', 'min-height', vars), '44px');
-  assert.equal(ruleValue(sheet, '.anser-btn', 'font-size', vars), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-btn', 'min-height', vars), '40px');
+  assert.equal(ruleValue(sheet, '.anser-btn', 'border-radius', vars), '9px');
+  assert.equal(ruleValue(sheet, '.anser-btn', 'font-weight', vars), '500');
+  assert.equal(ruleValue(sheet, '.anser-btn', 'font-size', vars), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-btn--sm', 'font-size', vars), '0.8125rem');
   assert.throws(() => ruleValue(sheet, '.anser-btn--sm', 'min-height', vars), /declares no min-height/);
   assert.throws(() => ruleValue(sheet, '.anser-btn--sm', 'height', vars), /declares no height/);
 });
 
-test('Button: the second action is outlined in Steel, and danger is red in words and line', () => {
+test('Button: the second choice has a hairline edge, and danger is red in words and line', () => {
   const light = themeVars(sheet, CONTEXTS.light);
-  assert.equal(ruleValue(sheet, '.anser-btn--neutral', 'box-shadow', light), 'inset 0 0 0 1px #868BA3');
+  assert.equal(ruleValue(sheet, '.anser-btn--neutral', 'box-shadow', light), 'inset 0 0 0 1px #E4E8F0');
   assert.equal(ruleValue(sheet, '.anser-btn--danger', 'color', light), '#B23A1A');
   assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'background', light), '#B23A1A');
   assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'color', light), '#FFFFFF');
   const dark = themeVars(sheet, CONTEXTS.dark);
   assert.equal(ruleValue(sheet, '.anser-btn--danger-solid', 'color', dark), '#0A0A2E');
+});
+
+test('Button: ink is dark Ink with white words, and turns over in dark so it still reads', () => {
+  assert.match(html(h(Button, { variant: 'ink' }, 'Add a closure')), /class="anser-btn anser-btn--ink/);
+  for (const [name, ctx] of Object.entries(CONTEXTS)) {
+    const v = themeVars(sheet, ctx);
+    const bg = ruleValue(sheet, '.anser-btn--ink', 'background', v);
+    const words = ruleValue(sheet, '.anser-btn--ink', 'color', v);
+    assert.ok(contrast(rgb(words), rgb(bg)) >= 15, name);
+    assert.ok(contrast(rgb(bg), rgb(v.get('--a-surface'))) >= 15, name);
+  }
+  const light = themeVars(sheet, CONTEXTS.light);
+  assert.equal(ruleValue(sheet, '.anser-btn--ink', 'background', light), '#0A0A2E');
+  assert.equal(ruleValue(sheet, '.anser-btn--ink', 'color', light), '#FFFFFF');
 });
 
 // --------------------------------------------------------------- Card
@@ -132,8 +149,8 @@ test('Card: tone sets the card, outline by default', () => {
   }
   const light = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-card--outline', 'background', light), '#FFFFFF');
-  assert.equal(ruleValue(sheet, '.anser-card--grey', 'background', light), '#F5F7FB');
-  assert.equal(ruleValue(sheet, '.anser-card--blue', 'background', light), '#E8F5FF');
+  assert.equal(ruleValue(sheet, '.anser-card--grey', 'background', light), '#F6F8FB');
+  assert.equal(ruleValue(sheet, '.anser-card--blue', 'background', light), '#EAF6FF');
 });
 
 test('Card: the page card by default, its markup byte for byte as before BO-992', () => {
@@ -157,15 +174,13 @@ test('Card: a small card adds the one class, and only when asked', () => {
   assert.doesNotMatch(html(h(Card, { title: 'Your hours' })), /anser-card--small/);
 });
 
-test('Card: the page boards\' 24px and 21px, the small card\'s 20px and 17px', () => {
+test('Card: 24px of padding under a 16.5px title, 20px on the small card, and a Blue 100 edge on the blue one', () => {
   const light = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-card--padded', 'padding', light), '24px');
-  assert.equal(ruleValue(sheet, '.anser-card__title', 'font-size', light), '1.3125rem');
+  assert.equal(ruleValue(sheet, '.anser-card__title', 'font-size', light), '1.03125rem');
   assert.equal(ruleValue(sheet, '.anser-card--padded.anser-card--small', 'padding', light), '20px');
-  assert.equal(
-    ruleValue(sheet, '.anser-card--small > .anser-card__head .anser-card__title', 'font-size', light),
-    '1.0625rem',
-  );
+  assert.equal(ruleValue(sheet, '.anser-card', 'border-radius', light), '14px');
+  assert.equal(ruleValue(sheet, '.anser-card--blue', 'box-shadow', light), 'inset 0 0 0 1px #CFE9FC');
   assert.equal(ruleValue(sheet, '.anser-card__head', 'margin-bottom', light), '14px');
   assert.equal(ruleValue(sheet, '.anser-card__note', 'font-size', light), '0.8125rem');
 });
@@ -210,7 +225,10 @@ test('Badge: a label is never outlined', () => {
   }
 });
 
-test('Badge: every status text holds 4.5:1 on its wash, on every surface, in every theme', () => {
+test('Badge: every status text holds 4.5:1 on its wash, on every surface, in every theme, but for the two the brand sets', () => {
+  // The guidelines set white on Anser Blue for short labels (2.6:1, page 7)
+  // and Blue deep on Blue 50 for pills (3.5:1). Ours never fall below theirs.
+  const floor = { '--a-text-on-accent': 2.6, '--a-text-link': 3.5 };
   const pairs = [
     ['--a-status-booked-text', '--a-status-booked-wash'],
     ['--a-status-missed-text', '--a-status-missed-wash'],
@@ -225,7 +243,7 @@ test('Badge: every status text holds 4.5:1 on its wash, on every surface, in eve
       for (const [text, wash] of pairs) {
         const fill = over(vars.get(wash), bg);
         const ratio = contrast(rgb(vars.get(text)), fill);
-        assert.ok(ratio >= 4.5, `${text} on ${wash} over ${surface} is ${ratio.toFixed(2)}:1 (${name})`);
+        assert.ok(ratio >= (floor[text] ?? 4.5), `${text} on ${wash} over ${surface} is ${ratio.toFixed(2)}:1 (${name})`);
       }
     }
   }
@@ -247,13 +265,13 @@ test('Switch: locked renders the lock and the words, never a switch', () => {
   assert.doesNotMatch(open, /Always on/);
 });
 
-test('Switch: a 48 by 28 track in a 44px press; on is blue with an ink knob', () => {
+test('Switch: a 48 by 28 track in a 44px press; on is blue with an white knob', () => {
   const light = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-switch', 'min-height', light), '44px');
   assert.equal(ruleValue(sheet, '.anser-switch__track', 'width', light), '48px');
   assert.equal(ruleValue(sheet, '.anser-switch__track', 'height', light), '28px');
   assert.equal(ruleValue(sheet, '.anser-switch--on .anser-switch__track', 'background', light), '#1AA7FE');
-  assert.equal(ruleValue(sheet, '.anser-switch--on .anser-switch__knob', 'background', light), '#0A0A2E');
+  assert.equal(ruleValue(sheet, '.anser-switch--on .anser-switch__knob', 'background', light), '#FFFFFF');
   assert.equal(ruleValue(sheet, '.anser-switch__knob', 'background', light), '#868BA3');
 });
 
@@ -359,7 +377,7 @@ test('OptionCardGroup: passes each option\'s price and lines to its card, and a 
   assert.doesNotMatch(plain, /--priced/);
 });
 
-test('OptionCard: a priced card is a column 8px apart in 16px padding, the label row 17px with the ring at its far end from the top, and priced cards 12px apart', () => {
+test('OptionCard: a priced card is a column 8px apart in 16px padding, the label row 16px with the ring at its far end from the top, and priced cards 12px apart', () => {
   const v = themeVars(sheet, {});
   assert.equal(ruleValue(sheet, '.anser-option-card--priced', 'flex-direction', v), 'column');
   assert.equal(ruleValue(sheet, '.anser-option-card--priced', 'gap', v), '8px');
@@ -367,14 +385,14 @@ test('OptionCard: a priced card is a column 8px apart in 16px padding, the label
   assert.equal(ruleValue(sheet, '.anser-option-card__head', 'display', v), 'flex');
   assert.equal(ruleValue(sheet, '.anser-option-card__head', 'justify-content', v), 'space-between');
   assert.equal(ruleValue(sheet, '.anser-option-card__head', 'align-items', v), 'flex-start');
-  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-option-card__head', 'font-size', v), '1rem');
   assert.equal(ruleValue(sheet, '.anser-option-cards--priced', 'gap', v), '12px');
   // The unpriced card keeps its row.
   assert.equal(ruleValue(sheet, '.anser-option-card', 'align-items', v), 'center');
   assert.equal(ruleValue(sheet, '.anser-option-cards', 'gap', v), '8px');
 });
 
-test('OptionCard: the price is 15px/600, the lines 13px at line height 1.5 in the secondary words colour, in every theme', () => {
+test('OptionCard: the price is 14.5px/600, the lines 13px at line height 1.5 in the secondary words colour, in every theme', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     assert.equal(
@@ -384,7 +402,7 @@ test('OptionCard: the price is 15px/600, the lines 13px at line height 1.5 in th
     );
   }
   const v = themeVars(sheet, {});
-  assert.equal(ruleValue(sheet, '.anser-option-card__price', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-option-card__price', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-option-card__price', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-option-card__lines', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-option-card__lines', 'line-height', v), '1.5');
@@ -398,11 +416,11 @@ test('the Parts board tokens resolve in every theme, light and dark values as dr
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
     assert.equal(v.get('--a-control-line'), dark ? '#6B6F96' : '#868BA3', name);
-    assert.equal(v.get('--a-chosen-line'), dark ? '#1AA7FE' : '#0B6FC4', name);
+    assert.equal(v.get('--a-chosen-line'), dark ? '#1AA7FE' : '#0E86DA', name);
     assert.equal(v.get('--a-danger'), dark ? '#F2704A' : '#B23A1A', name);
     assert.equal(v.get('--a-status-booked-text'), dark ? '#2BC08F' : '#0A6E4F', name);
     assert.equal(v.get('--a-status-missed-text'), dark ? '#F2704A' : '#B23A1A', name);
-    assert.equal(v.get('--anser-radius-bar'), '16px', name);
+    assert.equal(v.get('--anser-radius-bar'), '14px', name);
     // A control's edge holds 3:1 against the page.
     const edge = contrast(rgb(v.get('--a-control-line')), rgb(v.get('--a-surface')));
     assert.ok(edge >= 3, `control line is ${edge.toFixed(2)}:1 on the surface (${name})`);

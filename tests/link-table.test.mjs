@@ -104,7 +104,7 @@ test("LinkTable: the Callers board's measures, the head row's and the rows', on 
   assert.equal(ruleValue(sheet, '.anser-link-table__head', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-link-table__row', 'min-height', v), '56px');
   assert.equal(ruleValue(sheet, '.anser-link-table__row', 'padding', v), '0 20px');
-  assert.equal(ruleValue(sheet, '.anser-link-table__row', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-link-table__row', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-link-table__row', 'text-decoration', v), 'none');
   assert.equal(ruleValue(sheet, '.anser-link-table__cell', 'white-space', v), 'nowrap');
   assert.equal(ruleValue(sheet, '.anser-link-table__cell', 'text-overflow', v), 'ellipsis');

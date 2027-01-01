@@ -102,7 +102,7 @@ test('CheckPanel: the Getting live measures, the marks in their tokens in every 
   assert.equal(ruleValue(sheet, '.anser-check-panel', 'grid-template-columns', v), '40px minmax(0, 1fr)');
   assert.equal(ruleValue(sheet, '.anser-check-panel', 'gap', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-check-panel', 'padding', v), '14px 16px');
-  assert.equal(ruleValue(sheet, '.anser-check-panel', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-check-panel', 'border-radius', v), '9px');
   assert.equal(ruleValue(sheet, '.anser-check-panel__mark', 'width', v), '40px');
   assert.equal(ruleValue(sheet, '.anser-check-panel__mark', 'height', v), '40px');
   assert.equal(ruleValue(sheet, '.anser-check-panel__mark', 'border-radius', v), '999px');

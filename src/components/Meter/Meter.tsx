@@ -8,7 +8,7 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childr
   /** How much is included, e.g. 400. The bar is full at this and stays full past it. */
   max: number;
   /**
-   * The large figure, 34px/700, as the screen words it ("250"). Without it
+   * The large figure, 30px/500, as the screen words it ("250"). Without it
    * the value is shown unformatted.
    */
   figure?: ReactNode;
@@ -23,7 +23,7 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childr
 
 /**
  * How much of an allowance is used, as the Home board's minutes card draws
- * it: a 34px figure with its caption beside it, over a 10px bar filled in
+ * it: a 30px figure with its caption beside it, over a 10px bar filled in
  * Anser Blue on the hairline colour. It is a `meter` to a screen reader. The
  * bar is full at the allowance and stays full past it; the words carry the
  * figure. Every figure comes from the screen: the meter shows what it is given.

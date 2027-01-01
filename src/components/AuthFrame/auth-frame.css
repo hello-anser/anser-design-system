@@ -28,7 +28,7 @@
   margin: 0;
   font-size: var(--anser-size-h1);
   line-height: 1.1;
-  font-weight: var(--anser-weight-bold);
+  font-weight: var(--anser-weight-heading);
   letter-spacing: var(--anser-tracking-heading);
 }
 .anser-auth__sub,
@@ -45,7 +45,7 @@
 }
 /* SignUp's points (BO-916): 28px under the headline (the pitch's 16px gap
    and 12px more), 18px between them, each a tick in a 28px Anser Blue circle
-   beside a 17px/600 title over a 15px line in the aside's quiet colour. */
+   beside a 16px/600 title over a 14.5px line in the aside's quiet colour. */
 .anser-auth__points {
   margin: 12px 0 0;
   padding: 0;
@@ -149,7 +149,7 @@
   margin: 0;
   font-size: var(--anser-size-h2);
   line-height: var(--anser-leading-heading);
-  font-weight: var(--anser-weight-bold);
+  font-weight: var(--anser-weight-heading);
   letter-spacing: var(--anser-tracking-heading);
 }
 .anser-auth__lead {

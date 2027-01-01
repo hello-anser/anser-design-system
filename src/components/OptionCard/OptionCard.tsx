@@ -8,9 +8,9 @@ export interface OptionCardProps
   /** An optional 13px line under the label. */
   note?: string;
   /**
-   * An optional price, 15px and 600, as the AdminCustomerNew board draws a
+   * An optional price, 14.5px and 600, as the AdminCustomerNew board draws a
    * plan's. A card with a price is that board's tile: a column, 8px between
-   * its parts and 16px padding, its first row the label at 17px with the ring
+   * its parts and 16px padding, its first row the label at 16px with the ring
    * at that row's far end, then the price, then the lines.
    */
   price?: string;
@@ -22,7 +22,7 @@ export interface OptionCardProps
 
 /**
  * One choice of a few, as a card with a radio ring. The chosen one is
- * washed blue with a Blue Deep outline. Use inside `OptionCardGroup`,
+ * washed blue with a Blue deep outline. Use inside `OptionCardGroup`,
  * which owns the choosing and the arrow keys.
  */
 export const OptionCard = forwardRef<HTMLButtonElement, OptionCardProps>(function OptionCard(

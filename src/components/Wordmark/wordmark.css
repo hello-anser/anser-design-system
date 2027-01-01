@@ -7,7 +7,7 @@
   flex: none;
   max-width: none;
 }
-/* One of the two supplied files shows, picked by the theme tokens. */
+/* One of the two files shows, picked by the theme tokens. */
 .anser-wordmark__on-light {
   display: var(--anser-logo-on-light, inline-block);
 }

@@ -19,19 +19,31 @@ const unescape = (s) =>
 const images = (html) => [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map((m) => decode(unescape(m[1])));
 const textOf = (html) => html.replace(/<[^>]*>/g, '').trim();
 
-test('the wordmark places the supplied files, primary for light and reversed for dark, and no text', () => {
+const WORDMARKS = [logo('anser-wordmark-gradient.svg'), logo('anser-wordmark-white.svg')];
+const ICONS = [logo('anser-app-icon.svg'), logo('anser-app-icon.svg')];
+
+test('the wordmark places the supplied files, the gradient on light and white on dark, and no text', () => {
   const html = render({ size: 28 });
-  assert.deepEqual(images(html), [logo('anser-wordmark-primary.svg'), logo('anser-wordmark-reversed.svg')]);
+  assert.deepEqual(images(html), WORDMARKS);
   assert.match(html, /class="anser-wordmark__on-light"[^>]*>.*class="anser-wordmark__on-dark"/s);
   assert.equal(textOf(html), '');
   assert.doesNotMatch(textOf(html), /anser/i);
 });
 
-test('below 96px wide it places the mark instead', () => {
-  // 18px tall is 95.4px wide at the wordmark's proportions; 19px is 100.7px.
-  assert.deepEqual(images(render({ size: 18 })), [logo('anser-mark-navy.svg'), logo('anser-mark-darkmode.svg')]);
-  assert.deepEqual(images(render({ size: 19 })), [logo('anser-wordmark-primary.svg'), logo('anser-wordmark-reversed.svg')]);
-  assert.deepEqual(images(render({ variant: 'icon', size: 48 })), [logo('anser-mark-navy.svg'), logo('anser-mark-darkmode.svg')]);
+test('below 84px wide it places the app icon instead', () => {
+  // 16px tall is 79.3px wide at the wordmark's proportions; 17px is 84.3px.
+  assert.deepEqual(images(render({ size: 16 })), ICONS);
+  assert.deepEqual(images(render({ size: 17 })), WORDMARKS);
+  assert.deepEqual(images(render({ variant: 'icon', size: 48 })), ICONS);
+  assert.match(render({ size: 16 }), /anser-wordmark--icon/);
+});
+
+test('it is drawn at the supplied file\'s own proportions, never stretched', () => {
+  for (const file of WORDMARKS) {
+    const [, w, h] = /viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/.exec(file);
+    const [, pw, ph] = /width="([\d.]+)" height="([\d.]+)"/.exec(render({ size: 100 }));
+    assert.ok(Math.abs(pw / ph - w / h) < 0.02, `${pw}x${ph} against ${w}x${h}`);
+  }
 });
 
 test('sub= and lockup put no words inside the lockup', () => {

@@ -15,7 +15,7 @@ export interface StateCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   icon?: ReactNode;
   /** `failed` only: the short line above the title, e.g. "Handover failed". */
   status?: ReactNode;
-  /** The heading, 21px/600, e.g. "No calls yet". */
+  /** The heading, 19px/500, e.g. "No calls yet". */
   title: ReactNode;
   /** The one sentence: what happened and what to do about it. */
   children?: ReactNode;

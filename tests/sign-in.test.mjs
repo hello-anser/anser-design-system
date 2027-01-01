@@ -96,22 +96,22 @@ test('AuthFrame: the glyph tile is 64px on the cards\' radius, the Blue wash wit
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
-    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'background', v), dark ? '#10203F' : '#E8F5FF', name);
-    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'color', v), dark ? '#4FBDFF' : '#0B6FC4', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'background', v), dark ? '#10203F' : '#EAF6FF', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'color', v), dark ? '#4FBDFF' : '#0E86DA', name);
   }
   const v = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'width', v), '64px');
   assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'height', v), '64px');
-  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'border-radius', v), '20px');
+  assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'border-radius', v), '14px');
   assert.equal(ruleValue(sheet, '.anser-auth__glyph', 'align-self', v), 'flex-start');
 });
 
-test('AuthFrame: an ink aside in every theme, ink-raised in dark, Cloud words and Slate-light lines, and always the reversed logo', () => {
+test('AuthFrame: an ink aside in every theme, ink-raised in dark, Mist words and Slate-light lines, and always the reversed logo', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
     assert.equal(ruleValue(sheet, '.anser-auth__aside', 'background', v), dark ? '#15173A' : '#0A0A2E', name);
-    assert.equal(ruleValue(sheet, '.anser-auth__aside', 'color', v), '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__aside', 'color', v), '#F6F8FB', name);
     assert.equal(ruleValue(sheet, '.anser-auth__sub', 'color', v), '#A7AEC9', name);
   }
   const v = themeVars(sheet, CONTEXTS.light);
@@ -119,8 +119,8 @@ test('AuthFrame: an ink aside in every theme, ink-raised in dark, Cloud words an
   assert.equal(ruleValue(sheet, '.anser-auth__aside', '--anser-logo-on-dark', v), 'inline-block');
   assert.equal(ruleValue(sheet, '.anser-auth', 'grid-template-columns', v), '480px minmax(0, 1fr)');
   assert.equal(ruleValue(sheet, '.anser-auth__panel', 'width', v), '420px');
-  assert.equal(ruleValue(sheet, '.anser-auth__headline', 'font-size', v), '2.75rem');
-  assert.equal(ruleValue(sheet, '.anser-auth__title', 'font-size', v), '2.125rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__headline', 'font-size', v), '2.375rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__title', 'font-size', v), '1.875rem');
 });
 
 test('CodeInput: six boxes in one named group, each named for a screen reader, none of them posted with a form', () => {
@@ -166,7 +166,7 @@ test('CodeInput: Backspace on an empty box takes the digit before it', () => {
   assert.equal(prevented, true);
 });
 
-test('CodeInput: invalid draws the boxes in the danger colour; the box is the board\'s 64px at 27px type', () => {
+test('CodeInput: invalid draws the boxes in the danger colour; the box is the board\'s 64px at 24px type', () => {
   assert.match(renderToStaticMarkup(h(CodeInput, { invalid: true })), /class="anser-code anser-code--invalid"/);
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
@@ -175,7 +175,7 @@ test('CodeInput: invalid draws the boxes in the danger colour; the box is the bo
   }
   const v = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-code__box', 'height', v), '64px');
-  assert.equal(ruleValue(sheet, '.anser-code__box', 'font-size', v), '1.6875rem');
+  assert.equal(ruleValue(sheet, '.anser-code__box', 'font-size', v), '1.5rem');
 });
 
 test('Input: a link on the label\'s line and a button inside the field, and the same markup as before without them', () => {
@@ -235,20 +235,20 @@ test('AuthFrame: no points, or an empty list, draws the frame exactly as before'
   assert.match(page, /<p class="anser-auth__sub">Your calls are waiting inside\.<\/p><\/div>/);
 });
 
-test('AuthFrame: each point\'s tick is a 28px Anser Blue circle with an ink tick in every theme, its title 17px/600 and its line 15px in the aside\'s quiet colour', () => {
+test('AuthFrame: each point\'s tick is a 28px Anser Blue circle with a white tick in every theme, its title 16px/600 and its line 14.5px in the aside\'s quiet colour', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     assert.equal(ruleValue(sheet, '.anser-auth__tick', 'background', v), '#1AA7FE', name);
-    assert.equal(ruleValue(sheet, '.anser-auth__tick', 'color', v), '#0A0A2E', name);
+    assert.equal(ruleValue(sheet, '.anser-auth__tick', 'color', v), '#FFFFFF', name);
     assert.equal(ruleValue(sheet, '.anser-auth__point-line', 'color', v), '#A7AEC9', name);
   }
   const v = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-auth__tick', 'width', v), '28px');
   assert.equal(ruleValue(sheet, '.anser-auth__tick', 'height', v), '28px');
   assert.equal(ruleValue(sheet, '.anser-auth__tick', 'border-radius', v), '999px');
-  assert.equal(ruleValue(sheet, '.anser-auth__point-title', 'font-size', v), '1.0625rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__point-title', 'font-size', v), '1rem');
   assert.equal(ruleValue(sheet, '.anser-auth__point-title', 'font-weight', v), '600');
-  assert.equal(ruleValue(sheet, '.anser-auth__point-line', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-auth__point-line', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-auth__points', 'gap', v), '18px');
   assert.equal(ruleValue(sheet, '.anser-auth__points', 'margin', v), '12px 0 0');
   assert.equal(ruleValue(sheet, '.anser-auth__pitch', 'gap', v), '1rem');
@@ -256,7 +256,7 @@ test('AuthFrame: each point\'s tick is a 28px Anser Blue circle with an ink tick
 
 test('AuthFrame: the frame colours its links but not a link worn as a button, so a button keeps its own words colour', () => {
   const v = themeVars(sheet, CONTEXTS.light);
-  assert.equal(ruleValue(sheet, '.anser-auth a:not(.anser-btn)', 'color', v), '#0B6FC4');
+  assert.equal(ruleValue(sheet, '.anser-auth a:not(.anser-btn)', 'color', v), '#0E86DA');
   assert.throws(() => ruleValue(sheet, '.anser-auth a', 'color', v), /declares no color/);
   const css = readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /\.anser-auth a\s*\{/);

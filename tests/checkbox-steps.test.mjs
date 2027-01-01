@@ -61,13 +61,13 @@ test('Checkbox and Steps: the boards’ sizes and colours, in every theme', () =
     const dark = DARK.has(name);
     const v = themeVars(sheet, ctx);
     assert.equal(ruleValue(sheet, '.anser-checkbox', 'min-height', v), '44px', name);
-    assert.equal(ruleValue(sheet, '.anser-checkbox', 'font-size', v), '0.9375rem', name);
+    assert.equal(ruleValue(sheet, '.anser-checkbox', 'font-size', v), '0.90625rem', name);
     assert.equal(ruleValue(sheet, '.anser-checkbox__box', 'width', v), '20px', name);
-    assert.equal(ruleValue(sheet, '.anser-checkbox__box', 'accent-color', v), dark ? '#4FBDFF' : '#0B6FC4', name);
+    assert.equal(ruleValue(sheet, '.anser-checkbox__box', 'accent-color', v), dark ? '#4FBDFF' : '#0E86DA', name);
     assert.equal(ruleValue(sheet, '.anser-steps__mark', 'width', v), '28px', name);
     assert.equal(ruleValue(sheet, '.anser-steps__step--done .anser-steps__mark', 'background', v), dark ? '#2BC08F' : '#0A6E4F', name);
     assert.equal(ruleValue(sheet, '.anser-steps__step--current .anser-steps__mark', 'background', v), dark ? '#F4F6FC' : '#0A0A2E', name);
     assert.equal(ruleValue(sheet, '.anser-steps__name', 'font-size', v), '0.8125rem', name);
-    assert.equal(ruleValue(sheet, '.anser-steps__name', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-steps__name', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
   }
 });

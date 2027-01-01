@@ -1,14 +1,14 @@
 import type { HTMLAttributes } from 'react';
 
 export interface VoiceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** The voice's name, 15px and 600, e.g. "Willa". */
+  /** The voice's name, 14.5px and 600, e.g. "Willa". */
   name: string;
   /** Beside the name at 13px in the secondary colour, e.g. "Middle Aged". */
   age?: string;
   /** A 13px line under the name in the secondary colour, e.g. "British, female, Cartesia". */
   note?: string;
   /**
-   * Whether this is the chosen voice: washed blue with a 2px Blue Deep
+   * Whether this is the chosen voice: washed blue with a 2px Blue deep
    * outline, and `chosenLabel` in place of Choose.
    */
   chosen?: boolean;
@@ -37,7 +37,7 @@ export interface VoiceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
  * One voice to choose, as the Receptionist and Voice library boards draw it:
  * a round ink play button, the name with its age beside it, a note under
  * them, and Choose as a link-blue word, or "In use" on the chosen card,
- * which is washed blue with a Blue Deep outline. Every colour is a token.
+ * which is washed blue with a Blue deep outline. Every colour is a token.
  */
 export function VoiceCard({
   name,

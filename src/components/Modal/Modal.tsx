@@ -124,9 +124,9 @@ export interface ModalProps {
    * from its own footer.
    */
   onClose?: () => void;
-  /** Dialog heading, the question the dialog asks, 27px/600 as the page's own headings. */
+  /** Dialog heading, the question the dialog asks, 24px/500 as the page's own headings. */
   title?: string;
-  /** A sentence under the title, 15px in the secondary colour, 6px under it. */
+  /** A sentence under the title, 14.5px in the secondary colour, 6px under it. */
   lede?: ReactNode;
   /** The Close button's words for a screen reader. "Close" by default. */
   closeLabel?: string;
@@ -146,7 +146,7 @@ export interface ModalProps {
 /**
  * Centered dialog over a dark scrim, rendered in place (no portal), as the
  * canvas draws every dialog (BO-980, `NumberModals` and `VoiceLibrary`): 32px
- * of padding and 20px between its head, body and footer; the head a 27px
+ * of padding and 20px between its head, body and footer; the head a 24px
  * title with an optional sentence under it and, given `onClose`, a 44px
  * Close button. Keep it to one decision: a title, a short body, a footer
  * with a ghost dismiss and a single weighted action.
@@ -196,7 +196,7 @@ export function Modal({
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.75"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   aria-hidden="true"
                 >

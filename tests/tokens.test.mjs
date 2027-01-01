@@ -69,21 +69,21 @@ test('an alias follows the theme stamped on the provider, not the one :root reso
   assert.equal(toggled.get('--anser-logo-on-light'), 'none');
 });
 
-test('the primary button is Anser Blue with ink text, in every theme context', () => {
+test('the primary button is Anser Blue with white words, in every theme context', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const vars = themeVars(sheet, ctx);
     assert.equal(hexToRgb(ruleValue(sheet, '.anser-btn--primary', 'background', vars)), 'rgb(26, 167, 254)', name);
-    assert.equal(hexToRgb(ruleValue(sheet, '.anser-btn--primary', 'color', vars)), 'rgb(10, 10, 46)', name);
+    assert.equal(hexToRgb(ruleValue(sheet, '.anser-btn--primary', 'color', vars)), 'rgb(255, 255, 255)', name);
   }
 });
 
-test('Figtree is the one family, and the June faces and the uppercase idiom are gone', () => {
+test('Inter is the one family, and the earlier faces and the uppercase idiom are gone', () => {
   const css = readFileSync(new URL('../dist/anser.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const w of [400, 500, 600, 700]) assert.match(css, new RegExp(`figtree-latin-${w}-normal\\.woff2`));
-  assert.doesNotMatch(css, /Inter|JetBrains/);
+  for (const w of [400, 500, 600, 700]) assert.match(css, new RegExp(`inter-latin-${w}-normal\\.woff2`));
+  assert.doesNotMatch(css, /Figtree|JetBrains/);
   const base = readFileSync(new URL('../src/styles/base.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(base, /uppercase|letter-spacing/);
   const vars = themeVars(sheet, CONTEXTS.light);
-  assert.match(vars.get('--anser-font-sans'), /^"Figtree"/);
-  assert.match(vars.get('--anser-font-mono'), /^"Figtree"/);
+  assert.match(vars.get('--anser-font-sans'), /^"Inter"/);
+  assert.match(vars.get('--anser-font-mono'), /^"Inter"/);
 });

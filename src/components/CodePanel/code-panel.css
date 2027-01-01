@@ -1,8 +1,8 @@
 /* The divert code (BO-924). `md` is the Getting live board's panel: the blue
-   wash, 16px padding, a 12px radius, 10px between a 13px label at 600, the
-   code at 24px and 700 in tabular figures, a 15px sentence and a row of
+   wash, 16px padding, a 9px radius and a Blue 100 edge, 10px between a 13px label at 600, the
+   code at 24px and 600 in tabular figures, a 14.5px sentence and a row of
    actions 8px apart. `lg` is the DivertHelpers board's phone page: 20px
-   padding, a 20px radius, 12px between parts, the code at 21px. The code
+   padding, a 14px radius, 12px between parts, the code at 19px. The code
    wraps anywhere, so a long one never overflows a 390px screen. Every colour
    is a token. */
 .anser-code-panel {
@@ -12,6 +12,7 @@
   padding: 16px;
   border-radius: var(--anser-radius-md);
   background: var(--a-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--a-accent-line);
   color: var(--a-text);
 }
 
@@ -24,7 +25,7 @@
 .anser-code-panel__code {
   font-size: 24px;
   line-height: 1.2;
-  font-weight: var(--anser-weight-bold);
+  font-weight: var(--anser-weight-semi);
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;

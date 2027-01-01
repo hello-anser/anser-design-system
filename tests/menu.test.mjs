@@ -78,9 +78,9 @@ test('Menu: a 44px button on the sunken surface; the list floats on the bar surf
     assert.equal(ruleValue(sheet, '.anser-menu__trigger', 'background', v), v.get('--a-surface-sunken'), name);
     assert.equal(ruleValue(sheet, '.anser-menu__list', 'background', v), ruleValue(sheet, '.anser-save-bar', 'background', v), name);
     assert.equal(ruleValue(sheet, '.anser-menu__list', 'width', v), '280px', name);
-    assert.equal(ruleValue(sheet, '.anser-menu__list', 'border-radius', v), '16px', name);
+    assert.equal(ruleValue(sheet, '.anser-menu__list', 'border-radius', v), '14px', name);
     assert.equal(ruleValue(sheet, '.anser-menu__item', 'min-height', v), '44px', name);
-    assert.equal(ruleValue(sheet, '.anser-menu__item', 'font-size', v), '0.9375rem', name);
+    assert.equal(ruleValue(sheet, '.anser-menu__item', 'font-size', v), '0.90625rem', name);
     assert.equal(ruleValue(sheet, '.anser-menu__item--danger', 'color', v), ruleValue(sheet, '.anser-btn--danger', 'color', v), name);
   }
 });

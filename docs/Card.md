@@ -4,7 +4,7 @@ category: Layout
 
 # Card
 
-A card as the canvas's page boards draw it (Settings, Call settings, Billing, Home and the rest): 20px radius and 24px padding, with a 21px title over a 13px note. The `tone` says what the card is for:
+A card as the canvas's page boards draw it (Settings, Call settings, Billing, Home and the rest): 14px radius and 24px padding, with a 19px title over a 13px note. The `tone` says what the card is for:
 
 - `outline` (default): white with an outline, for something you change or a list you work in.
 - `grey`: a summary you only read.
@@ -18,7 +18,7 @@ A card as the canvas's page boards draw it (Settings, Call settings, Billing, Ho
 <Card tone="blue" title="Ring your number to hear Anser" note="It takes a minute, and it is how most people check." />
 ```
 
-`size="small"` is the smaller card the Calls board draws beside a call and the Knowledge board draws for a question to answer: 20px padding and a 17px title.
+`size="small"` is the smaller card the Calls board draws beside a call and the Knowledge board draws for a question to answer: 20px padding, the title the same size.
 
 ```tsx
 <Card size="small" title="Call details">

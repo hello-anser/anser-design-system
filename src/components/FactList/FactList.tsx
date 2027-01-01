@@ -12,7 +12,7 @@ export interface FactProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   tag?: ReactNode;
   /** Where the fact came from, under the value: 13px in the secondary colour. */
   source?: ReactNode;
-  /** The value, under the label: 15px in the ink, any node (words, chips, a number). */
+  /** The value, under the label: 14.5px in the ink, any node (words, chips, a number). */
   children?: ReactNode;
 }
 
@@ -20,7 +20,7 @@ export interface FactProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
  * One fact of a `FactList` (BO-962), as the Knowledge board draws a business
  * detail: the label (13px/600, secondary) with its optional tag at the end of
  * its line (words at 13px/600 in the secondary colour, a node as it is,
- * BO-966), the value (15px, ink) under it and the optional source (13px,
+ * BO-966), the value (14.5px, ink) under it and the optional source (13px,
  * secondary) under that, 4px apart. It is a `dt` and its `dd`s held in a
  * `div`, so a screen reader reads the label and the value as a pair; the
  * label, the value, the tag and the source are in that order in the markup,

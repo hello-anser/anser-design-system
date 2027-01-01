@@ -94,21 +94,21 @@ test("Modal: the canvas's measures, read from the built sheet against NumberModa
   assert.equal(ruleValue(sheet, '.anser-modal__head--lede', 'align-items', v), 'flex-start');
   // title: 'margin: 0; font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em'
   assert.equal(ruleValue(sheet, '.anser-modal__title', 'margin', v), '0');
-  assert.equal(ruleValue(sheet, '.anser-modal__title', 'font-size', v), '1.6875rem');
+  assert.equal(ruleValue(sheet, '.anser-modal__title', 'font-size', v), '1.5rem');
   assert.equal(ruleValue(sheet, '.anser-modal__title', 'line-height', v), '1.2');
-  assert.equal(ruleValue(sheet, '.anser-modal__title', 'font-weight', v), '600');
+  assert.equal(ruleValue(sheet, '.anser-modal__title', 'font-weight', v), '500');
   assert.equal(ruleValue(sheet, '.anser-modal__title', 'letter-spacing', v), '-0.02em');
   // VoiceLibrary: the words 6px apart, the lede 15px in the secondary colour.
   assert.equal(ruleValue(sheet, '.anser-modal__words', 'gap', v), '6px');
   assert.equal(ruleValue(sheet, '.anser-modal__lede', 'margin', v), '0');
-  assert.equal(ruleValue(sheet, '.anser-modal__lede', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-modal__lede', 'font-size', v), '0.90625rem');
   // close: 'flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px'
   assert.equal(ruleValue(sheet, '.anser-modal__close', 'width', v), '44px');
   assert.equal(ruleValue(sheet, '.anser-modal__close', 'height', v), '44px');
   assert.equal(ruleValue(sheet, '.anser-modal__close', 'flex-shrink', v), '0');
-  assert.equal(ruleValue(sheet, '.anser-modal__close', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-modal__close', 'border-radius', v), '9px');
   // The body at 15px; foot: 'display: flex; justify-content: flex-end; gap: 12px; padding-top: 4px'
-  assert.equal(ruleValue(sheet, '.anser-modal__body', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-modal__body', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-modal__footer', 'justify-content', v), 'flex-end');
   assert.equal(ruleValue(sheet, '.anser-modal__footer', 'gap', v), '12px');
   assert.equal(ruleValue(sheet, '.anser-modal__footer', 'padding-top', v), '4px');
@@ -133,7 +133,7 @@ test("Modal: the board's surface, from the dialog tokens, in every theme, and no
   // Expected values from the tokens' own primitives, so no colour is written here twice.
   const expected = (t, dark) =>
     dark
-      ? { surface: t.get('--anser-ink-raised'), shadow: `0 0 0 1px ${t.get('--anser-mist-dark')}, 0 8px 24px rgba(0, 0, 0, 0.40)` }
+      ? { surface: t.get('--anser-ink-raised'), shadow: `0 0 0 1px ${t.get('--anser-hair-dark')}, 0 8px 24px rgba(0, 0, 0, 0.40)` }
       : { surface: t.get('--anser-paper'), shadow: '0 8px 24px rgba(10, 10, 46, 0.16)' };
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const t = themeVars(sheet, ctx);
@@ -144,7 +144,7 @@ test("Modal: the board's surface, from the dialog tokens, in every theme, and no
     assert.equal(t.get('--a-dialog-surface'), want.surface, name);
     assert.equal(t.get('--a-dialog-shadow'), want.shadow, name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border', t), '0', name);
-    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border-radius', t), '20px', name);
+    assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'border-radius', t), '24px', name);
     assert.equal(ruleValue(sheet, '.anser-modal__dialog', 'color', t), t.get('--a-text'), name);
     assert.equal(ruleValue(sheet, '.anser-modal__body', 'color', t), t.get('--a-text-secondary'), name);
   }

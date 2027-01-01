@@ -36,7 +36,7 @@ test('Avatar: 36px, a pill, the sunken surface with the words colour in every th
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
-    assert.equal(ruleValue(sheet, '.anser-avatar', 'background', v), dark ? '#06061F' : '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-avatar', 'background', v), dark ? '#06061F' : '#F6F8FB', name);
     assert.equal(ruleValue(sheet, '.anser-avatar', 'color', v), dark ? '#F4F6FC' : '#0A0A2E', name);
   }
   const v = themeVars(sheet, CONTEXTS.light);

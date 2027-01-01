@@ -1,5 +1,5 @@
 /* The canvas's RulesDrawers board (BO-791): a 520px sheet at the right
-   edge, 32px in, 24px between its parts, the heading 27px/600, the close
+   edge, 32px in, 24px between its parts, the heading 24px/500, the close
    button a 44px square, Cancel and Save at the foot on the right. */
 .anser-drawer {
   position: fixed;
@@ -33,7 +33,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  border-radius: var(--anser-radius-lg);
+  border-radius: var(--anser-radius-panel);
   background: var(--a-bar-surface);
   box-shadow: var(--a-bar-shadow);
   color: var(--a-text);
@@ -57,7 +57,7 @@
   margin: 0;
   font-size: var(--anser-size-h3);
   line-height: 1.2;
-  font-weight: var(--anser-weight-semi);
+  font-weight: var(--anser-weight-heading);
   letter-spacing: -0.02em;
   color: var(--a-text);
 }

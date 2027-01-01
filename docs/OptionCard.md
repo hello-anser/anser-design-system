@@ -4,7 +4,7 @@ category: Forms
 
 # OptionCard
 
-One choice of a few, as a card with a radio ring. The chosen one is washed blue with a Blue Deep outline. Use `OptionCardGroup`, which owns the choosing, the arrow keys and the one tab stop.
+One choice of a few, as a card with a radio ring. The chosen one is washed blue with a Blue deep outline. Use `OptionCardGroup`, which owns the choosing, the arrow keys and the one tab stop.
 
 ```tsx
 <OptionCardGroup
@@ -18,7 +18,7 @@ One choice of a few, as a card with a radio ring. The chosen one is washed blue 
 />
 ```
 
-A card given a `price` is the AdminCustomerNew board's plan tile: a column, 8px between its parts and 16px padding, its first row the label at 17px with the ring at that row's far end, then the price (15px, 600), then `lines`, each its own 13px line. A group whose options carry a price sets its cards 12px apart. A card with no price draws as above. The figures here are an example, a heating firm's own cover plans:
+A card given a `price` is the AdminCustomerNew board's plan tile: a column, 8px between its parts and 16px padding, its first row the label at 16px with the ring at that row's far end, then the price (14.5px, 600), then `lines`, each its own 13px line. A group whose options carry a price sets its cards 12px apart. A card with no price draws as above. The figures here are an example, a heating firm's own cover plans:
 
 ```tsx
 <OptionCardGroup

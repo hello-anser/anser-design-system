@@ -3,7 +3,7 @@
    under it, and no line under the last. A fact is its label (13px, 600,
    secondary) with an optional tag at the end of the label's line (words at
    13px, 600, secondary, as the board's "Fixed"; a node as it is), the value
-   (15px, ink) under them and the source (13px, secondary) under that, 4px
+   (14.5px, ink) under them and the source (13px, secondary) under that, 4px
    apart. The markup keeps label, value, tag, source in that order, so a
    screen reader reads the label and the value as a pair; the grid puts the
    tag on the label's line. Every colour is a token. */

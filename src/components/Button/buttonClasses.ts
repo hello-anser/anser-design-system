@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
  * link drawn as a button can never wear different classes from the button
  * it looks like. Internal: not exported from the package.
  */
-export type ButtonVariant = 'primary' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
+export type ButtonVariant = 'primary' | 'ink' | 'neutral' | 'ghost' | 'danger' | 'danger-solid';
 export type ButtonSize = 'sm' | 'md';
 
 export const hasWords = (node: ReactNode): boolean => {

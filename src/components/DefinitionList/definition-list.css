@@ -3,7 +3,7 @@
    colour and the value in the ink. The label column is as wide as its
    longest label (the Main board's `auto 1fr`) unless the screen fixes it
    with an inline width (the Calls board's `120px 1fr`); the value-first form
-   is the Bookings board's `1fr auto`. 15px, pairs 10px apart and 16px
+   is the Bookings board's `1fr auto`. 14.5px, pairs 10px apart and 16px
    between a label and its value, each overridable to the boards' other
    measures. A label keeps its words whole; a value breaks anywhere, so a
    long address or email never pushes the list wider than its card. Every
@@ -37,7 +37,7 @@
   font-size: var(--anser-size-fine);
 }
 
-/* The Calls board's call facts: the value at 17px, its label at 15px. */
+/* The Calls board's call facts: the value at 16px, its label at 14.5px. */
 .anser-definition-list--size-17 {
   font-size: var(--anser-size-body);
 }

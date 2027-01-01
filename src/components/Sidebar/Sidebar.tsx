@@ -134,7 +134,7 @@ export function Sidebar({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.25"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -202,7 +202,7 @@ export interface SidebarItemProps {
 }
 
 /**
- * One destination in the sidebar: 44px tall, 15px words, a 12px radius, as
+ * One destination in the sidebar: 44px tall, 14.5px words, a 9px radius, as
  * the board draws it. The active item is the raised fill with a hairline
  * ring; the rest are the secondary text colour.
  */
@@ -256,7 +256,7 @@ export const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function Si
 export interface SidebarAccountProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** One or two letters in the circle: the signed-in person's initials. */
   initials: string;
-  /** The first line, 15px/600: the business, or on the staff rail the person. */
+  /** The first line, 14.5px/600: the business, or on the staff rail the person. */
   name: ReactNode;
   /** The second line, quieter: "Sean Doyle · Owner", or a role. */
   detail?: ReactNode;

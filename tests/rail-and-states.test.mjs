@@ -53,12 +53,12 @@ test('Sidebar: 248px open and 94px folded, the folded class only when folded', (
   assert.equal(attr(folded, 'aside', 'class'), 'anser-sidebar anser-sidebar--collapsed');
 });
 
-test('Sidebar: open shows the wordmark; folded shows the mark alone', () => {
+test('Sidebar: open shows the wordmark; folded shows the app icon alone', () => {
   const open = rail();
   assert.match(open, /class="anser-sidebar__brand"><span class="anser-wordmark"/);
-  assert.doesNotMatch(open, /anser-wordmark--mark/);
+  assert.doesNotMatch(open, /anser-wordmark--icon/);
   const folded = rail({ collapsed: true, header: h('span', null, 'A custom header') });
-  assert.match(folded, /anser-wordmark anser-wordmark--mark/);
+  assert.match(folded, /anser-wordmark anser-wordmark--icon/);
   assert.doesNotMatch(folded, /A custom header/);
   assert.equal((folded.match(/class="anser-wordmark[ "]/g) ?? []).length, 1);
   assert.doesNotMatch(rail({ header: null }), /anser-sidebar__header/);
@@ -83,7 +83,7 @@ test('Sidebar: the fold tab says which way it goes, with aria-expanded, and is t
   // Folded with a handler, the mark opens the rail too.
   assert.match(
     rail({ collapsed: true, onCollapsedChange: noop }),
-    /<button type="button" class="anser-sidebar__open" aria-label="Open the menu" title="Open the menu"><span class="anser-wordmark anser-wordmark--mark"/,
+    /<button type="button" class="anser-sidebar__open" aria-label="Open the menu" title="Open the menu"><span class="anser-wordmark anser-wordmark--icon"/,
   );
 });
 
@@ -124,20 +124,20 @@ test('Sidebar: the staff rail reads the dark tokens on a light page', () => {
     assert.equal(ruleValue(sheet, '.anser-sidebar', 'background', v), '#0A0A2E', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar', 'color', v), '#F4F6FC', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar__chip', 'background', v), '#1AA7FE', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar__chip', 'color', v), '#0A0A2E', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar__chip', 'color', v), '#FFFFFF', name);
   }
   assert.equal(ruleValue(sheet, '.anser-sidebar--staff', 'border-right', themeVars(sheet, CONTEXTS.light)), '0');
 });
 
-test('Sidebar: each item is 44px tall at 15px with a 12px radius, the active one raised with a hairline', () => {
+test('Sidebar: each item is 44px tall at 14.5px with a 9px radius, the active one raised with a hairline', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'height', v), '44px', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'font-size', v), '0.9375rem', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'border-radius', v), '12px', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-item--active', 'background', v), dark ? '#15173A' : '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'font-size', v), '0.90625rem', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'border-radius', v), '9px', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-item', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-item--active', 'background', v), dark ? '#15173A' : '#F6F8FB', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-item--active', 'color', v), dark ? '#F4F6FC' : '#0A0A2E', name);
     assert.equal(
       ruleValue(sheet, '.anser-sidebar-item--active', 'box-shadow', v),
@@ -206,16 +206,16 @@ test('SidebarAccount: the initials, the business, the person and role, a badge a
   assert.doesNotMatch(bare, /__badge|__detail|__action/);
 });
 
-test('SidebarAccount: the board\'s row, 36px initials, a 15px name over a 13px line', () => {
+test('SidebarAccount: the board\'s row, 36px initials, a 14.5px name over a 13px line', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-account__initials', 'width', v), '36px', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-account__initials', 'background', v), dark ? '#15173A' : '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-account__initials', 'background', v), dark ? '#15173A' : '#F6F8FB', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-account__initials', 'border', v), `1px solid ${dark ? '#2A2C4E' : '#E4E8F0'}`, name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-account__name', 'font-size', v), '0.9375rem', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-account__name', 'font-size', v), '0.90625rem', name);
     assert.equal(ruleValue(sheet, '.anser-sidebar-account__detail', 'font-size', v), '0.8125rem', name);
-    assert.equal(ruleValue(sheet, '.anser-sidebar-account__detail', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-sidebar-account__detail', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
   }
   // The badge is never hidden when folded: it wraps instead.
   const wrap = ruleValue(sheet, '.anser-sidebar--collapsed .anser-sidebar-account__badge > *', 'white-space', themeVars(sheet, CONTEXTS.light));
@@ -282,23 +282,23 @@ test('StateCard: more than two actions throws; none at all renders no action row
   assert.doesNotMatch(html(h(StateCard, { variant: 'empty', title: 'No calls yet' })), /__actions/);
 });
 
-test('StateCard: the board\'s cards in every theme, the empty one lifted and the failed one outlined in danger', () => {
+test('StateCard: the board\'s cards in every theme, the empty one hairlined and the failed one outlined in danger', () => {
   for (const [name, ctx] of Object.entries(CONTEXTS)) {
     const v = themeVars(sheet, ctx);
     const dark = DARK.has(name);
-    assert.equal(ruleValue(sheet, '.anser-state-card', 'border-radius', v), '20px', name);
+    assert.equal(ruleValue(sheet, '.anser-state-card', 'border-radius', v), '14px', name);
     assert.equal(ruleValue(sheet, '.anser-state-card', 'padding', v), '2rem', name);
-    assert.equal(ruleValue(sheet, '.anser-state-card--empty', 'background', v), dark ? '#15173A' : '#F5F7FB', name);
+    assert.equal(ruleValue(sheet, '.anser-state-card--empty', 'background', v), dark ? '#15173A' : '#F6F8FB', name);
     assert.equal(
       ruleValue(sheet, '.anser-state-card--empty', 'box-shadow', v),
-      dark ? '0 0 0 1px #2A2C4E' : '0 1px 2px rgba(10, 10, 46, 0.06), 0 8px 24px rgba(10, 10, 46, 0.06)',
+      dark ? '0 0 0 1px #2A2C4E' : '0 0 0 1px #E4E8F0',
       name,
     );
     assert.equal(ruleValue(sheet, '.anser-state-card--failed', 'background', v), dark ? '#0A0A2E' : '#FFFFFF', name);
     assert.equal(ruleValue(sheet, '.anser-state-card--failed', 'box-shadow', v), `inset 0 0 0 1px ${dark ? '#F2704A' : '#B23A1A'}`, name);
     assert.equal(ruleValue(sheet, '.anser-state-card__status', 'color', v), dark ? '#F2704A' : '#B23A1A', name);
-    assert.equal(ruleValue(sheet, '.anser-state-card__title', 'font-size', v), '1.3125rem', name);
-    assert.equal(ruleValue(sheet, '.anser-state-card__text', 'color', v), dark ? '#A7AEC9' : '#4A4C68', name);
+    assert.equal(ruleValue(sheet, '.anser-state-card__title', 'font-size', v), '1.1875rem', name);
+    assert.equal(ruleValue(sheet, '.anser-state-card__text', 'color', v), dark ? '#A7AEC9' : '#5C6280', name);
   }
 });
 

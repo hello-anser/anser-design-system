@@ -1,7 +1,7 @@
 /* Rows of plain values in columns (BO-964), the Billing board's invoices: no
    head row and no link across the row, the caller's columns (through
    `--anser-column-list-columns`) 16px apart, each row centred across at
-   least 48px, 15px, a 1px line under each. The tracks are the list's and
+   least 48px, 14.5px, a 1px line under each. The tracks are the list's and
    every row takes them as a subgrid (BO-979), so an `auto` column is as
    wide as its widest cell in any row and an empty cell keeps its column. A
    cell wraps rather than spilling; a link in a cell keeps a 44px target.

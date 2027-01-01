@@ -58,7 +58,7 @@ test('Drawer: the sheet floats on the bar surface, in both themes', () => {
     const v = themeVars(sheet, ctx);
     const surface = ruleValue(sheet, '.anser-drawer__panel', 'background', v);
     assert.equal(surface, DARK.has(name) ? ruleValue(sheet, '.anser-save-bar', 'background', v) : '#FFFFFF', name);
-    assert.equal(ruleValue(sheet, '.anser-drawer__title', 'font-size', v), '1.6875rem', name);
+    assert.equal(ruleValue(sheet, '.anser-drawer__title', 'font-size', v), '1.5rem', name);
   }
   assert.equal(ruleValue(sheet, '.anser-drawer__close', 'width', themeVars(sheet, CONTEXTS.light)), '44px');
 });

@@ -1,7 +1,7 @@
 /* The canvas's PhoneHours board (BO-795): each number's actions behind a
    44px three-dot square on the sunken surface; the list a 280px raised
-   panel 8px under it, right-aligned, 16px radius, the bar's surface and
-   shadow; a 13px heading, 44px items at 15px, the danger item red. */
+   panel 8px under it, right-aligned, 14px radius, the bar's surface and
+   shadow; a 13px heading, 44px items at 14.5px, the danger item red. */
 .anser-menu {
   position: relative;
   display: inline-block;
@@ -73,7 +73,7 @@
   box-sizing: border-box;
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--anser-radius-md);
   background: transparent;
   font-family: inherit;
   font-size: var(--anser-size-small);

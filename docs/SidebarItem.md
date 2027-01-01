@@ -4,7 +4,7 @@ category: Navigation
 
 # SidebarItem
 
-One destination inside a `Sidebar`: 44px tall, 15px words, a 12px radius and a 20px icon, as the canvas's Sidebar board draws it. The active item is the screen the user is on — the raised fill, a hairline ring and the strong text colour, on exactly one item at a time. Renders an `<a>` when `href` is set, otherwise a `<button>`.
+One destination inside a `Sidebar`: 44px tall, 14.5px words, a 9px radius and a 20px icon, as the canvas's Sidebar board draws it. The active item is the screen the user is on — the raised fill, a hairline ring and the strong text colour, on exactly one item at a time. Renders an `<a>` when `href` is set, otherwise a `<button>`.
 
 ```tsx
 <SidebarItem icon={<HomeIcon />} href="/app" active>Home</SidebarItem>

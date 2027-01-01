@@ -126,7 +126,7 @@ test("SettingRow: the Settings board's measures, the words wrapping and the cont
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'min-width', v), '0');
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'overflow-wrap', v), 'anywhere');
   assert.equal(ruleValue(sheet, '.anser-setting-row__words', 'gap', v), '2px');
-  assert.equal(ruleValue(sheet, '.anser-setting-row__title', 'font-size', v), '0.9375rem');
+  assert.equal(ruleValue(sheet, '.anser-setting-row__title', 'font-size', v), '0.90625rem');
   assert.equal(ruleValue(sheet, '.anser-setting-row__title', 'font-weight', v), '600');
   assert.equal(ruleValue(sheet, '.anser-setting-row__note', 'font-size', v), '0.8125rem');
   assert.equal(ruleValue(sheet, '.anser-setting-row__state', 'font-size', v), '0.8125rem');
@@ -141,7 +141,7 @@ test("SettingRow: the Settings board's measures, the words wrapping and the cont
   assert.equal(ruleValue(sheet, '.anser-setting-row--inset', 'align-items', v), 'flex-start');
   assert.equal(ruleValue(sheet, '.anser-setting-row--inset', 'gap', v), '24px');
   assert.equal(ruleValue(sheet, '.anser-setting-row--inset', 'box-shadow', v), 'none');
-  assert.equal(ruleValue(sheet, '.anser-setting-list--inset', 'border-radius', v), '12px');
+  assert.equal(ruleValue(sheet, '.anser-setting-list--inset', 'border-radius', v), '9px');
   // The Always on card: a 32px tile, 12px before the words, the rows 16px apart with no line.
   assert.equal(ruleValue(sheet, '.anser-setting-row--plain', 'box-shadow', v), 'none');
   assert.equal(ruleValue(sheet, '.anser-setting-row--plain', 'padding', v), '0');
@@ -205,7 +205,7 @@ test('SettingRow: with an onClick the whole row is one button, its aria passed t
   );
   assert.match(
     markup,
-    /^<button type="button" class="anser-setting-row anser-setting-row--flush anser-setting-row--button" aria-haspopup="dialog" id="angry-row"><span class="anser-setting-row__words"><span class="anser-setting-row__title">Angry callers<\/span><span class="anser-setting-row__note">It stays calm and offers a callback\.<\/span><\/span><span class="anser-setting-row__opens"><span class="anser-setting-row__state"><span class="anser-badge[^"]*">On<\/span><\/span><svg class="anser-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.75"[^>]*data-icon="chevron-right"[^>]*>.*<\/svg><\/span><\/button>$/,
+    /^<button type="button" class="anser-setting-row anser-setting-row--flush anser-setting-row--button" aria-haspopup="dialog" id="angry-row"><span class="anser-setting-row__words"><span class="anser-setting-row__title">Angry callers<\/span><span class="anser-setting-row__note">It stays calm and offers a callback\.<\/span><\/span><span class="anser-setting-row__opens"><span class="anser-setting-row__state"><span class="anser-badge[^"]*">On<\/span><\/span><svg class="anser-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"[^>]*data-icon="chevron-right"[^>]*>.*<\/svg><\/span><\/button>$/,
   );
   // One button, and nothing to press inside it: a button row draws no children.
   assert.equal((markup.match(/<button/g) ?? []).length, 1);

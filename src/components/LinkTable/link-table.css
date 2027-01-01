@@ -1,7 +1,7 @@
 /* Rows of links in columns (BO-950), the Callers board's list: a head row of
    column labels (13px at 600, secondary, 14px 20px on the sunken surface, a
    1px line under it), then rows that are each one link across the same
-   columns, 16px apart, at least 56px tall, padding 0 20px, 15px, a 1px line
+   columns, 16px apart, at least 56px tall, padding 0 20px, 14.5px, a 1px line
    under each; chosen (`aria-current="true"`), the blue wash with a 2px inset
    line in the chosen-line token. The columns are the caller's, through
    `--anser-link-table-columns`. A cell is one line, cut with an ellipsis.

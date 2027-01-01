@@ -17,10 +17,9 @@
   box-sizing: inherit;
 }
 
-/* A small label: sentence case, Figtree, the fine size, secondary ink.
-   This class used to be the June mono/uppercase/letter-spaced idiom; the
-   brand forbids all caps, so the idiom is gone and the class name stays
-   only because components and pages still carry it (BO-411). */
+/* A small label: sentence case, the fine size, secondary ink.
+   The guidelines' uppercase eyebrow is for a page section's lead-in; a
+   form's or a table's label is not one, so it stays in sentence case. */
 .anser-label {
   font-family: var(--anser-font);
   font-size: var(--anser-size-fine);

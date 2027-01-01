@@ -10,9 +10,9 @@ export interface CodePanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   /** The row of actions under the sentence, e.g. Copy and Scan it, 8px apart and wrapping. */
   actions?: ReactNode;
   /**
-   * `md` is the Getting live board's panel (16px padding, a 12px radius, the
+   * `md` is the Getting live board's panel (16px padding, a 9px radius, the
    * code at 24px); `lg` is the DivertHelpers board's phone page (20px padding,
-   * a 20px radius, the code at 21px).
+   * a 14px radius, the code at 19px).
    */
   size?: 'md' | 'lg';
 }

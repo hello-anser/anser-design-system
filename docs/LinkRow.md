@@ -4,7 +4,7 @@ category: Data display
 
 # LinkRow
 
-A row that is one link, as the Main board draws Home's lists. The whole row presses through to `href`; inside it, the `title` (15px at 600) over an optional `note` (13px in the secondary colour, one line cut with an ellipsis), then an optional `end` part (a `Badge`, say) and an optional `meta` (13px, secondary, tabular figures, 64px wide and right-aligned, a longer one wrapping there) at the row's far end, 16px apart, at least 56px tall. `tone="raised"` is the board's Needs you row: the surface colour with a 1px inset line, padding 12px 16px, the note free to wrap, and an optional `action` word ("Answer", "Set") in the link colour, underlined, at the row's end. The action is words inside the row, never a second link: nothing inside a `LinkRow` may be a link. Every colour is a token; every other anchor attribute (`data-…`, `aria-…`) goes on the row.
+A row that is one link, as the Main board draws Home's lists. The whole row presses through to `href`; inside it, the `title` (14.5px at 600) over an optional `note` (13px in the secondary colour, one line cut with an ellipsis), then an optional `end` part (a `Badge`, say) and an optional `meta` (13px, secondary, tabular figures, 64px wide and right-aligned, a longer one wrapping there) at the row's far end, 16px apart, at least 56px tall. `tone="raised"` is the board's Needs you row: the surface colour with a 1px inset line, padding 12px 16px, the note free to wrap, and an optional `action` word ("Answer", "Set") in the link colour, underlined, at the row's end. The action is words inside the row, never a second link: nothing inside a `LinkRow` may be a link. Every colour is a token; every other anchor attribute (`data-…`, `aria-…`) goes on the row.
 
 Hold rows in a `LinkList`: a list, one row an item, 4px apart, or 12px with `tone="raised"`.
 
@@ -50,7 +50,7 @@ Hold rows in a `LinkList`: a list, one row an item, 4px apart, or 12px with `ton
 </LinkList>
 ```
 
-A `start` part is the Bookings board's job row: the `start` (a booking's time, 17px at 600 in tabular figures, 72px wide) before the `title` and `note`, then the `end` part at 13px in the secondary colour, 16px apart, at least 64px tall, padding 10px 16px; with `tone="raised"` on the surface colour with its 1px inset line. On a phone the start is 56px wide and the end part sits under the note. Hold such rows in a `LinkList` with `start`, 8px apart. The stacked row draws no start part.
+A `start` part is the Bookings board's job row: the `start` (a booking's time, 16px at 600 in tabular figures, 72px wide) before the `title` and `note`, then the `end` part at 13px in the secondary colour, 16px apart, at least 64px tall, padding 10px 16px; with `tone="raised"` on the surface colour with its 1px inset line. On a phone the start is 56px wide and the end part sits under the note. Hold such rows in a `LinkList` with `start`, 8px apart. The stacked row draws no start part.
 
 A row given no `href` is the same row drawn as a `div`, and is no link: a booking has no page of its own.
 

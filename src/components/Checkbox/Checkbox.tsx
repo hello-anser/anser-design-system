@@ -12,7 +12,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 /**
  * A box to tick, as the Sign up board draws its terms line (BO-806): a real
  * `<input type="checkbox">`, so a form posts it and a browser can require it,
- * 20px with a Blue Deep tick, beside its words in a row at least 44px tall.
+ * 20px with a Blue deep tick, beside its words in a row at least 44px tall.
  * A setting that is on or off is a `Switch`, never this; this is for a
  * statement a person agrees to.
  */

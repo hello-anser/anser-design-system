@@ -3,10 +3,10 @@ import { Children, isValidElement } from 'react';
 
 /** What a pair row is drawn from, whichever element it is. */
 export interface PairRowParts {
-  /** What the row is: 15px at 600 on the left, a weekday or a job type, say. */
+  /** What the row is: 14.5px at 600 on the left, a weekday or a job type, say. */
   label: ReactNode;
   /**
-   * Its value on the right: 15px, right-aligned, in the secondary colour by
+   * Its value on the right: 14.5px, right-aligned, in the secondary colour by
    * default. It takes the room the label leaves, so it wraps before the
    * label does.
    */
@@ -48,7 +48,7 @@ export type PairRowProps = PairRowDivProps | PairRowFormProps;
 
 /**
  * A pair row (BO-961), as the PhoneHours and Bookings boards draw the week,
- * the closures and the job types: what it is on the left at 15px/600, its
+ * the closures and the job types: what it is on the left at 14.5px/600, its
  * value on the right in the secondary colour (tabular on request), an
  * optional end part after it, at least 40px or 44px tall. Hold rows in a
  * `PairList`, which draws a 1px line between them and none under the last.

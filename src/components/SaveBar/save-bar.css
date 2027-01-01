@@ -1,5 +1,5 @@
-/* The canvas's Dock board (BO-424): 360px wide, 56px tall, 16px radius,
-   the count 15px/600 on the left, the undo and Save on the right. */
+/* The canvas's Dock board (BO-424): 360px wide, 56px tall, 14px radius,
+   the count 14.5px/600 on the left, the undo and Save on the right. */
 .anser-save-bar {
   box-sizing: border-box;
   width: 360px;

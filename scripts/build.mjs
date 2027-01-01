@@ -63,7 +63,7 @@ await build({
 
 // 2. Fonts — copy the woff2 files the @font-face rules in fonts.css reference
 const fontFiles = [
-  ['@fontsource/figtree', [400, 500, 600, 700].map((w) => `figtree-latin-${w}-normal.woff2`)],
+  ['@fontsource/inter', [400, 500, 600, 700].map((w) => `inter-latin-${w}-normal.woff2`)],
 ];
 for (const [pkg, files] of fontFiles) {
   for (const f of files) {
@@ -71,7 +71,7 @@ for (const [pkg, files] of fontFiles) {
   }
 }
 
-// 2b. Logo files — Samir's `--a-logo` and `--a-mark` tokens name them
+// 2b. Logo files — the `--a-logo` and `--a-mark` tokens name them
 // relative to dist/anser.css, so they ship beside it, unchanged.
 mkdirSync(join(dist, 'logo'), { recursive: true });
 for (const f of readdirSync(join(root, 'src/assets/logo'))) {
