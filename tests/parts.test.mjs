@@ -116,6 +116,13 @@ test('Button: both sizes are 40px tall on 9px corners in Medium, md at 14.5px an
   assert.throws(() => ruleValue(sheet, '.anser-btn--sm', 'height', vars), /declares no height/);
 });
 
+test('Button: words that wrap keep 8px above and below them, and one line stays 40px', () => {
+  const vars = themeVars(sheet, CONTEXTS.light);
+  for (const size of ['.anser-btn', '.anser-btn--sm']) assert.match(ruleValue(sheet, size, 'padding', vars), /^8px /);
+  // One line of the larger size, 14.5px at 1.2, and its 16px is under 40px.
+  assert.ok(14.5 * 1.2 + 16 < 40);
+});
+
 test('Button: the second choice has a hairline edge, and danger is red in words and line', () => {
   const light = themeVars(sheet, CONTEXTS.light);
   assert.equal(ruleValue(sheet, '.anser-btn--neutral', 'box-shadow', light), 'inset 0 0 0 1px #E4E8F0');

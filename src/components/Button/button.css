@@ -4,7 +4,8 @@
 .anser-btn {
   box-sizing: border-box;
   min-height: 40px;
-  padding: 0 18px;
+  /* 8px above and below: nothing on one line, and room when the words wrap. */
+  padding: 8px 18px;
   border: none;
   border-radius: var(--anser-radius-md);
   font-family: inherit;
@@ -23,7 +24,7 @@
 }
 /* As tall as the other: smaller type and padding, never a smaller target. */
 .anser-btn--sm {
-  padding: 0 14px;
+  padding: 8px 14px;
   font-size: var(--anser-size-fine);
 }
 .anser-btn:disabled {
